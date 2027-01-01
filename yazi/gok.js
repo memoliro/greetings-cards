@@ -1,5 +1,5 @@
 /* show the current page in the scrolling menu */
-{const a=document.querySelector('nav [aria-current]');if(a){const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-8}}
+{const a=document.querySelector('nav [aria-current]');if(a){const n=a.parentNode,f=()=>{n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-8};f();document.fonts.ready.then(f)}}
 {const still=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.getElementById(i);
 /* gold dust on the night sky, drifting away from the pointer */
 if(!still){const c=$('sky'),x=c.getContext('2d');let W,H,P,mx=-999,my=-999;const fit=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.min(110,W*H/9000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.5,s:.06+Math.random()*.2,a:Math.random()*6.28,vx:0}))};fit();let lw=W;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fit()}});addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});

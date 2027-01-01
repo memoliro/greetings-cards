@@ -2,7 +2,7 @@
 """Writes the home page and the eight pen pages. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=7
+VER=8
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Cuma ve kandil','Kandil ve Cuma tebriği: altın yazılı video','Miraç, Berat, Kadir, Mevlid, Regaip veya Cuma için tebriği seçin; kalem altınla yazsın, videoyu WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
