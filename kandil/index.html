@@ -299,7 +299,8 @@ $('v-x').onclick=()=>$('vid').close();$('vid').addEventListener('close',()=>{if(
 /* sending */
 const url=()=>new URL('../'+NIGHT[$('f-gun').selectedIndex]+'/#'+(readable()||pack()),location.href.split('#')[0].replace(/index\.html$/,'')).href;
 const need=()=>{if(val('f-from'))return true;$('st').textContent='Önce adınızı yazın ki kartın kimden geldiği belli olsun.';$('f-from').focus();return false};
-$('b-wa').onclick=()=>{if(!need())return;const to=val('f-to'),w=(to?to+', ':'')+(sen()?'sana bir '+(fri()?'Cuma':'kandil')+' kartı hazırladım. Aç ve kandilleri yak: ':'size bir '+(fri()?'Cuma':'kandil')+' kartı hazırladım. Açıp kandilleri yakın: ')+url();$('st').textContent='';const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(w);a.target='_blank';a.rel='noopener';a.click()};
+/* only the link, no words: WhatsApp then shows the picture card without the address text */
+$('b-wa').onclick=()=>{if(!need())return;$('st').textContent='WhatsApp’ta kartın resmi görününce gönderin, yaklaşık 2 saniye sürer.';const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(url());a.target='_blank';a.rel='noopener';a.click()};
 $('b-copy').onclick=async()=>{if(!need())return;try{await navigator.clipboard.writeText(url());$('st').textContent='Bağlantı kopyalandı.'}catch{$('st').textContent='Bağlantıyı buradan kopyalayın:';const i=document.createElement('input');i.id='link';i.readOnly=true;i.value=url();$('st').append(i);i.select()}};
 $('b-reply').onclick=()=>{try{sessionStorage.setItem('reply',got.from)}catch{}location.href=location.pathname};
 if(!got)try{const b=sessionStorage.getItem('reply');if(b){$('f-to').value=b.slice(0,20);sessionStorage.removeItem('reply')}}catch{}
