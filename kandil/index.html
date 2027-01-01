@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3B kandil kartı hazırla ve WhatsApp’tan gönder</title>
+<title>3B Cuma ve kandil kartı hazırla, WhatsApp’tan gönder</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="../vendor/fonts.css">
@@ -77,10 +77,10 @@ dialog img{display:block;max-width:100%;max-height:38vh;border-radius:8px;margin
 @media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:62vh auto;height:auto}body.friend .app{grid-template-rows:100vh;grid-template-rows:100dvh}.side{padding:24px 18px 34px}}
 </style>
 <section class="side">
-  <h1>Kandil kartı hazırla</h1>
-  <p>Yazdıkça kart değişir.</p>
-  <label>Hangi gece?<select id="f-gun"><option>Miraç Kandili</option><option>Berat Kandili</option><option>Kadir Gecesi</option><option>Mevlid Kandili</option><option>Regaip Kandili</option></select></label>
-  <label>Kime<input id="f-to" maxlength="20" placeholder="Ayşe Teyze" autocomplete="off"></label>
+  <h1>Kartını hazırla</h1>
+  <p>Yazdıkça kart değişir. Herkese göndermek veya durumda paylaşmak için ismi boş bırakın.</p>
+  <label>Hangi gün?<select id="f-gun"><option>Miraç Kandili</option><option>Berat Kandili</option><option>Kadir Gecesi</option><option>Mevlid Kandili</option><option>Regaip Kandili</option><option>Cuma</option></select></label>
+  <label>Kime<input id="f-to" maxlength="20" placeholder="Ayşe Teyze (isteğe bağlı)" autocomplete="off"></label>
   <fieldset><legend>Hitap</legend><div class="hit"><label><input type="radio" name="hit" id="h-siz" value="siz" checked>Siz</label><label><input type="radio" name="hit" id="h-sen" value="sen">Sen</label></div></fieldset>
   <label>Not<textarea id="f-msg" maxlength="260">Bu mübarek gecede dualarınızın kabul olmasını, evinize sağlık, huzur ve bereket gelmesini dilerim.</textarea></label>
   <label>Gönderen<input id="f-from" maxlength="24" placeholder="Adınız" autocomplete="off"></label>
@@ -118,16 +118,18 @@ const PAL={
 const W=3.4,D=2.6,TAU=Math.PI*2; let photo=null,pal;pal=PAL.cini;
 const val=i=>$(i).value.trim(), sen=()=>$('h-sen').checked;
 /* opens on the next holy night in the Diyanet calendar for 2027 */
-{const n=new Date(),k=n.getFullYear()*1e4+(n.getMonth()+1)*100+n.getDate(),d=[[20270104,0],[20270122,1],[20270305,2],[20270813,3],[20271202,4],[20271224,0]].find(q=>q[0]>=k);if(d)$('f-gun').selectedIndex=d[1]}
-const NT=['Bu mübarek gecede dualarınızın kabul olmasını, evinize sağlık, huzur ve bereket gelmesini dilerim.','Bu mübarek gecede dualarının kabul olmasını, evine sağlık, huzur ve bereket gelmesini dilerim.'];
+{const n=new Date(),k=n.getFullYear()*1e4+(n.getMonth()+1)*100+n.getDate(),d=[[20270104,0],[20270122,1],[20270305,2],[20270813,3],[20271202,4],[20271224,0]].find(q=>q[0]>=k);if(n.getDay()===5&&!(d&&d[0]===k))$('f-gun').selectedIndex=5;else if(d)$('f-gun').selectedIndex=d[1]}
+const fri=()=>$('f-gun').selectedIndex===5;
+const NT=[['Bu mübarek gecede dualarınızın kabul olmasını, evinize sağlık, huzur ve bereket gelmesini dilerim.','Bu mübarek gecede dualarının kabul olmasını, evine sağlık, huzur ve bereket gelmesini dilerim.'],['Cumanız mübarek, dualarınız kabul olsun. Evinize sağlık, huzur ve bereket dilerim.','Cuman mübarek, duaların kabul olsun. Evine sağlık, huzur ve bereket dilerim.']],note0=()=>NT[+fri()][+sen()];
+$('f-msg').value=note0();
 /* ---- the card travels inside the link, after the #, which browsers never send to a server ---- */
-const PK=['cini','lale','gul'],NIGHT=['mirac','berat','kadir','mevlid','regaip'];
-function pack(){const m=$('f-msg').value.trim(),d=[1,$('f-gun').selectedIndex,+sen(),PK.indexOf(document.querySelector('[name=pal]:checked').value),val('f-to'),val('f-from'),m===NT[+sen()]?0:m];return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function unpack(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==1||!NIGHT[d[1]]||!PK[d[3]])return null;const s=d[2]?1:0;return{n:d[1],s,p:PK[d[3]],to:t(d[4],20),from:t(d[5],24),msg:d[6]===0?NT[s]:t(d[6],260)}}catch{return null}}
+const PK=['cini','lale','gul'],NIGHT=['mirac','berat','kadir','mevlid','regaip','cuma'];
+function pack(){const m=$('f-msg').value.trim(),d=[1,$('f-gun').selectedIndex,+sen(),PK.indexOf(document.querySelector('[name=pal]:checked').value),val('f-to'),val('f-from'),m===note0()?0:m];return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpack(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==1||!NIGHT[d[1]]||!PK[d[3]])return null;const s=d[2]?1:0;return{n:d[1],s,p:PK[d[3]],to:t(d[4],20),from:t(d[5],24),msg:d[6]===0?NT[+(d[1]===5)][s]:t(d[6],260)}}catch{return null}}
 const got=location.hash.length>1?unpack(location.hash.slice(1)):null,bad=location.hash.length>1&&!got;
 if(got){$('f-gun').selectedIndex=got.n;$(got.s?'h-sen':'h-siz').checked=true;$('p-'+got.p).checked=true;$('f-to').value=got.to;$('f-from').value=got.from;$('f-msg').value=got.msg;document.body.classList.add('friend')}
 addEventListener('hashchange',()=>location.reload());
-const wish=()=>{const g=$('f-gun').value;return[g.startsWith('Kadir')?'Kadir '+(sen()?'Gecen':'Geceniz'):g.split(' ')[0]+' '+(sen()?'Kandilin':'Kandiliniz'),'mübarek olsun']};
+const wish=()=>{const g=$('f-gun').value;return[fri()?(sen()?'Cuman':'Cumanız'):g.startsWith('Kadir')?'Kadir '+(sen()?'Gecen':'Geceniz'):g.split(' ')[0]+' '+(sen()?'Kandilin':'Kandiliniz'),'mübarek olsun']};
 const say=(t,ms=4200)=>{clearTimeout(say.t);$('hint').textContent=t;$('hint').hidden=!t;if(t)say.t=setTimeout(()=>$('hint').hidden=true,ms)};
 
 /* painting helpers */
@@ -174,7 +176,7 @@ function paintFloor(x,w,h){x.fillStyle=pal.floor;x.fillRect(0,0,w,h);x.globalAlp
  const msg=$('f-msg').value.trim()||'Notunuz burada görünecek.',fr=val('f-from');let z=66,ls;do{x.font=z+'px Merienda';ls=lines(x,msg,MW);z-=3}while((ls.length+(fr?1.1:0))*(z+3)*1.22>H-20&&z>24);z+=3;
  x.fillStyle=pal.ink;x.textAlign='left';x.textBaseline='top';ls.forEach((l,i)=>x.fillText(l,L,Y+4+i*z*1.22));if(fr){x.textAlign='right';x.fillText('— '+fr,L+MW,Y+4+ls.length*z*1.22)}x.textBaseline='alphabetic'}
 function paintCover(x,w,h){x.fillStyle=pal.cover;x.fillRect(0,0,w,h);x.globalAlpha=.3;for(let i=0;i<11;i++)for(let j=0;j<8;j++)tile(x,(i+.5)*w/11,(j+.5)*h/8,w/29,'#fff');x.globalAlpha=1;x.fillStyle=pal.cover;const L=w*2/11,U=h/8;x.fillRect(L,U,w-2*L,h-2*U);x.strokeStyle=pal.gold;x.lineWidth=8;x.strokeRect(L,U,w-2*L,h-2*U);x.lineWidth=3;x.strokeRect(L+22,U+22,w-2*L-44,h-2*U-44);
- x.fillStyle=pal.gold;moon(x,w/2-12,h*.3,95);tile(x,w/2+58,h*.3,24,pal.gold,1);x.fillStyle='#fff';x.textAlign='center';const nm=val('f-to')||'Sizin';fit(x,nm,'$px "Yeseva One"',190,w*.54);x.fillText(nm,w/2,h*.62);x.fillStyle=pal.gold;x.font='64px Merienda';x.fillText('için',w/2,h*.76)}
+ x.fillStyle=pal.gold;moon(x,w/2-12,h*.3,95);tile(x,w/2+58,h*.3,24,pal.gold,1);x.fillStyle='#fff';x.textAlign='center';const nm=val('f-to')||(fri()?'Hayırlı Cumalar':'Hayırlı Kandiller');fit(x,nm,'$px "Yeseva One"',190,w*.54);x.fillText(nm,w/2,h*.62);x.fillStyle=pal.gold;x.font='64px Merienda';x.fillText(val('f-to')?'için':val('f-from'),w/2,h*.76)}
 function build(){
  if(root){scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();for(const m of o.material?[].concat(o.material):[]){if(m.map)m.map.dispose();m.dispose()}})}
  root=grp(scene,0,0,-1.2);S={pops:[],repaint:[],sway:[],candles:[],wob:[]};
@@ -259,7 +261,7 @@ function step(dt){world.t+=dt;const t=world.t,W0=world;
  cam.position.set(tg.x+Math.sin(az)*Math.cos(el)*ds,tg.y+Math.sin(el)*ds,tg.z+Math.cos(az)*Math.cos(el)*ds);cam.lookAt(tg);R.render(scene,cam);if(world.rec)world.rec.draw(dt)}
 
 /* controls */
-function label(){const to=val('f-to'),fr=val('f-from');$('gl').setAttribute('aria-label','Üç boyutlu açılır kandil kartı'+(to?', '+to+' için':'')+(fr?', gönderen '+fr:'')+'. Cami, iki minare arasında ışıklı mahya, beş kandil, güvercinler ve bir kedi. '+wish().join(' ')+'.');$('h-to').textContent=(to||'Sizin')+' için bir kart';$('h-from').textContent=fr?'Gönderen: '+fr:''}
+function label(){const to=val('f-to'),fr=val('f-from');$('gl').setAttribute('aria-label','Üç boyutlu açılır '+(fri()?'Cuma':'kandil')+' kartı'+(to?', '+to+' için':'')+(fr?', gönderen '+fr:'')+'. Cami, iki minare arasında ışıklı mahya, beş kandil, güvercinler ve bir kedi. '+wish().join(' ')+'.');$('h-to').textContent=to?to+' için bir kart':fri()?'Hayırlı Cumalar':'Hayırlı Kandiller';$('h-from').textContent=fr?'Gönderen: '+fr:''}
 function ui(){const o=world.goal===1;document.body.classList.toggle('opened',o);const fr=document.body.classList.contains('friend');$('hello').hidden=!fr;$('b-back').hidden=!fr||!!got;$('b-reply').hidden=!got||!o;$('b-open').textContent=o?'Kapat':'Kartı aç';$('b-open').className=o?'btn':'btn pri';$('b-blow').hidden=!o;$('b-blow').textContent=lit()<5?'Kandilleri yak':'Yeniden başla';$('b-note').hidden=!o}
 function setOpen(v){world.goal=v?1:0;if(v){S.candles.forEach(c=>c.lit=false);setTimeout(()=>world.goal&&lit()<5&&say('Kandillere dokunup yakın'),2600)}ui()}
 $('b-open').onclick=()=>S&&setOpen(!world.goal);
@@ -268,7 +270,7 @@ function readNote(){$('n-msg').textContent=$('f-msg').value.trim()||'Notunuz bur
 $('b-note').onclick=readNote;$('n-x').onclick=()=>$('note').close();$('note').onclick=e=>{if(e.target===$('note'))$('note').close()};
 $('b-friend').onclick=()=>{if(!S)return;document.body.classList.add('friend');scrollTo(0,0);say('');world.open=0;S.pops.forEach(p=>{p.v=.001;p.s=0});setOpen(false)};
 $('b-back').onclick=()=>{document.body.classList.remove('friend');world.goal=1;ui()};
-['h-siz','h-sen'].forEach(i=>$(i).addEventListener('change',()=>{if(NT.includes($('f-msg').value.trim()))$('f-msg').value=NT[+sen()]}));
+['f-gun','h-siz','h-sen'].forEach(i=>$(i).addEventListener('change',()=>{if(NT.flat().includes($('f-msg').value.trim()))$('f-msg').value=note0()}));
 /* the card as a video: nothing to tap, made on this device */
 let VF=null,stopRec=null;
 const VT=()=>['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
@@ -276,7 +278,7 @@ function film(){const X=720,Y=1280,G=840,c=cv(X,Y),x=c.getContext('2d'),type=VT(
  $('v-t').textContent=type?'Video hazırlanıyor':'Resim hazırlanıyor';$('v-st').textContent='Yaklaşık 12 saniye sürer. Lütfen bu sayfada kalın.';$('v-send').hidden=$('v-save').hidden=true;$('v-x').textContent='Vazgeç';$('v-box').replaceChildren(c);c.setAttribute('role','img');c.setAttribute('aria-label','Hazırlanan kart');$('vid').showModal();
  const to=val('f-to'),fr=val('f-from'),msg=$('f-msg').value.trim();x.font='40px Merienda';let z=42,ls;do{x.font=z+'px Merienda';ls=lines(x,msg,X-110);z-=2}while(ls.length*z*1.4>250&&z>20);z+=2;
  world.yawT=world.yaw=0;world.open=world.goal=0;S.pops.forEach(p=>{p.v=.001;p.s=0});S.candles.forEach(a=>{a.lit=false;a.v=0});world.mood=world.g=0;S.mah.v=[0,0,0,0,0];
- const end=ok=>{if(done)return;done=true;stopRec=null;world.rec=null;S.repaint.forEach(f=>f());size();world.goal=world.open=1;ui();if(rec&&rec.state!=='inactive'){rec.onstop=()=>{if(ok)ready(new Blob(chunks,{type:'video/mp4'}),'kandil-karti.mp4')};rec.stop()}else if(ok)c.toBlob(b=>ready(b,'kandil-karti.jpg'),'image/jpeg',.9)};
+ const end=ok=>{if(done)return;done=true;stopRec=null;world.rec=null;S.repaint.forEach(f=>f());size();world.goal=world.open=1;ui();if(rec&&rec.state!=='inactive'){rec.onstop=()=>{if(ok)ready(new Blob(chunks,{type:'video/mp4'}),(fri()?'cuma':'kandil')+'-karti.mp4')};rec.stop()}else if(ok)c.toBlob(b=>ready(b,(fri()?'cuma':'kandil')+'-karti.jpg'),'image/jpeg',.9)};
  stopRec=()=>end(false);
  world.rec={width:X,height:G,draw(dt){if(done)return;q+=dt;x.fillStyle=scene.background.getStyle();x.fillRect(0,0,X,Y);x.drawImage($('gl'),0,70-195*(1-ease(Math.min(1,Math.max(0,(q-1.6)/1.8)))),X,G);
   x.textAlign='center';x.fillStyle='#fff';
@@ -284,7 +286,7 @@ function film(){const X=720,Y=1280,G=840,c=cv(X,Y),x=c.getContext('2d'),type=VT(
   const a=Math.min(1,Math.max(0,q-4));if(a){x.globalAlpha=a;x.font=z+'px Merienda';ls.forEach((l,i)=>x.fillText(l,X/2,950+i*z*1.4));if(fr)x.fillText('— '+fr,X/2,950+(ls.length+.35)*z*1.4);x.globalAlpha=1}
   if(q>1.7&&!world.goal)world.goal=1;if(k<5&&q>4.3+k*.75){light(S.candles[k++])}if(q>12)end(true);if(rec&&rec.state==='inactive'&&!done)rec.start(500)}};S.repaint.forEach(f=>f());size();
  if(type){rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:3e6});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onerror=()=>{end(false);$('v-st').textContent='Video hazırlanamadı. Bağlantı olarak göndermeyi deneyin.'}}}
-function ready(b,name){const m=name.endsWith('mp4'),u=URL.createObjectURL(b),e=document.createElement(m?'video':'img');e.src=u;if(m){e.controls=e.playsInline=e.loop=e.muted=e.autoplay=true;e.setAttribute('aria-label','Kandil kartı videosu')}else e.alt='Kandil kartı resmi';$('v-box').replaceChildren(e);VF=new File([b],name,{type:b.type});
+function ready(b,name){const m=name.endsWith('mp4'),u=URL.createObjectURL(b),e=document.createElement(m?'video':'img');e.src=u;if(m){e.controls=e.playsInline=e.loop=e.muted=e.autoplay=true;e.setAttribute('aria-label','Kart videosu')}else e.alt='Kart resmi';$('v-box').replaceChildren(e);VF=new File([b],name,{type:b.type});
  const can=!!(navigator.canShare&&navigator.canShare({files:[VF]}));$('v-t').textContent=m?'Videonuz hazır':'Resminiz hazır';$('v-st').textContent=can?'Paylaş’a dokunun, sonra WhatsApp’ı ve kişiyi seçin.':'Cihaza kaydedin, sonra WhatsApp’tan gönderin.';$('v-send').hidden=!can;$('v-save').hidden=false;$('v-save').href=u;$('v-save').download=name;$('v-x').textContent='Kapat'}
 $('b-vid').onclick=()=>{if(S&&need())film()};
 $('v-send').onclick=async()=>{try{await navigator.share({files:[VF]})}catch(e){if(e.name!=='AbortError')$('v-st').textContent='Paylaşım açılamadı. Cihaza kaydedip WhatsApp’tan gönderin.'}};
@@ -292,7 +294,7 @@ $('v-x').onclick=()=>$('vid').close();$('vid').addEventListener('close',()=>{if(
 /* sending */
 const url=()=>new URL(NIGHT[$('f-gun').selectedIndex]+'/#'+pack(),location.href.split('#')[0].replace(/index\.html$/,'')).href;
 const need=()=>{if(val('f-from'))return true;$('st').textContent='Önce adınızı yazın ki kartın kimden geldiği belli olsun.';$('f-from').focus();return false};
-$('b-wa').onclick=()=>{if(!need())return;const to=val('f-to'),w=(to?to+', ':'')+(sen()?'sana bir kandil kartı hazırladım. Aç ve kandilleri yak: ':'size bir kandil kartı hazırladım. Açıp kandilleri yakın: ')+url();$('st').textContent='';const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(w);a.target='_blank';a.rel='noopener';a.click()};
+$('b-wa').onclick=()=>{if(!need())return;const to=val('f-to'),w=(to?to+', ':'')+(sen()?'sana bir '+(fri()?'Cuma':'kandil')+' kartı hazırladım. Aç ve kandilleri yak: ':'size bir '+(fri()?'Cuma':'kandil')+' kartı hazırladım. Açıp kandilleri yakın: ')+url();$('st').textContent='';const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(w);a.target='_blank';a.rel='noopener';a.click()};
 $('b-copy').onclick=async()=>{if(!need())return;try{await navigator.clipboard.writeText(url());$('st').textContent='Bağlantı kopyalandı.'}catch{$('st').textContent='Bağlantıyı buradan kopyalayın:';const i=document.createElement('input');i.id='link';i.readOnly=true;i.value=url();$('st').append(i);i.select()}};
 $('b-reply').onclick=()=>{try{sessionStorage.setItem('reply',got.from)}catch{}location.href=location.pathname};
 if(!got)try{const b=sessionStorage.getItem('reply');if(b){$('f-to').value=b.slice(0,20);sessionStorage.removeItem('reply')}}catch{}
