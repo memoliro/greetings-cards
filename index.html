@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kandil ve bayram videosu: altın yazıyla tebrik hazırla</title>
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta name="description" content="Kandil, Cuma veya bayram gününü seçin; kamış kalem altın mürekkeple yazsın, videoyu WhatsApp’tan gönderin.">
+<meta name="description" content="Kandil, bayram, doğum günü veya düğün için yazıyı seçin; kamış kalem altın mürekkeple yazsın, videoyu WhatsApp’tan gönderin.">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Tebrik Davet">
 <meta property="og:title" content="Altın yazıyla kandil ve bayram tebriği">
 <meta property="og:description" content="Gününüzü seçin, kalem yazsın, videoyu sevdiklerinize gönderin.">
@@ -18,11 +18,11 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100svh;color-scheme:dark;background:var(--deep);color:var(--paper);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;display:grid;grid-template-columns:auto minmax(0,430px);gap:clamp(32px,6vw,88px);justify-content:center;align-items:center;min-height:100svh;padding:28px 20px}
-#frame{position:relative;height:min(86svh,820px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--night);box-shadow:0 0 0 1px rgba(240,198,100,.5),0 30px 80px rgba(0,0,0,.55)}
+main{position:relative;display:grid;grid-template-columns:auto minmax(0,430px);gap:clamp(32px,6vw,88px);justify-content:center;align-items:start;min-height:100svh;padding:18px 20px 40px;row-gap:20px}
+#frame{position:sticky;top:18px;height:min(calc(100svh - 110px),820px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--night);box-shadow:0 0 0 1px rgba(240,198,100,.5),0 30px 80px rgba(0,0,0,.55)}
 #frame video,#frame img,#frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #snd{position:absolute;right:12px;bottom:12px;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--paper);color:var(--deep);font:700 16px "Nunito Sans",sans-serif;cursor:pointer}
-h1{font:400 clamp(36px,4.6vw,56px)/1.05 "Yeseva One",Georgia,serif;color:var(--gold);margin:0 0 12px;text-wrap:balance}
+h1{font:400 clamp(32px,3.4vw,44px)/1.08 "Yeseva One",Georgia,serif;color:var(--gold);margin:0 0 12px;text-wrap:balance}
 p{margin:0 0 22px;max-width:38ch}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 20px;border-radius:12px;border:2px solid rgba(240,198,100,.55);background:transparent;color:var(--paper);font:700 17px "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;margin-bottom:12px}
 .btn:hover{background:rgba(240,198,100,.13)}
@@ -30,24 +30,25 @@ p{margin:0 0 22px;max-width:38ch}
 .btn[aria-busy=true]{opacity:.75}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 #st{min-height:1.5em;margin:0 0 16px;font-weight:600;color:var(--gold)}
-.own{margin-top:22px;padding-top:24px;border-top:1px solid rgba(240,198,100,.3)}.own p{margin-bottom:14px}
-.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;margin:0 0 18px}
-.pick>*{margin:0;border:0;padding:0}.pick .wide{grid-column:1/-1}
+.pick{display:grid;gap:16px;margin:0 0 20px}.pick>*{margin:0;border:0;padding:0}#ozl{display:grid;gap:12px}
 .pick b,legend{display:block;font-weight:700;margin-bottom:6px;padding:0;font-size:16px}
 select{width:100%;min-height:52px;padding:0 40px 0 14px;border-radius:12px;border:2px solid rgba(240,198,100,.55);background:#0f2452 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f0c664' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center;color:var(--paper);font:600 17px "Nunito Sans",sans-serif;appearance:none;-webkit-appearance:none}
-.pick i{font-style:normal;font-weight:400}#ad{width:100%;min-height:52px;padding:0 14px;border-radius:12px;border:2px solid rgba(240,198,100,.55);background:#0f2452;color:var(--paper);font:600 17px "Nunito Sans",sans-serif}#ad::placeholder{color:#a9b4cf;font-weight:400}
+.pick i{font-style:normal;font-weight:400}#ad,#ozl input{width:100%;min-height:52px;padding:0 14px;border-radius:12px;border:2px solid rgba(240,198,100,.55);background:#0f2452;color:var(--paper);font:600 17px "Nunito Sans",sans-serif}#ad::placeholder,#ozl input::placeholder{color:#a9b4cf;font-weight:400}
 .seg{display:flex;gap:8px}.seg label{flex:1;position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:2px solid rgba(240,198,100,.35);font-weight:700}
 .seg input:checked+span{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.wrap{flex-wrap:wrap}.wrap label{flex:0 0 auto}.wrap span{padding:0 14px;font-size:15px;min-height:46px}
+nav{grid-column:1/-1;display:flex;justify-self:center;gap:4px;padding:4px;border-radius:14px;background:#0f2452;align-self:start}nav a{padding:10px 22px;border-radius:11px;color:var(--paper);text-decoration:none;font-weight:700}nav a[aria-current]{background:var(--gold);color:#1c1503}nav a:not([aria-current]):hover{background:rgba(240,198,100,.16)}
 .clr span{font-size:15px}.clr label:nth-child(1) span{background:#1a3a7c}.clr label:nth-child(2) span{background:#641b2c}.clr label:nth-child(3) span{background:#115647}
 #wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:12px;background:var(--paper);color:var(--deep);font-weight:700;white-space:nowrap}
 .btn.pri{position:relative;overflow:hidden}#bar{position:absolute;inset:0;background:rgba(255,255,255,.45);transform-origin:left;transform:scaleX(0)}#lab{position:relative}
 [hidden]{display:none!important}
-@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:14px;padding:12px 16px 36px}#frame{height:auto;width:min(100%,calc((100svh - 190px)*9/16));min-width:220px;box-shadow:0 0 0 1px rgba(240,198,100,.5)}.side{width:100%;max-width:430px;display:flex;flex-direction:column}#go{order:-3;margin-bottom:6px}#st{order:-2;text-align:center;margin-bottom:6px}h1{font-size:32px;text-align:center;margin-bottom:8px}.pick{order:-1;margin-bottom:16px}#save{order:0}#h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.own{order:2}}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:12px;padding:10px 16px 36px}#frame{position:relative;top:0;height:auto;width:min(100%,calc((100svh - 236px)*9/16));min-width:220px;box-shadow:0 0 0 1px rgba(240,198,100,.5)}.side{width:100%;max-width:430px;display:flex;flex-direction:column}#go{order:-3;margin-bottom:6px}#st{order:-2;text-align:center;margin-bottom:6px}h1{font-size:32px;text-align:center;margin-bottom:8px}.pick{order:-1;margin-bottom:16px}#save{order:0}#h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
+  <nav aria-label="Tebrik türü"><a href="./" aria-current="page">Altın kalem</a><a href="kandil/">3B kart</a></nav>
   <div id="frame">
     <img src="mirac-video/afis.jpg" width="720" height="1280" alt="Çini bordürlü lacivert kâğıtta altın yazıyla: Miraç Kandiliniz mübarek olsun">
     <video id="v" playsinline muted loop hidden aria-label="Kamış kalem tutan bir el altın mürekkeple Miraç Kandiliniz mübarek olsun yazıyor"></video>
@@ -58,47 +59,66 @@ select{width:100%;min-height:52px;padding:0 40px 0 14px;border-radius:12px;borde
   <div class="side">
     <h1 id="h">Miraç Kandiliniz mübarek olsun</h1>
     <div class="pick">
-      <label class="wide"><b>Hangi gün?</b><select id="gun"><optgroup label="Kandiller ve Cuma"><option value="mirac">Miraç Kandili</option><option value="berat">Berat Kandili</option><option value="kadir">Kadir Gecesi</option><option value="mevlid">Mevlid Kandili</option><option value="regaip">Regaip Kandili</option><option value="cuma">Cuma</option></optgroup><optgroup label="Dinî bayramlar"><option value="ramazan">Ramazan Bayramı</option><option value="kurban">Kurban Bayramı</option></optgroup><optgroup label="Millî bayramlar"><option value="23nisan">23 Nisan</option><option value="19mayis">19 Mayıs</option><option value="zafer">Zafer Bayramı</option><option value="cumhuriyet">Cumhuriyet Bayramı</option></optgroup></select></label>
-      <label class="wide"><b>Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
-      <fieldset class="wide"><legend>Hitap</legend><div class="seg"><label><input type="radio" name="hit" value="siz" checked><span>Siz</span></label><label><input type="radio" name="hit" value="sen"><span>Sen</span></label></div></fieldset>
-      <fieldset class="wide"><legend>Kâğıt</legend><div class="seg clr"><label><input type="radio" name="pap" value="lacivert" checked><span>Lacivert</span></label><label><input type="radio" name="pap" value="bordo"><span>Bordo</span></label><label><input type="radio" name="pap" value="zumrut"><span>Zümrüt</span></label></div></fieldset>
+      <fieldset><legend>Yazı</legend><div class="seg "><label><input type="radio" name="yaz" value="turkce" checked><span>Türkçe</span></label><label><input type="radio" name="yaz" value="hat"><span>Hat sanatı</span></label></div></fieldset>
+      <fieldset><legend>Ne için?</legend><div class="seg wrap"><label><input type="radio" name="kat" value="kandil" checked><span>Cuma ve kandil</span></label><label><input type="radio" name="kat" value="dini"><span>Dinî bayram</span></label><label><input type="radio" name="kat" value="milli"><span>Millî bayram</span></label><label><input type="radio" name="kat" value="dogum"><span>Doğum günü</span></label><label><input type="radio" name="kat" value="sunnet"><span>Sünnet</span></label><label><input type="radio" name="kat" value="dugun"><span>Düğün</span></label><label><input type="radio" name="kat" value="ozel"><span>Kendi yazın</span></label></div></fieldset>
+      <label id="gunl"><b id="gunb">Hangi gün?</b><select id="gun"></select></label>
+      <div id="ozl" hidden><label><b>Büyük yazı</b><input id="o1" maxlength="14" value="Teşekkürler" autocomplete="off"></label><label><b>İkinci satır</b><input id="o2" maxlength="20" value="güzel" autocomplete="off"></label><label><b>Son satır</b><input id="o3" maxlength="20" value="dilekleriniz için" autocomplete="off"></label></div>
+      <label><b>Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+      <fieldset id="hitl"><legend>Hitap</legend><div class="seg "><label><input type="radio" name="hit" value="siz" checked><span>Siz</span></label><label><input type="radio" name="hit" value="sen"><span>Sen</span></label></div></fieldset>
+      <fieldset><legend>Kâğıt</legend><div class="seg clr"><label><input type="radio" name="pap" value="lacivert" checked><span>Lacivert</span></label><label><input type="radio" name="pap" value="bordo"><span>Bordo</span></label><label><input type="radio" name="pap" value="zumrut"><span>Zümrüt</span></label></div></fieldset>
+      <fieldset><legend>Müzik</legend><div class="seg "><label><input type="radio" name="muz" value="ney" checked><span>Ney</span></label><label><input type="radio" name="muz" value="yok"><span>Müziksiz</span></label></div></fieldset>
     </div>
     <button class="btn pri" id="go"><span id="bar"></span><span id="lab">Gönder</span></button>
     <p id="st" role="status"></p>
     <a class="btn" id="save" href="mirac-video/mirac-kandili.mp4?v=3" download="mirac-kandili.mp4">Videoyu indir</a>
-    <div class="own">
-      <p>Üç boyutlu, açılan bir kart mı istersiniz? Kandilleri alıcı kendisi yakar.</p>
-      <a class="btn" href="kandil/">Kendi kartını hazırla</a>
-    </div>
   </div>
 </main>
 <script>
 {
 /* raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page */
-const VER=5;
+const VER=6;
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('v'),c=$('cv'),READY='mirac-video/mirac-kandili.mp4?v=3';
-/* words for every day: [title, line for Siz, line for Sen, wish] */
-const DAY={mirac:['Miraç','Kandiliniz','Kandilin'],berat:['Berat','Kandiliniz','Kandilin'],kadir:['Kadir','Geceniz','Gecen'],mevlid:['Mevlid','Kandiliniz','Kandilin'],regaip:['Regaip','Kandiliniz','Kandilin'],cuma:['Cumanız',0,0,'mübarek olsun','Cuman'],ramazan:['Ramazan','Bayramınız','Bayramın'],kurban:['Kurban','Bayramınız','Bayramın'],'23nisan':['23 Nisan','Bayramınız','Bayramın','kutlu olsun'],'19mayis':['19 Mayıs','Bayramınız','Bayramın','kutlu olsun'],zafer:['Zafer','Bayramınız','Bayramın','kutlu olsun'],cumhuriyet:['Cumhuriyet','Bayramınız','Bayramın','kutlu olsun']};
+/* what can be written. siz / sen: [big word, second line, last line]; orn: ornament; hat: word in yazi/hat.json */
+const K=(t,n,hat)=>({t:n,siz:[t,'Kandiliniz','mübarek olsun'],sen:[t,'Kandilin','mübarek olsun'],hat}),B=(t,n,hat,w)=>({t:n,siz:[t,'Bayramınız',w||'mübarek olsun'],sen:[t,'Bayramın',w||'mübarek olsun'],hat});
+const CAT={
+ kandil:{q:'Hangi gün?',d:{mirac:K('Miraç','Miraç Kandili','mirac'),berat:K('Berat','Berat Kandili','berat'),kadir:{t:'Kadir Gecesi',siz:['Kadir','Geceniz','mübarek olsun'],sen:['Kadir','Gecen','mübarek olsun'],hat:'kadir'},mevlid:K('Mevlid','Mevlid Kandili','mevlid'),regaip:K('Regaip','Regaip Kandili','regaip'),cuma:{t:'Cuma',siz:['Cumanız','','mübarek olsun'],sen:['Cuman','','mübarek olsun'],hat:'cuma'}}},
+ dini:{q:'Hangi bayram?',d:{ramazan:B('Ramazan','Ramazan Bayramı','ramazan'),kurban:B('Kurban','Kurban Bayramı','kurban')}},
+ milli:{q:'Hangi bayram?',quiet:1,d:{'23nisan':B('23 Nisan','23 Nisan',0,'kutlu olsun'),'19mayis':B('19 Mayıs','19 Mayıs',0,'kutlu olsun'),zafer:B('Zafer','Zafer Bayramı',0,'kutlu olsun'),cumhuriyet:B('Cumhuriyet','Cumhuriyet Bayramı',0,'kutlu olsun')}},
+ dogum:{q:'Hangi yazı?',quiet:1,orn:'lale',d:{dogumgunu:{t:'Doğum günün kutlu olsun',siz:['Doğum','Gününüz','kutlu olsun'],sen:['Doğum','Günün','kutlu olsun']},nice:{t:'Nice mutlu yıllara',siz:['Nice','mutlu','yıllara']}}},
+ sunnet:{q:'Hangi yazı?',quiet:1,d:{masallah:{t:'Maşallah, sünnetin hayırlı olsun',siz:['Maşallah','Sünnetiniz','hayırlı olsun'],sen:['Maşallah','Sünnetin','hayırlı olsun']},sunnet:{t:'Sünnet düğününüz hayırlı olsun',siz:['Sünnet','Düğününüz','hayırlı olsun']}}},
+ dugun:{q:'Hangi yazı?',quiet:1,orn:'yuzuk',ph:'Ayşe ve Ali',d:{omur:{t:'Bir ömür boyu mutluluklar',siz:['Bir Ömür','boyu','mutluluklar']},dugun:{t:'Düğününüz mübarek olsun',siz:['Düğününüz','','mübarek olsun']},nisan:{t:'Nişanınız hayırlı olsun',siz:['Nişanınız','','hayırlı olsun']}}},
+ ozel:{quiet:1,orn:'lale',d:{ozel:{t:'Kendi yazın',siz:null}}}};
 /* last day of each occasion in 2027, Türkiye calendar */
 const CAL=[[104,'mirac'],[122,'berat'],[305,'kadir'],[311,'ramazan'],[423,'23nisan'],[518,'kurban'],[519,'19mayis'],[813,'mevlid'],[830,'zafer'],[1029,'cumhuriyet'],[1202,'regaip'],[1224,'mirac']];
-{const n=new Date(),day=q=>new Date(2027,(q/100|0)-1,q%100,23,59),x=CAL.find(q=>day(q[0])>=n),near=x&&day(x[0])-n<4.2*864e5;let g=n.getDay()===5&&!near?'cuma':x?x[1]:'cuma';const h=location.hash.slice(1);if(DAY[h])g=h;$('gun').value=g}
-const val=n=>document.querySelector('[name='+n+']:checked').value;
-function words(){const d=DAY[$('gun').value],sen=val('hit')==='sen',w=d[3]||'mübarek olsun';return d[1]?[d[0],d[sen?2:1],w]:[sen?d[4]:d[0],null,w]}
-const who=()=>$('ad').value.trim().replace(/\s+/g,' ').split(' ').map(w=>w?w[0].toLocaleUpperCase('tr')+w.slice(1):w).join(' ');
-const isReady=()=>!who()&&$('gun').value==='mirac'&&val('hit')==='siz'&&val('pap')==='lacivert';
+const val=n=>document.querySelector('[name='+n+']:checked').value,put=(n,v)=>{document.querySelector('[name='+n+'][value='+v+']').checked=true},catOf=g=>Object.keys(CAT).find(k=>CAT[k].d[g]);
+function fill(g){const c=CAT[val('kat')],ids=Object.keys(c.d);$('gun').replaceChildren(...ids.map(i=>new Option(c.d[i].t,i)));$('gun').value=g&&c.d[g]?g:ids.includes('mirac')?next(ids):ids[0];$('gunb').textContent=c.q||'';$('gunl').hidden=ids.length<2;$('ad').placeholder=c.ph||'Ayşe Teyze'}
+const day=q=>new Date(2027,(q/100|0)-1,q%100,23,59);
+function next(ids){const x=CAL.find(q=>ids.includes(q[1])&&day(q[0])>=new Date());return x?x[1]:ids[0]}
+const item=()=>CAT[val('kat')].d[$('gun').value];
+/* only offer what makes sense for the choice */
+function fit(){const c=CAT[val('kat')],it=item();$('ozl').hidden=val('kat')!=='ozel';$('hitl').hidden=!it.sen;const h=document.querySelector('[name=yaz][value=hat]');if(!it.hat&&h.checked)put('yaz','turkce')}
+function quiet(){put('muz',CAT[val('kat')].quiet?'yok':'ney')}
+{const n=new Date(),x=CAL.find(q=>day(q[0])>=n),near=x&&day(x[0])-n<4.2*864e5;let g=n.getDay()===5&&!near?'cuma':x?x[1]:'cuma';let h=location.hash.slice(1),hat=h.endsWith('-hat');if(hat)h=h.slice(0,-4);if(catOf(h))g=h;put('kat',catOf(g));fill(g);if(hat)put('yaz','hat');quiet();fit()}
+function words(){if(val('kat')==='ozel')return['o1','o2','o3'].map(i=>$(i).value.trim().replace(/\s+/g,' '));const d=item();return val('hit')==='sen'&&d.sen||d.siz}
+const who=()=>$('ad').value.trim().replace(/\s+/g,' ').split(' ').map(w=>w&&w!=='ve'?w[0].toLocaleUpperCase('tr')+w.slice(1):w).join(' ');
+const isReady=()=>!who()&&$('gun').value==='mirac'&&val('yaz')==='turkce'&&val('hit')==='siz'&&val('pap')==='lacivert'&&val('muz')==='ney';
+/* where the lines go */
+function lay(){const c=Yazi.clean,w=words().map(c),n=c(who()),o=!!n,L=[];if(val('yaz')==='hat'){L.push([item().hat,'hat',o?560:490],[w[1]?w[0]+' '+w[1]:w[0],1,o?1125:1060],[w[2],2,o?1335:1275])}
+ else{const[a,b,d]=w;if(a&&b&&d)L.push([a,0,o?800:745],[b,1,o?1182:1130],[d,2,o?1370:1335]);else{const q=[a,b,d].filter(Boolean);if(q[0])L.push([q[0],0,o?840:800]);if(q[1])L.push([q[1],2,o?1230:1200])}}
+ if(n)L.unshift([n,1,w[1]||val('yaz')==='hat'?455:470,1]);return L}
 let file=null,url='',mode='',job=0,run=0,eng=null,t0=0,fast=false,busy=false,halt=false;const au=new Audio();au.loop=true;au.preload='none';const tune=()=>{const u='yazi/'+(who()?'muzik-isim':'muzik')+'.aac?v='+VER;if(au.getAttribute('src')!==u)au.src=u};
 const say=t=>$('st').textContent=t,lab=(t,p)=>{$('lab').textContent=t;$('bar').style.transform='scaleX('+(p||0)+')'};
-const name=()=>$('gun').value+'-tebrik';
+const name=()=>$('gun').value+(val('yaz')==='hat'?'-hat':'')+'-tebrik';
 function show(f){file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('save').href=url;$('save').download=f.name;$('save').textContent=f.type==='video/mp4'?'Videoyu indir':'Resmi indir';$('save').hidden=false;lab('Gönder');if(f.type!=='video/mp4')return;
- run++;au.pause();v.src=url;v.hidden=false;c.hidden=true;$('wait').hidden=true;$('snd').hidden=false;if(still){v.controls=true;v.loop=false;$('snd').hidden=true}else v.play().catch(()=>{})}
+ run++;au.pause();v.src=url;v.hidden=false;c.hidden=true;$('wait').hidden=true;$('snd').hidden=mode==='live'&&val('muz')==='yok';if(still){v.controls=true;v.loop=false;$('snd').hidden=true}else v.play().catch(()=>{})}
 const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(Error(u))};document.head.append(e)});
 const engine=()=>eng||(eng=(async()=>{await script('vendor/three-0.149.0.min.js');await Promise.all([script('yazi/motor.js?v='+VER),script('vendor/mp4-muxer-5.2.2.js')]);await Yazi.init(c,'yazi/','?v='+VER)})().catch(e=>{eng=null;throw e}));
 /* live writing on the page */
-function play(){const me=++run;let n=0,sum=0,last=0,w=540;Yazi.size(w,960);t0=performance.now();(function f(now){if(me!==run)return;if(!document.hidden&&!busy){let t=(performance.now()-t0)/1000;if(!au.paused&&au.readyState>1)t=au.currentTime;else if(t>Yazi.ink.dur){t0=performance.now();t=0}if(still)t=26.5;Yazi.draw(Math.min(t,Yazi.ink.dur));if(last){const d=now-last;if(d<400){sum+=d;if(++n===40){const a=sum/n;fast=a<21;if(a>42&&w>360){w=360;Yazi.size(360,640)}n=sum=0}}}last=now;if(still)return}else last=0;requestAnimationFrame(f)})(performance.now())}
-async function change(){const me=++job;halt=true;file=null;say('');document.querySelector('#frame img').style.filter=isReady()?'':'blur(22px) brightness(.55)';$('h').textContent=(who()?who()+', ':'')+words().filter(Boolean).join(' ');const g='#'+$('gun').value;if(location.hash!==g)history.replaceState(null,'',g);$('save').hidden=true;
+function play(){const me=++run;let n=0,sum=0,last=0,w=540;Yazi.size(w,960);t0=performance.now();(function f(now){if(me!==run)return;if(!document.hidden&&!busy){let t=(performance.now()-t0)/1000;if(!au.paused&&au.readyState>1)t=au.currentTime;else if(t>Yazi.ink.dur){t0=performance.now();t=0}if(still)t=Yazi.ink.dur-1;Yazi.draw(Math.min(t,Yazi.ink.dur));if(last){const d=now-last;if(d<400){sum+=d;if(++n===40){const a=sum/n;fast=a<21;if(a>42&&w>360){w=360;Yazi.size(360,640)}n=sum=0}}}last=now;if(still)return}else last=0;requestAnimationFrame(f)})(performance.now())}
+async function change(){const me=++job;halt=true;file=null;say('');document.querySelector('#frame img').style.filter=isReady()?'':'blur(22px) brightness(.55)';$('h').textContent=(who()?who()+(val('kat')==='dugun'?': ':', '):'')+words().filter(Boolean).join(' ');fit();const g='#'+$('gun').value+(val('yaz')==='hat'?'-hat':'');if(location.hash!==g)history.replaceState(null,'',g);$('save').hidden=true;
  if(isReady()){mode='ready';run++;au.pause();c.hidden=true;v.hidden=true;$('snd').hidden=true;$('wait').hidden=true;$('save').hidden=false;$('save').href=READY;$('save').download='mirac-kandili.mp4';$('save').textContent='Videoyu indir';lab('Gönder');if(!(navigator.connection&&navigator.connection.saveData))get(me).catch(()=>{});return}
  mode='live';lab('Videoyu hazırla');$('wait').textContent='Kalem hazırlanıyor…';$('wait').hidden=false;$('snd').hidden=true;
- try{await engine();while(busy)await new Promise(r=>setTimeout(r,30));if(me!==job)return;await new Promise(r=>setTimeout(r,30));const w=words(),n=Yazi.clean(who()),d=n?(w[1]?[0,62,55]:[0,40,30]):[0,0,0],L=w[1]?[[w[0],0,745+d[2]],[w[1],1,1130+d[1]-10*!!n],[w[2],2,1335+d[2]-20*!!n]]:[[w[0],0,800+d[1]],[w[2],2,1200+d[2]]];if(n)L.unshift([n,1,w[1]?455:470,1]);Yazi.set(L,val('pap'));tune();c.setAttribute('aria-label','Kamış kalem tutan bir el altın mürekkeple yazıyor: '+[n,...w].filter(Boolean).join(' '));v.pause();v.hidden=true;c.hidden=false;$('wait').hidden=true;$('snd').hidden=still;play();if(!v.muted){au.currentTime=0;au.play().catch(mute)}}
+ try{await engine();while(busy)await new Promise(r=>setTimeout(r,30));if(me!==job)return;await new Promise(r=>setTimeout(r,30));const L=lay();if(!L.length){$('wait').hidden=true;lab('Videoyu hazırla');say('Önce bir yazı yazın.');return}const mute=val('muz')==='yok';Yazi.set(L,val('pap'),{orn:CAT[val('kat')].orn||'hilal',mute});if(!mute)tune();c.setAttribute('aria-label','Kamış kalem tutan bir el altın mürekkeple yazıyor: '+[who(),...words()].filter(Boolean).join(' '));v.pause();v.hidden=true;c.hidden=false;$('wait').hidden=true;$('snd').hidden=still||mute;if(mute)au.pause();play();if(!mute&&!v.muted){au.currentTime=0;au.play().catch(mute)}}
  catch(e){console.error(e);if(me!==job)return;$('wait').hidden=true;lab('Yeniden dene');say('Kalem bu cihazda açılamadı. Aşağıdan kart hazırlayabilirsiniz.')}}
 let ld=null;function get(me){return(ld||(ld=fetch(READY).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{ld=null;throw e}))).then(b=>{if(me===job)show(new File([b],'mirac-kandili.mp4',{type:'video/mp4'}))})}
 function mute(){v.muted=true;au.pause();$('snd').textContent='Sesi aç'}
@@ -108,10 +128,17 @@ async function send(){if(!navigator.canShare||!navigator.canShare({files:[file]}
 /* turns the writing into a film on this device */
 async function make(){const me=job;busy=true;halt=false;au.pause();let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch{}say('Video bu cihazda hazırlanıyor. Lütfen bu sayfada kalın.');lab('Hazırlanıyor %0 · Vazgeç',0);
  try{const b=await Yazi.film({big:fast,stop:()=>halt,progress:p=>lab('Hazırlanıyor %'+Math.round(p*100)+' · Vazgeç',p)});if(me===job){show(new File([b],name()+'.mp4',{type:'video/mp4'}));say('Videonuz hazır. Gönder’e dokunun.')}}
- catch(e){if(e.message==='stop'){if(me===job){say('');lab('Videoyu hazırla')}}else{console.error(e);if(me===job){Yazi.size(1080,1920);Yazi.draw(26.5);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));show(new File([b],name()+'.jpg',{type:'image/jpeg'}));say('Bu tarayıcı video hazırlayamıyor; yerine resim hazırladım. Gönder’e dokunun.')}}}
+ catch(e){if(e.message==='stop'){if(me===job){say('');lab('Videoyu hazırla')}}else{console.error(e);if(me===job){Yazi.size(1080,1920);Yazi.draw(Yazi.ink.dur-1);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));show(new File([b],name()+'.jpg',{type:'image/jpeg'}));say('Bu tarayıcı video hazırlayamıyor; yerine resim hazırladım. Gönder’e dokunun.')}}}
  finally{busy=false;if(wl)wl.release().catch(()=>{});if(!c.hidden&&me===job)play()}}
-$('go').onclick=async()=>{if(busy){halt=true;return}if(file)return send();if(mode==='ready'){say('Video yükleniyor…');const me=job;try{await get(me);say('');await send()}catch{say('Video yüklenemedi. İnternetinizi kontrol edip yeniden deneyin.')}return}if(c.hidden)return change();make()};
-const chosen=()=>{change();if(innerWidth<781)scrollTo({top:0,behavior:still?'auto':'smooth'})};$('gun').onchange=chosen;let wt=0,was='';$('ad').oninput=()=>{clearTimeout(wt);wt=setTimeout(()=>{if(who()!==was){was=who();change()}},900)};$('ad').onkeydown=e=>{if(e.key==='Enter')$('ad').blur()};$('ad').onchange=()=>{clearTimeout(wt);if(who()!==was){was=who();change()}if(innerWidth<781)scrollTo({top:0,behavior:still?'auto':'smooth'})};document.querySelectorAll('[type=radio]').forEach(r=>r.onchange=chosen);change();
+$('go').onclick=async()=>{if(busy){halt=true;return}if(file)return send();if(mode==='ready'){say('Video yükleniyor…');const me=job;try{await get(me);say('');await send()}catch{say('Video yüklenemedi. İnternetinizi kontrol edip yeniden deneyin.')}return}if(c.hidden||!words().some(w=>Yazi.clean(w)))return change();make()};
+const chosen=()=>{change();if(innerWidth<781)scrollTo({top:0,behavior:still?'auto':'smooth'})};$('gun').onchange=chosen;
+document.querySelectorAll('[name=kat]').forEach(r=>r.onchange=()=>{fill();quiet();chosen()});
+/* hat words exist for the holy days only: move there if needed */
+document.querySelectorAll('[name=yaz]').forEach(r=>r.onchange=()=>{if(val('yaz')==='hat'&&!item().hat){put('kat','kandil');fill();quiet()}chosen()});
+document.querySelectorAll('[name=hit],[name=pap],[name=muz]').forEach(r=>r.onchange=chosen);
+let wt=0;const texts=['ad','o1','o2','o3'],now=()=>texts.map(i=>$(i).value.trim()).join('|');let was=now();const typed=()=>{clearTimeout(wt);if(now()!==was){was=now();change()}};
+for(const i of texts){$(i).oninput=()=>{clearTimeout(wt);wt=setTimeout(typed,900)};$(i).onkeydown=e=>{if(e.key==='Enter')$(i).blur()};$(i).onchange=()=>{typed();if(innerWidth<781)scrollTo({top:0,behavior:still?'auto':'smooth'})}}
+change();
 /* gold dust on the night sky, drifting away from the pointer */
 if(!still){const c=$('sky'),x=c.getContext('2d');let W,H,P,mx=-999,my=-999;const fit=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.min(110,W*H/9000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.5,s:.06+Math.random()*.2,a:Math.random()*6.28,vx:0}))};fit();let lw=W;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fit()}});addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
  (function f(t){if(!document.hidden){x.clearRect(0,0,W,H);for(const p of P){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110&&d>1)p.vx+=dx/d*.05;p.vx*=.96;p.y-=p.s;p.x+=p.vx+Math.sin(t/2400+p.a)*.08;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}x.globalAlpha=.25+.45*(.5+.5*Math.sin(t/900+p.a*3));x.fillStyle='#f0c664';x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}}requestAnimationFrame(f)})(0)}

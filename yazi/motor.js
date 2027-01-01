@@ -1,5 +1,6 @@
 /* Gold handwriting, drawn live: a hand with a reed pen writes three lines on paper.
    harf.json  = pen paths of the letters (traced from the Parisienne font, OFL)
+   hat.json   = eight words in talik (from Noto Nastaliq Urdu, OFL), outline and pen order
    el.bin     = the hand and sleeve (hand mesh from webxr-input-profiles, MIT), in three close poses
    Everything is a function of time, so the same picture can be shown live or turned into a video. */
 (()=>{
@@ -13,8 +14,8 @@ function resamp(p,step){const d=[0];for(let i=1;i<p.length;i++)d.push(d[i-1]+Mat
 const width=s=>{let w=0;[...s].forEach((c,i)=>{w+=F.g[c][0]+(i?F.k[s[i-1]+c]||0:0)});return w/1000};
 function box(s){let x=0,l=1e9,r=-1e9;[...s].forEach((c,i)=>{const g=F.g[c];if(i)x+=(F.k[s[i-1]+c]||0)/1000;for(const q of[...g[1],...g[2]])for(let j=0;j<q.length;j+=2){l=Math.min(l,x+q[j]/1000);r=Math.max(r,x+q[j]/1000)}x+=g[0]/1000});return[l-.02,r+.02]}
 const low=s=>{let m=0;for(const c of s)for(const q of F.g[c][1])for(let j=1;j<q.length;j+=2)m=Math.max(m,q[j]/1000);return m};
-function layout(lines){
- const A=42*Math.PI/180,NV=[Math.cos(A),-Math.sin(A)],SEG=[],DIA=[],P=[];let t=START,nameEnd=0,moonFrom=0;
+function layout(lines,opt={}){
+ const A=42*Math.PI/180,NV=[Math.cos(A),-Math.sin(A)],SEG=[],DIA=[],P=[],OUT=[],TQ=[];let t=START,nameEnd=0;
  function add(a,o){const{sp,kind,size,nib,cont,tail,mark,shift}=o;
   let dot=false;if(mark){const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]);dot=Math.hypot(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))<size*.13;if(dot){const mx=xs.reduce((q,v)=>q+v,0)/xs.length+size*(.03+(shift||0)),my=ys.reduce((q,v)=>q+v,0)/ys.length-size*(shift?.045:.075);a=[[mx-.6,my-.6],[mx,my],[mx+.6,my+.6]]}}
   a=resamp(a,.8);if(a.length>24){const x=gauss(a.map(p=>p[0]),4),y=gauss(a.map(p=>p[1]),4),n=a.length;a=a.map((p,i)=>{const f=Math.min(1,Math.min(i,n-1-i)/10);return[p[0]+(x[i]-p[0])*f,p[1]+(y[i]-p[1])*f]});a=resamp(a,.8)}const N=a.length;let vel;
@@ -35,17 +36,26 @@ function layout(lines){
   let s0=0,bd=1e9;for(let i=0;i<Math.min(60,n);i++){const q=Math.hypot(w[i][0]-x,w[i][1]-y);if(q<bd){bd=q;s0=i}}
   add(w.slice(s0),{...o,sp:[700,456,720][kind],cont:true,tail:true})}
  const LS=665/(()=>{const b=box('mübarek olsun');return b[1]-b[0]})();
- lines.forEach((ln,li)=>{const[txt,kind,base,who]=ln,b=box(txt),fitw=w=>w/(b[1]-b[0]),size=who?Math.min(190,fitw(590)):kind===0?Math.min(236,fitw(600),low(txt)>.2?84/low(txt):1e9):Math.min(LS,fitw(kind===1?640:665)),nib=who?Math.max(13,Math.min(20,25*size/238)):kind===0?Math.max(17,Math.min(26,25*size/238)):13,x0=(W-(b[1]-b[0])*size)/2-b[0]*size-[44,26,34][kind],o={size,nib,kind,sp:(who?1.5:kind===0?1.15:3)*560};if(li)t+=.42;
+ const brush=(pts,rad,sp)=>{const tt=add(pts,{sp,size:100,kind:3,nib:0}),N=tt.length,c=P.slice(-N),n=i=>{const a=c[Math.max(0,i-2)],b=c[Math.min(N-1,i+2)],l=Math.hypot(b[1]-a[1],b[2]-a[2])||1,q=rad(i/(N-1));return[-(b[2]-a[2])/l*q,(b[1]-a[1])/l*q]};for(let i=1;i<N;i++)SEG.push([tt[i],[c[i-1][1],c[i-1][2]],[c[i][1],c[i][2]],n(i-1),n(i),null])};
+ const bez=(p,n=40)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[0,1].map(z=>u*u*u*p[z]+3*u*u*t*p[2+z]+3*u*t*t*p[4+z]+t*t*t*p[6+z])});
+ function hat(key,top){const H=F.hat[key],k=Math.min(600/H.w,330/H.h),x0=(W-H.w*k)/2,y0=top+(330-H.h*k)/2;OUT.push({d:H.d,k,x0,y0});let was=0;for(const[mark,q]of H.s){if(mark&&!was){t+=.15;was=1}const a=[],rr=[],L=[0];for(let j=0;j<q.length;j+=3){a.push([x0+q[j]*k,y0+q[j+1]*k]);rr.push(q[j+2]*k);if(j)L.push(L[L.length-1]+Math.hypot(a[a.length-1][0]-a[a.length-2][0],a[a.length-1][1]-a[a.length-2][1]))}
+   const tt=add(a,{sp:mark?900:640,size:200,kind:3,nib:0}),N=tt.length,c=P.slice(-N),T0=L[L.length-1]||1;let j=0;for(let i=1;i<N;i++){const d=i/(N-1)*T0;while(j<L.length-2&&L[j+1]<d)j++;const R=Math.max(rr[j],rr[Math.min(rr.length-1,j+1)])*1.3+6,A=c[Math.max(0,i-3)],B=c[Math.min(N-1,i+3)],l=Math.hypot(B[1]-A[1],B[2]-A[2])||1,u=[(B[1]-A[1])/l,(B[2]-A[2])/l],e0=i===1?R:2,e1=i===N-1?R:2;TQ.push([tt[i],[c[i-1][1]-u[0]*e0,c[i-1][2]-u[1]*e0],[c[i][1]+u[0]*e1,c[i][2]+u[1]*e1],[-u[1]*R,u[0]*R]])}}
+  /* anything the pen path missed shows when the word is finished */
+  TQ.push([t+.05,[x0,y0+H.h*k/2],[x0+H.w*k,y0+H.h*k/2],[0,H.h*k/2+4]]);t+=.15}
+ lines.forEach((ln,li)=>{if(ln[1]==='hat'){if(li)t+=.42;hat(ln[0],ln[2]);nameEnd=t;return}const[txt,kind,base,who]=ln,b=box(txt),fitw=w=>w/(b[1]-b[0]),size=who?Math.min(190,fitw(590)):kind===0?Math.min(236,fitw(600),low(txt)>.2?84/low(txt):1e9):Math.min(LS,fitw(kind===1?640:665)),nib=who?Math.max(13,Math.min(20,25*size/238)):kind===0?Math.max(17,Math.min(26,25*size/238)):13,x0=(W-(b[1]-b[0])*size)/2-b[0]*size-[44,26,34][kind],o={size,nib,kind,sp:(who?1.5:kind===0?1.15:3)*560};if(li)t+=.42;
   let X=0,i=0,ex=null;const words=txt.split(' ');words.forEach((wd,wi)=>{let first=true;const marks=[];for(const ch of wd){if(i)X+=(F.k[txt[i-1]+ch]||0)/1000;const g=F.g[ch],M=q=>{const r=[];for(let j=0;j<q.length;j+=2)r.push([x0+(X+q[j]/1000)*size,base+q[j+1]/1000*size]);return r};
     g[1].forEach(q=>{ex=M(q);add(ex,{...o,cont:!first});first=false});const two='öüÖÜ'.includes(ch);g[2].forEach((q,j)=>marks.push([M(q),two?(j?.022:-.022):0]));X+=g[0]/1000;i++}
    if(wi===words.length-1)tail(kind,ex,x0+b[0]*size,x0+b[1]*size,o,kind?0:Math.max(0,low(txt)*size+nib+10-(ex[ex.length-1][1]-base+132)));if(marks.length)t+=.1;marks.forEach(m=>add(m[0],{...o,mark:true,shift:m[1]}));X+=F.g[' '][0]/1000;i++;t+=.12});if(kind===0)nameEnd=t});
+ const named=lines.some(l=>l[3]),oy=named?1535:350;
+ if(opt.orn==='lale'){t+=.25;const z=.78,X=540,Y=oy-10,at=p=>p.map((v,i)=>(i%2?Y:X)+v*z),sw=(a,b,c)=>f=>(f<.5?a+(b-a)*sm(0,.5,f):b+(c-b)*sm(.5,1,f));for(const[p,q]of[[[0,36,-44,32,-46,-14,-28,-48],sw(1.6,6.5,1.2)],[[0,36,44,32,46,-14,28,-48],sw(1.6,6.5,1.2)],[[0,-58,-24,-28,-18,6,0,20],sw(1,5,1.4)],[[0,-58,24,-28,18,6,0,20],sw(1,5,1.4)],[[0,36,0,58,5,74,-4,96],sw(3,3,1.4)],[[0,82,18,76,36,62,42,38],sw(1.2,6,1)]])brush(bez(at(p)),q,430);DIA.push([t-.02,t+.12,X,Y-76*z,8]);t+=.14}
+ else if(opt.orn==='yuzuk'){t+=.25;for(const c of[-21,21])brush(Array.from({length:73},(_,i)=>{const a=-Math.PI/2+(c<0?-1:1)*i/72*TAU;return[540+c+33*Math.cos(a),oy+6+33*Math.sin(a)]}),()=>4.2,430);DIA.push([t-.02,t+.12,561,oy-38,9]);t+=.14}
  /* crescent with a diamond dot, as in hat */
- moonFrom=t;t+=.25;{const cx=540,cy=lines.some(l=>l[3])?1535:350,R0=52,n=160,m=[];for(let i=0;i<n;i++){const a=(-40-280*i/(n-1))*Math.PI/180,c=[Math.cos(a),Math.sin(a)],d=[cx+R0*c[0]-cx-20,cy+R0*c[1]-cy+6],bb=d[0]*c[0]+d[1]*c[1],q=bb*bb-(d[0]**2+d[1]**2-42*42);let th=q>0?bb-Math.sqrt(q):2;th=Math.max(1.2,Math.min(th,40))*Math.min(1,Math.min(i,n-1-i)/8+.15);m.push([cx+(R0-th/2)*c[0],cy+(R0-th/2)*c[1],th/2,c])}
+ else if(opt.orn!=='yok'){t+=.25;const cx=540,cy=oy,R0=52,n=160,m=[];for(let i=0;i<n;i++){const a=(-40-280*i/(n-1))*Math.PI/180,c=[Math.cos(a),Math.sin(a)],d=[cx+R0*c[0]-cx-20,cy+R0*c[1]-cy+6],bb=d[0]*c[0]+d[1]*c[1],q=bb*bb-(d[0]**2+d[1]**2-42*42);let th=q>0?bb-Math.sqrt(q):2;th=Math.max(1.2,Math.min(th,40))*Math.min(1,Math.min(i,n-1-i)/8+.15);m.push([cx+(R0-th/2)*c[0],cy+(R0-th/2)*c[1],th/2,c])}
   const tt=add(m.map(p=>[p[0],p[1]]),{sp:430,size:100,kind:3,nib:0}),N=tt.length,at=f=>{const u=f*(n-1),i=Math.min(n-2,u|0),k=u-i;return[0,1].map(z=>m[i][3][z]+(m[i+1][3][z]-m[i][3][z])*k).map(v=>v*(m[i][2]+(m[i+1][2]-m[i][2])*k))},c=P.slice(-N);for(let i=1;i<N;i++)SEG.push([tt[i],[c[i-1][1],c[i-1][2]],[c[i][1],c[i][2]],at((i-1)/(N-1)),at(i/(N-1)),null]);
   add([[cx+26,cy-4],[cx+27,cy-3],[cx+28,cy-2]],{sp:300,size:100,kind:3,nib:0});DIA.push([t-.05,t+.1,cx+27,cy-3,15]);t+=.1}
  /* two lengths, one piece of music for each: 28 s, or 33 s with a name */
- const named=lines.some(l=>l[3]),E1=named?28.9:END,k=(E1-START)/(t-START),f=v=>START+(v-START)*k;SEG.forEach(s=>s[0]=f(s[0]));DIA.forEach(s=>{s[0]=f(s[0]);s[1]=f(s[1])});P.forEach(s=>s[0]=f(s[0]));
- return{SEG,DIA,path:P,end:E1,dur:named?32.85:DUR,named,nameEnd:f(nameEnd),k}}
+ let E1=named?28.9:END;if(opt.mute)E1=t;E1=Math.min(E1,START+(t-START)*1.45);const k=(E1-START)/(t-START),f=v=>START+(v-START)*k;TQ.forEach(s=>s[0]=f(s[0]));SEG.forEach(s=>s[0]=f(s[0]));DIA.forEach(s=>{s[0]=f(s[0]);s[1]=f(s[1])});P.forEach(s=>s[0]=f(s[0]));
+ return{SEG,DIA,path:P,end:E1,dur:opt.mute?E1+4.6:named?32.85:DUR,named,mute:!!opt.mute,OUT,TQ,nameEnd:f(nameEnd),k}}
 /* ---------- ink: coverage, relief and the moment each spot is written ---------- */
 const Y0=200,HH=1400;
 function inkMaps(L){const q=1.25,w=W*q|0,h=HH*q|0,c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,w,h);x.setTransform(q,0,0,q,0,-Y0*q);x.fillStyle='#fff';x.beginPath();
@@ -53,7 +63,7 @@ function inkMaps(L){const q=1.25,w=W*q|0,h=HH*q|0,c=cv(w,h),x=c.getContext('2d',
  const dia=(X,Y,s)=>{const u=[.788,-.616],v=[.695,.719];return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[X+(u[0]*a+v[0]*b)*s,Y+(u[1]*a+v[1]*b)*s])};
  for(const[,a,b,n,m,D]of L.SEG){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,u=D||[dx/l,dy/l],e=[u[0]*.5,u[1]*.5];poly([[a[0]-n[0]-e[0],a[1]-n[1]-e[1]],[a[0]+n[0]-e[0],a[1]+n[1]-e[1]],[b[0]+m[0]+e[0],b[1]+m[1]+e[1]],[b[0]-m[0]+e[0],b[1]-m[1]+e[1]]]);
   if(D){const w=1.45,z=[-u[1]*w,u[0]*w],o=[u[0]*.9,u[1]*.9];poly([[a[0]-z[0]-o[0],a[1]-z[1]-o[1]],[a[0]+z[0]-o[0],a[1]+z[1]-o[1]],[b[0]+z[0]+o[0],b[1]+z[1]+o[1]],[b[0]-z[0]+o[0],b[1]-z[1]+o[1]]])}}
- for(const d of L.DIA)poly(dia(d[2],d[3],d[4]));x.fill('nonzero');
+ for(const d of L.DIA)poly(dia(d[2],d[3],d[4]));x.fill('nonzero');for(const o of L.OUT){x.save();x.translate(o.x0,o.y0);x.scale(o.k,o.k);x.fill(new Path2D(o.d));x.restore()}
  const px=x.getImageData(0,0,w,h).data,N=w*h,cov=new Float32Array(N);for(let i=0;i<N;i++)cov[i]=px[i*4]/255;
  const blur=(a,s)=>{const r=Math.ceil(s*2.6),k=[];let n=0;for(let i=-r;i<=r;i++){const v=Math.exp(-i*i/2/s/s);k.push(v);n+=v}for(let i in k)k[i]/=n;const b=new Float32Array(N),K=k.length;for(let y=0;y<h;y++)for(let X=r,o=y*w+r;X<w-r;X++,o++){let v=0;for(let j=0;j<K;j++)v+=k[j]*a[o+j-r];b[o]=v}const c2=new Float32Array(N);for(let y=r;y<h-r;y++)for(let X=0,o=y*w;X<w;X++,o++){let v=0;for(let j=0;j<K;j++)v+=k[j]*b[o+(j-r)*w];c2[o]=v}return c2};
  const b1=blur(cov,.56);for(let i=0;i<N;i++)b1[i]=Math.min(1,Math.max(0,(b1[i]-.5)*1.7+.5));
@@ -65,6 +75,7 @@ function inkMaps(L){const q=1.25,w=W*q|0,h=HH*q|0,c=cv(w,h),x=c.getContext('2d',
  const V=[],Z=[],quad=(p,z)=>{for(const i of[0,1,2,0,2,3]){V.push(p[i][0]/W*2-1,(p[i][1]-Y0)/HH*2-1,0);Z.push(z)}};
  for(const[z,a,b,n,m,D]of L.SEG){const l=Math.hypot(...n)||1,l2=Math.hypot(...m)||1,n1=[n[0]*(1+4/l),n[1]*(1+4/l)],m1=[m[0]*(1+4/l2),m[1]*(1+4/l2)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,e=[dx/d*1.5,dy/d*1.5],s=[-dy/d*3.5,dx/d*3.5];quad([[a[0]-n1[0]-e[0],a[1]-n1[1]-e[1]],[a[0]+n1[0]-e[0],a[1]+n1[1]-e[1]],[b[0]+m1[0]+e[0],b[1]+m1[1]+e[1]],[b[0]-m1[0]+e[0],b[1]-m1[1]+e[1]]],z);
   if(D){const w=5,c=[-D[1]*w,D[0]*w],o=[D[0]*2.5,D[1]*2.5];quad([[a[0]-c[0]-o[0],a[1]-c[1]-o[1]],[a[0]+c[0]-o[0],a[1]+c[1]-o[1]],[b[0]+c[0]+o[0],b[1]+c[1]+o[1]],[b[0]-c[0]+o[0],b[1]-c[1]+o[1]]],z)}}
+ for(const[z,a,b,n]of L.TQ)quad([[a[0]-n[0],a[1]-n[1]],[a[0]+n[0],a[1]+n[1]],[b[0]+n[0],b[1]+n[1]],[b[0]-n[0],b[1]-n[1]]],z);
  for(const d of L.DIA)for(let i=1;i<=8;i++)quad(dia(d[2],d[3],(d[4]+3)*i/8),d[0]+(d[1]-d[0])*i/8);
  return{w,h,o,V:new Float32Array(V),Z:new Float32Array(Z)}}
 function useInk(m){const u=mat.uniforms;if(u.ink.value)u.ink.value.dispose();const t=new T.DataTexture(m.o,m.w,m.h,T.RGFormat,T.HalfFloatType);t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;u.ink.value=t;
@@ -117,7 +128,7 @@ const NZ=`float hh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 vec3 bump(vec3 N,vec3 P,float h,float k){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(det)*N-k*g);}
 `;
-async function init(canvas,base,ver){BASE=base||'';Q=ver||'';const load=(u,k)=>fetch(BASE+u+Q).then(r=>{if(!r.ok)throw Error(u);return r[k]()});const[f,meta,bin]=await Promise.all([load('harf.json','json'),load('el.json','json'),load('el.bin','arrayBuffer'),document.fonts.load('600 62px "Nunito Sans"').catch(()=>0)]);F=f;
+async function init(canvas,base,ver){BASE=base||'';Q=ver||'';const load=(u,k)=>fetch(BASE+u+Q).then(r=>{if(!r.ok)throw Error(u);return r[k]()});const[f,hats,meta,bin]=await Promise.all([load('harf.json','json'),load('hat.json','json'),load('el.json','json'),load('el.bin','arrayBuffer'),document.fonts.load('600 62px "Nunito Sans"').catch(()=>0)]);F=f;F.hat=hats;
  R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;if(!R.capabilities.isWebGL2||!R.extensions.has('EXT_color_buffer_float')&&!R.extensions.has('EXT_color_buffer_half_float'))throw Error('webgl');
  sc=new T.Scene();sc.background=new T.Color('#030914');cam=new T.PerspectiveCamera(32,W/H,10,9000);const V3=(...a)=>({value:new T.Vector3(...a)});
  mat=new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{ink:{value:null},tim:{value:null},bor:{value:border()},ft:{value:foot()},area:{value:new T.Vector4(0,Y0,W,HH)},px:{value:new T.Vector2(.5/W,.5/HH)},res:{value:new T.Vector2(W,H)},now:{value:0},foot:{value:0},sweep:{value:0},eye:V3(),tip:V3(),dir:V3(),lamp:V3(260,-420,620),penOn:{value:1},pa:V3(),pb:V3(),pf:V3()}});
@@ -153,13 +164,13 @@ function draw(t){const E=INK.end,p=penAt(t),n=INK.nameEnd,u=mat.uniforms;u.now.v
  cam.position.set(X+20*Math.sin(t*.5)*(1-k),-Y-Math.sin(tl)*Z,Math.cos(tl)*Z);cam.up.set(0,1,0);cam.lookAt(X,-Y,0);u.eye.value.copy(cam.position);u.lamp.value.set(300+60*Math.sin(t*.4)+520*sm(E+.2,E+3,t),-520+30*Math.sin(t*.9),600);
  R.render(sc,cam)}
 let sw=0,sh=0;const size=(w,h)=>{if(w===sw&&h===sh)return;sw=w;sh=h;R.setPixelRatio(1);R.setSize(w,h,false);mat.uniforms.res.value.set(w,h)};
-function set(lines,paper){INK=layout(lines);useInk(inkMaps(INK));const c=PAPER[paper]||PAPER.lacivert,u=mat.uniforms;u.pa.value.set(...c[0]);u.pb.value.set(...c[1]);u.pf.value.set(...c[2]);sc.background.set(c[3])}
+function set(lines,paper,opt){INK=layout(lines,opt);useInk(inkMaps(INK));const c=PAPER[paper]||PAPER.lacivert,u=mat.uniforms;u.pa.value.set(...c[0]);u.pb.value.set(...c[1]);u.pf.value.set(...c[2]);sc.background.set(c[3])}
 /* ---------- film: frame by frame, so a slow phone makes the same film as a fast one ---------- */
 async function music(){const b=new Uint8Array(await(await fetch(BASE+(INK.named?'muzik-isim':'muzik')+'.aac'+Q)).arrayBuffer()),o=[];for(let i=0;i+7<b.length&&b[i]===255;){const n=(b[i+3]&3)<<11|b[i+4]<<3|b[i+5]>>5;o.push(b.subarray(i+((b[i+1]&1)?7:9),i+n));i+=n}return o}
 async function pick(big){const o=[];if(big)o.push([1080,1920,'avc1.640028',55e5],[1080,1920,'avc1.4d0028',55e5]);o.push([720,1280,'avc1.64001f',32e5],[720,1280,'avc1.4d001f',32e5],[720,1280,'avc1.42e01f',32e5]);if(!window.VideoEncoder)return null;for(const[width,height,codec,bitrate]of o){const c={codec,width,height,bitrate,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported)return c}catch{}}return null}
-async function film({big,progress,stop}){const c=await pick(big);if(!c)throw Error('codec');const au=await music(),M=window.Mp4Muxer,target=new M.ArrayBufferTarget(),mx=new M.Muxer({target,fastStart:'in-memory',video:{codec:'avc',width:c.width,height:c.height,frameRate:FPS},audio:{codec:'aac',numberOfChannels:2,sampleRate:44100}});let bad=null;const v=new VideoEncoder({output:(k,m)=>mx.addVideoChunk(k,m),error:e=>bad=e});v.configure(c);const LEN=INK.dur,N=Math.round(LEN*FPS),ow=sw,oh=sh;size(c.width,c.height);
+async function film({big,progress,stop}){const c=await pick(big);if(!c)throw Error('codec');const au=INK.mute?null:await music(),M=window.Mp4Muxer,target=new M.ArrayBufferTarget(),mx=new M.Muxer({target,fastStart:'in-memory',video:{codec:'avc',width:c.width,height:c.height,frameRate:FPS},...(au?{audio:{codec:'aac',numberOfChannels:2,sampleRate:44100}}:{})});let bad=null;const v=new VideoEncoder({output:(k,m)=>mx.addVideoChunk(k,m),error:e=>bad=e});v.configure(c);const LEN=INK.dur,N=Math.round(LEN*FPS),ow=sw,oh=sh;size(c.width,c.height);
  try{for(let i=0;i<N;i++){if(bad)throw bad;if(stop&&stop())throw Error('stop');draw(i/FPS);const f=new VideoFrame(R.domElement,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});v.encode(f,{keyFrame:i%60===0});f.close();while(v.encodeQueueSize>3)await new Promise(r=>setTimeout(r,2));if(i%3===0){progress&&progress(i/N);await new Promise(r=>{const m=new MessageChannel;m.port1.onmessage=()=>r();m.port2.postMessage(0)})}}
-  await v.flush();const d=1024/44100*1e6;au.forEach((a,i)=>{const t=i*d;if(t<LEN*1e6)mx.addAudioChunkRaw(a,'key',Math.round(t),Math.round(d),i?undefined:{decoderConfig:{codec:'mp4a.40.2',numberOfChannels:2,sampleRate:44100,description:new Uint8Array([0x12,0x10])}})});mx.finalize();progress&&progress(1);return new Blob([target.buffer],{type:'video/mp4'})}finally{if(v.state!=='closed')v.close();size(ow,oh)}}
+  await v.flush();const d=1024/44100*1e6;if(au)au.forEach((a,i)=>{const t=i*d;if(t<LEN*1e6)mx.addAudioChunkRaw(a,'key',Math.round(t),Math.round(d),i?undefined:{decoderConfig:{codec:'mp4a.40.2',numberOfChannels:2,sampleRate:44100,description:new Uint8Array([0x12,0x10])}})});mx.finalize();progress&&progress(1);return new Blob([target.buffer],{type:'video/mp4'})}finally{if(v.state!=='closed')v.close();size(ow,oh)}}
 const clean=s=>{s=s.replace(/[âÂ]/g,'a').replace(/[îÎ]/g,'i').replace(/[ûÛ]/g,'u');return[...s].filter(c=>F.g[c]).join('').replace(/\s+/g,' ').trim()};
 window.Yazi={clean,init,set,draw,size,film,DUR,END,get ink(){return INK}};
 })();
