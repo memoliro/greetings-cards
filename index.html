@@ -65,7 +65,7 @@ select{width:100%;min-height:52px;padding:0 40px 0 14px;border-radius:12px;borde
     </div>
     <button class="btn pri" id="go"><span id="bar"></span><span id="lab">Gönder</span></button>
     <p id="st" role="status"></p>
-    <a class="btn" id="save" href="mirac-video/mirac-kandili.mp4" download="mirac-kandili.mp4">Videoyu indir</a>
+    <a class="btn" id="save" href="mirac-video/mirac-kandili.mp4?v=2" download="mirac-kandili.mp4">Videoyu indir</a>
     <div class="own">
       <p>Üç boyutlu, açılan bir kart mı istersiniz? Kandilleri alıcı kendisi yakar.</p>
       <a class="btn" href="kandil/">Kendi kartını hazırla</a>
@@ -75,8 +75,8 @@ select{width:100%;min-height:52px;padding:0 40px 0 14px;border-radius:12px;borde
 <script>
 {
 /* raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page */
-const VER=3;
-const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('v'),c=$('cv'),READY='mirac-video/mirac-kandili.mp4';
+const VER=4;
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('v'),c=$('cv'),READY='mirac-video/mirac-kandili.mp4?v=2';
 /* words for every day: [title, line for Siz, line for Sen, wish] */
 const DAY={mirac:['Miraç','Kandiliniz','Kandilin'],berat:['Berat','Kandiliniz','Kandilin'],kadir:['Kadir','Geceniz','Gecen'],mevlid:['Mevlid','Kandiliniz','Kandilin'],regaip:['Regaip','Kandiliniz','Kandilin'],cuma:['Cumanız',0,0,'mübarek olsun','Cuman'],ramazan:['Ramazan','Bayramınız','Bayramın'],kurban:['Kurban','Bayramınız','Bayramın'],'23nisan':['23 Nisan','Bayramınız','Bayramın','kutlu olsun'],'19mayis':['19 Mayıs','Bayramınız','Bayramın','kutlu olsun'],zafer:['Zafer','Bayramınız','Bayramın','kutlu olsun'],cumhuriyet:['Cumhuriyet','Bayramınız','Bayramın','kutlu olsun']};
 /* last day of each occasion in 2027, Türkiye calendar */
@@ -86,7 +86,7 @@ const val=n=>document.querySelector('[name='+n+']:checked').value;
 function words(){const d=DAY[$('gun').value],sen=val('hit')==='sen',w=d[3]||'mübarek olsun';return d[1]?[d[0],d[sen?2:1],w]:[sen?d[4]:d[0],null,w]}
 const who=()=>$('ad').value.trim().replace(/\s+/g,' ').split(' ').map(w=>w?w[0].toLocaleUpperCase('tr')+w.slice(1):w).join(' ');
 const isReady=()=>!who()&&$('gun').value==='mirac'&&val('hit')==='siz'&&val('pap')==='lacivert';
-let file=null,url='',mode='',job=0,run=0,eng=null,t0=0,fast=false,busy=false,halt=false;const au=new Audio();au.loop=true;au.preload='none';au.src='yazi/muzik.aac?v='+VER;
+let file=null,url='',mode='',job=0,run=0,eng=null,t0=0,fast=false,busy=false,halt=false;const au=new Audio();au.loop=true;au.preload='none';const tune=()=>{const u='yazi/'+(who()?'muzik-isim':'muzik')+'.aac?v='+VER;if(au.getAttribute('src')!==u)au.src=u};
 const say=t=>$('st').textContent=t,lab=(t,p)=>{$('lab').textContent=t;$('bar').style.transform='scaleX('+(p||0)+')'};
 const name=()=>$('gun').value+'-tebrik';
 function show(f){file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('save').href=url;$('save').download=f.name;$('save').textContent=f.type==='video/mp4'?'Videoyu indir':'Resmi indir';$('save').hidden=false;lab('Gönder');if(f.type!=='video/mp4')return;
@@ -94,11 +94,11 @@ function show(f){file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(
 const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(Error(u))};document.head.append(e)});
 const engine=()=>eng||(eng=(async()=>{await script('vendor/three-0.149.0.min.js');await Promise.all([script('yazi/motor.js?v='+VER),script('vendor/mp4-muxer-5.2.2.js')]);await Yazi.init(c,'yazi/','?v='+VER)})().catch(e=>{eng=null;throw e}));
 /* live writing on the page */
-function play(){const me=++run;let n=0,sum=0,last=0,w=540;Yazi.size(w,960);t0=performance.now();(function f(now){if(me!==run)return;if(!document.hidden&&!busy){let t=(performance.now()-t0)/1000;if(!au.paused&&au.readyState>1)t=au.currentTime;else if(t>Yazi.DUR){t0=performance.now();t=0}if(still)t=26.5;Yazi.draw(Math.min(t,Yazi.DUR));if(last){const d=now-last;if(d<400){sum+=d;if(++n===40){const a=sum/n;fast=a<21;if(a>42&&w>360){w=360;Yazi.size(360,640)}n=sum=0}}}last=now;if(still)return}else last=0;requestAnimationFrame(f)})(performance.now())}
+function play(){const me=++run;let n=0,sum=0,last=0,w=540;Yazi.size(w,960);t0=performance.now();(function f(now){if(me!==run)return;if(!document.hidden&&!busy){let t=(performance.now()-t0)/1000;if(!au.paused&&au.readyState>1)t=au.currentTime;else if(t>Yazi.ink.dur){t0=performance.now();t=0}if(still)t=26.5;Yazi.draw(Math.min(t,Yazi.ink.dur));if(last){const d=now-last;if(d<400){sum+=d;if(++n===40){const a=sum/n;fast=a<21;if(a>42&&w>360){w=360;Yazi.size(360,640)}n=sum=0}}}last=now;if(still)return}else last=0;requestAnimationFrame(f)})(performance.now())}
 async function change(){const me=++job;halt=true;file=null;say('');document.querySelector('#frame img').style.filter=isReady()?'':'blur(22px) brightness(.55)';$('h').textContent=(who()?who()+', ':'')+words().filter(Boolean).join(' ');const g='#'+$('gun').value;if(location.hash!==g)history.replaceState(null,'',g);$('save').hidden=true;
  if(isReady()){mode='ready';run++;au.pause();c.hidden=true;v.hidden=true;$('snd').hidden=true;$('wait').hidden=true;$('save').hidden=false;$('save').href=READY;$('save').download='mirac-kandili.mp4';$('save').textContent='Videoyu indir';lab('Gönder');if(!(navigator.connection&&navigator.connection.saveData))get(me).catch(()=>{});return}
  mode='live';lab('Videoyu hazırla');$('wait').textContent='Kalem hazırlanıyor…';$('wait').hidden=false;$('snd').hidden=true;
- try{await engine();while(busy)await new Promise(r=>setTimeout(r,30));if(me!==job)return;await new Promise(r=>setTimeout(r,30));const w=words(),n=Yazi.clean(who()),d=n?(w[1]?[0,62,55]:[0,40,30]):[0,0,0],L=w[1]?[[w[0],0,745+d[2]],[w[1],1,1130+d[1]-10*!!n],[w[2],2,1335+d[2]-20*!!n]]:[[w[0],0,800+d[1]],[w[2],2,1200+d[2]]];if(n)L.unshift([n,1,w[1]?455:470,1]);Yazi.set(L,val('pap'));c.setAttribute('aria-label','Kamış kalem tutan bir el altın mürekkeple yazıyor: '+[n,...w].filter(Boolean).join(' '));v.pause();v.hidden=true;c.hidden=false;$('wait').hidden=true;$('snd').hidden=still;play();if(!v.muted){au.currentTime=0;au.play().catch(mute)}}
+ try{await engine();while(busy)await new Promise(r=>setTimeout(r,30));if(me!==job)return;await new Promise(r=>setTimeout(r,30));const w=words(),n=Yazi.clean(who()),d=n?(w[1]?[0,62,55]:[0,40,30]):[0,0,0],L=w[1]?[[w[0],0,745+d[2]],[w[1],1,1130+d[1]-10*!!n],[w[2],2,1335+d[2]-20*!!n]]:[[w[0],0,800+d[1]],[w[2],2,1200+d[2]]];if(n)L.unshift([n,1,w[1]?455:470,1]);Yazi.set(L,val('pap'));tune();c.setAttribute('aria-label','Kamış kalem tutan bir el altın mürekkeple yazıyor: '+[n,...w].filter(Boolean).join(' '));v.pause();v.hidden=true;c.hidden=false;$('wait').hidden=true;$('snd').hidden=still;play();if(!v.muted){au.currentTime=0;au.play().catch(mute)}}
  catch(e){console.error(e);if(me!==job)return;$('wait').hidden=true;lab('Yeniden dene');say('Kalem bu cihazda açılamadı. Aşağıdan kart hazırlayabilirsiniz.')}}
 let ld=null;function get(me){return(ld||(ld=fetch(READY).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{ld=null;throw e}))).then(b=>{if(me===job)show(new File([b],'mirac-kandili.mp4',{type:'video/mp4'}))})}
 function mute(){v.muted=true;au.pause();$('snd').textContent='Sesi aç'}
