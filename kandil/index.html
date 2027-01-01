@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3B kandil kartı hazırla ve WhatsApp’tan gönder</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="icon" href="data:,">
+<style>
+:root{--table:#1d98a0;--ink:#0c2b45;--accent:#1c4fa3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1{font:400 clamp(32px,3.4vw,42px)/1.08 "Yeseva One",Georgia,serif;margin:0 0 8px}
+.btn{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:#fff;font-weight:700}
+.btn:hover{background:#e2f3f4}.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{filter:brightness(1.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100%}
+#stage{position:relative;background:var(--table);overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+.bar{position:absolute;inset:auto 0 18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 14px;pointer-events:none}
+.bar>*{pointer-events:auto}
+#hello{position:absolute;inset:7% 16px auto;text-align:center;pointer-events:none;transition:opacity .5s}
+#hello{color:#fff}#hello p{margin:0;font-size:18px;font-weight:600}
+#hint,#wait{position:absolute;inset:auto auto 80px 50%;transform:translateX(-50%);background:#fff;padding:7px 14px;border-radius:10px;font-size:15px;font-weight:600;white-space:nowrap;pointer-events:none}
+#wait{top:45%;bottom:auto}
+@media(max-width:560px){#hint{bottom:66px}body.friend #hint{bottom:122px}}
+body.friend .app{grid-template-columns:minmax(0,1fr)}body.friend .side{display:none}
+body.opened #hello{opacity:0}
+@media(max-width:560px){.bar{gap:8px;bottom:12px}.bar .btn{padding:0 13px;font-size:15px;min-height:44px}}
+</style>
+<div class="app">
+<main id="stage">
+  <canvas id="gl" role="img" aria-label="Üç boyutlu açılır kandil kartı"></canvas>
+  <div id="wait">Kart hazırlanıyor…</div>
+  <div id="hello" hidden><h1 id="h-to"></h1><p id="h-from"></p></div>
+  <div id="hint" role="status" hidden></div>
+  <div class="bar">
+    <button class="btn pri" id="b-open">Kartı aç</button>
+    <button class="btn pri" id="b-blow" hidden>Kandilleri yak</button>
+    <button class="btn" id="b-note" hidden>Notu oku</button>
+    <button class="btn" id="b-back" hidden>Düzenle</button>
+    <button class="btn" id="b-reply" hidden>Siz de gönderin</button>
+  </div>
+</main>
+<style>
+.side{overflow:auto;padding:30px 26px 34px}
+.side label{display:block;font-weight:700;margin-bottom:14px}
+.side input:not([type=radio],[type=file]),textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;font-size:16px;font-weight:400;border:2px solid #bcd6dc;border-radius:10px;background:#fff}
+.side input:focus,textarea:focus{border-color:var(--accent);outline:0}
+select{display:block;width:100%;margin-top:5px;min-height:48px;padding:0 10px;font:400 16px "Nunito Sans",sans-serif;color:inherit;border:2px solid #bcd6dc;border-radius:10px;background:#fff}
+.hit{display:flex;gap:22px}.hit label{font-weight:600;margin:0;min-height:44px;display:flex;align-items:center;gap:8px}.hit input{width:20px;height:20px;accent-color:var(--accent)}
+textarea{min-height:112px;resize:vertical}
+
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;padding:0;margin-bottom:6px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sw label{margin:0;font-size:14px;text-align:center;font-weight:600;cursor:pointer}
+.sw input{position:absolute;opacity:0}
+.sw span{display:block;height:58px;border-radius:10px;margin-bottom:4px;border:3px solid #fff;outline:2px solid transparent}
+.sw input:checked+span{outline-color:var(--ink)}.sw input:focus-visible+span{outline:4px solid var(--ink)}
+.send{display:grid;gap:10px}.send .btn{border:2px solid #bcd6dc;width:100%}.send .pri{border-color:var(--ink)}#st:empty{display:none}#st{font-weight:700}#link{display:block;width:100%;margin-top:10px}
+.ph{display:flex;gap:10px;align-items:center;margin-bottom:20px}
+.ph .btn{border:2px solid #bcd6dc;display:inline-flex;align-items:center;margin:0;cursor:pointer}
+.ph input{position:absolute;opacity:0;width:1px;height:1px}.ph label:focus-within{outline:3px solid var(--ink)}
+.small{font-size:14px;margin:10px 0 0}.side .pri{width:100%}
+dialog{border:0;border-radius:16px;padding:26px;width:min(460px,calc(100% - 32px));color:var(--ink);background:#fffaf3}
+dialog::backdrop{background:rgba(40,8,20,.55)}
+dialog p{font:400 24px/1.4 Merienda,cursive;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+dialog img{display:block;max-width:100%;max-height:38vh;border-radius:8px;margin:0 0 16px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:62vh auto;height:auto}body.friend .app{grid-template-rows:100vh;grid-template-rows:100dvh}.side{padding:24px 18px 34px}}
+</style>
+<section class="side">
+  <h1>Kandil kartı hazırla</h1>
+  <p>Yazdıkça kart değişir.</p>
+  <label>Hangi gece?<select id="f-gun"><option>Miraç Kandili</option><option>Berat Kandili</option><option>Kadir Gecesi</option><option>Mevlid Kandili</option><option>Regaip Kandili</option></select></label>
+  <label>Kime<input id="f-to" maxlength="20" placeholder="Ayşe Teyze" autocomplete="off"></label>
+  <fieldset><legend>Hitap</legend><div class="hit"><label><input type="radio" name="hit" id="h-siz" value="siz" checked>Siz</label><label><input type="radio" name="hit" id="h-sen" value="sen">Sen</label></div></fieldset>
+  <label>Not<textarea id="f-msg" maxlength="260">Bu mübarek gecede dualarınızın kabul olmasını, evinize sağlık, huzur ve bereket gelmesini dilerim.</textarea></label>
+  <label>Gönderen<input id="f-from" maxlength="24" placeholder="Adınız" autocomplete="off"></label>
+  <fieldset><legend>Renk</legend><div class="sw">
+    <label><input type="radio" name="pal" id="p-cini" value="cini" checked><span style="background:linear-gradient(90deg,#1d98a0 50%,#1c4fa3 50%)"></span>Çini</label>
+    <label><input type="radio" name="pal" id="p-lale" value="lale"><span style="background:linear-gradient(90deg,#d4533b 50%,#8c1f33 50%)"></span>Lale</label>
+    <label><input type="radio" name="pal" id="p-gul" value="gul"><span style="background:linear-gradient(90deg,#b0669c 50%,#54265f 50%)"></span>Gül</label>
+  </div></fieldset>
+  <div class="send">
+    <button class="btn pri" id="b-wa">WhatsApp’tan gönder</button>
+    <button class="btn" id="b-copy">Bağlantıyı kopyala</button>
+    <button class="btn" id="b-friend">Alıcının gözünden gör</button>
+  </div>
+  <p class="small" id="st" role="status"></p>
+  <p class="small">Kartın sözleri bağlantının içindedir, hiçbir yere kaydedilmez. Bağlantıyı alan herkes kartı okuyabilir.</p>
+</section>
+</div>
+<dialog id="note" aria-label="Kartın içindeki not"><img id="n-img" alt="Karttaki fotoğraf" hidden><p id="n-msg"></p><p id="n-from" style="text-align:right"></p><button class="btn pri" id="n-x">Kapat</button></dialog>
+
+<script src="../vendor/three-0.149.0.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), T=window.THREE, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PAL={
+ cini:{table:'#1d98a0',ink:'#0c2b45',accent:'#1c4fa3',cover:'#1c4fa3',sky:['#123a7c','#1f7fa0'],hill:'#1a5d8e',floor:'#f4fbf8',stone:'#f6efe0',dome:'#2aa3a8',roof:'#1c4fa3',trim:'#e5483a',gold:'#f2bf4e',lamp:['#2f7fd0','#f4f8ff']},
+ lale:{table:'#d4533b',ink:'#3c0f1b',accent:'#8c1f33',cover:'#8c1f33',sky:['#4c1236','#a83a4a'],hill:'#7c2445',floor:'#fff7ee',stone:'#fbeeda',dome:'#c43d3d',roof:'#8c1f33',trim:'#1d98a0',gold:'#f6c555',lamp:['#1d98a0','#fff7ee']},
+ gul:{table:'#b0669c',ink:'#32123c',accent:'#54265f',cover:'#54265f',sky:['#2e1650','#8a4a8e'],hill:'#5d2f74',floor:'#fdf6fb',stone:'#f8ebee',dome:'#8d5bb0',roof:'#54265f',trim:'#ef7d95',gold:'#f5c868',lamp:['#ef7d95','#fff4f8']}};
+const W=3.4,D=2.6,TAU=Math.PI*2; let photo=null,pal;pal=PAL.cini;
+const val=i=>$(i).value.trim(), sen=()=>$('h-sen').checked;
+/* opens on the next holy night in the Diyanet calendar for 2027 */
+{const n=new Date(),k=n.getFullYear()*1e4+(n.getMonth()+1)*100+n.getDate(),d=[[20270104,0],[20270122,1],[20270305,2],[20270813,3],[20271202,4],[20271224,0]].find(q=>q[0]>=k);if(d)$('f-gun').selectedIndex=d[1]}
+const NT=['Bu mübarek gecede dualarınızın kabul olmasını, evinize sağlık, huzur ve bereket gelmesini dilerim.','Bu mübarek gecede dualarının kabul olmasını, evine sağlık, huzur ve bereket gelmesini dilerim.'];
+/* ---- the card travels inside the link, after the #, which browsers never send to a server ---- */
+const PK=['cini','lale','gul'],NIGHT=['mirac','berat','kadir','mevlid','regaip'];
+function pack(){const m=$('f-msg').value.trim(),d=[1,$('f-gun').selectedIndex,+sen(),PK.indexOf(document.querySelector('[name=pal]:checked').value),val('f-to'),val('f-from'),m===NT[+sen()]?0:m];return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpack(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==1||!NIGHT[d[1]]||!PK[d[3]])return null;const s=d[2]?1:0;return{n:d[1],s,p:PK[d[3]],to:t(d[4],20),from:t(d[5],24),msg:d[6]===0?NT[s]:t(d[6],260)}}catch{return null}}
+const got=location.hash.length>1?unpack(location.hash.slice(1)):null,bad=location.hash.length>1&&!got;
+if(got){$('f-gun').selectedIndex=got.n;$(got.s?'h-sen':'h-siz').checked=true;$('p-'+got.p).checked=true;$('f-to').value=got.to;$('f-from').value=got.from;$('f-msg').value=got.msg;document.body.classList.add('friend')}
+addEventListener('hashchange',()=>location.reload());
+const wish=()=>{const g=$('f-gun').value;return[g.startsWith('Kadir')?'Kadir '+(sen()?'Gecen':'Geceniz'):g.split(' ')[0]+' '+(sen()?'Kandilin':'Kandiliniz'),'mübarek olsun']};
+const say=(t,ms=4200)=>{clearTimeout(say.t);$('hint').textContent=t;$('hint').hidden=!t;if(t)say.t=setTimeout(()=>$('hint').hidden=true,ms)};
+
+/* painting helpers */
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function lines(x,s,w){const o=[];for(const p of s.split('\n')){let l='';for(const a of p.split(/\s+/)){const t=l?l+' '+a:a;if(x.measureText(t).width>w&&l){o.push(l);l=a}else l=t}o.push(l)}return o}
+function fit(x,s,f,z,w){do{x.font=f.replace('$',z);z-=3}while(x.measureText(s).width>w&&z>16);return z}
+const rnd=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
+/* one eight-pointed star tile, drawn in outline */
+function tile(x,cx,cy,q,c,fill){x.save();x.translate(cx,cy);x.fillStyle=c;x.strokeStyle=c;x.lineWidth=q*.09;for(let k=0;k<2;k++){x.rotate(Math.PI/4);x.beginPath();x.rect(-q*.62,-q*.62,q*1.24,q*1.24);fill?x.fill():x.stroke()}x.beginPath();for(let k=0;k<8;k++){const a=k*TAU/8;x.moveTo(0,0);x.ellipse(Math.cos(a)*q*.3,Math.sin(a)*q*.3,q*.22,q*.085,a,0,TAU)}x.fillStyle=fill?pal.floor:c;x.fill();x.restore()}
+function moon(x,cx,cy,q){x.beginPath();x.arc(cx,cy,q,.62,TAU-.62);x.arc(cx+q*.42,cy,q*.72,TAU-.93,.93,true);x.closePath();x.fill()}
+
+if(got)pal=PAL[got.p];
+let R,scene,cam,root,S,sun,hemi,glow,conf;
+const world={open:1,goal:1,yaw:0,yawT:0,mood:0,t:0};
+if(!T)fail();else try{boot()}catch(e){console.error(e);fail()}
+function fail(){$('wait').textContent='Bu kart 3B grafik ister; tarayıcınızda kapalı görünüyor.';$('b-note').hidden=false}
+
+function tex(c,srgb=true){const t=new T.CanvasTexture(c);if(srgb)t.encoding=T.sRGBEncoding;t.anisotropy=8;return t}
+function boot(){
+ if('legacyMode'in T.ColorManagement)T.ColorManagement.legacyMode=false;
+ R=new T.WebGLRenderer({canvas:$('gl'),antialias:true});R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ scene=new T.Scene();scene.background=new T.Color(pal.table);cam=new T.PerspectiveCamera(30,1,.1,60);
+ hemi=new T.HemisphereLight('#ffffff','#ffd9c8',.62);scene.add(hemi);
+ sun=new T.DirectionalLight('#fff4e4',.62);sun.position.set(-2.6,5.2,4.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-3.4,right:3.4,top:3.6,bottom:-3,near:1,far:14});sun.shadow.bias=-.0006;sun.shadow.normalBias=.012;sun.shadow.radius=4;scene.add(sun);
+ glow=new T.PointLight('#ffb45c',0,4.2,1.4);scene.add(glow);
+ const tb=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.2,color:'#3a0a14'}));tb.rotation.x=-Math.PI/2;tb.position.y=-.03;tb.receiveShadow=true;scene.add(tb);
+ const n=280,im=new T.InstancedMesh(new T.CircleGeometry(.02,8),new T.MeshBasicMaterial({side:T.DoubleSide}),n);im.frustumCulled=false;conf={im,n,i:0,p:Array.from({length:n},()=>({on:0,x:0,y:-9,z:0,vx:0,vy:0,vz:0,a:0,b:0,w:0}))};
+ for(let i=0;i<n;i++)im.setColorAt(i,new T.Color('#fff'));scene.add(im);
+ Promise.all(['60px "Yeseva One"','40px Merienda'].map(f=>document.fonts.load(f,'aŞğıİöç').catch(()=>0))).then(()=>{build();size();new ResizeObserver(size).observe($('stage'));$('wait').hidden=true;requestAnimationFrame(tick);if(got)$('b-friend').click();else{ui();say('Kandillere dokunup yakın',6000)}if(bad)$('st').textContent='Bu kart bağlantısı eksik görünüyor. Gönderen kişiden yeniden isteyin.'});
+}
+const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.86,metalness:0,...o});
+function mesh(g,m,p,x=0,y=0,z=0){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function grp(p,x=0,y=0,z=0){const g=new T.Group();g.position.set(x,y,z);p.add(g);return g}
+function cutout(w,h,paint,p,x,y,z){const c=cv(w*420,h*420),g=c.getContext('2d');g.scale(420,420);g.scale(1/420,1/420);paint(g,c.width,c.height);const m=mesh(new T.PlaneGeometry(w,h),M('#fff',{map:tex(c),alphaTest:.5,side:T.DoubleSide}),p,x,y,z);m.userData.paint=()=>{g.clearRect(0,0,c.width,c.height);paint(g,c.width,c.height);m.material.map.needsUpdate=true};return m}
+
+function paintWords(x,w,h){x.textAlign='center';x.lineJoin='round';const t=wish()[0];fit(x,t,'$px "Yeseva One"',170,w-60);x.strokeStyle=pal.cover;x.lineWidth=30;x.strokeText(t,w/2,h*.7);x.fillStyle='#fff';x.fillText(t,w/2,h*.7)}
+/* mahya letters, one dot per lamp on the string */
+const DOT={M:['10001','11011','10101','10101','10001','10001','10001'],U:['1001','1001','1001','1001','1001','1001','0110'],B:['1110','1001','1001','1110','1001','1001','1110'],A:['0110','1001','1001','1111','1001','1001','1001'],R:['1110','1001','1001','1110','1100','1010','1001'],E:['1111','1000','1000','1110','1000','1000','1111'],K:['1001','1010','1100','1000','1100','1010','1001'],O:['0110','1001','1001','1001','1001','1001','0110'],L:['1000','1000','1000','1000','1000','1000','1111'],S:['0111','1000','1000','0110','0001','0001','1110'],N:['1001','1101','1101','1011','1011','1001','1001']};
+function mahyaDots(s){const o=[];let c=0;for(const ch of s){if(ch===' '){c+=3;continue}const g=DOT[ch==='Ü'?'U':ch];g.forEach((row,j)=>[...row].forEach((b,i)=>+b&&o.push([c+i,j])));if(ch==='Ü')o.push([c,-2],[c+3,-2]);c+=g[0].length+1}return o.map(([a,b])=>[a-(c-2)/2,b,a/(c-1)])}
+function paintFloor(x,w,h){x.fillStyle=pal.floor;x.fillRect(0,0,w,h);x.globalAlpha=.22;for(let i=0;i<14;i++)for(let j=0;j<7;j++)tile(x,(i+.5)*w/14,(j+.5)*w/14,w/38,j%2^i%2?pal.roof:pal.dome);x.globalAlpha=1;
+ const X=90,Y=h*.7,H=h*.27;x.fillStyle='#fff';x.fillRect(50,Y-18,w-100,H+10);x.strokeStyle=pal.roof;x.lineWidth=7;x.strokeRect(50,Y-18,w-100,H+10);
+ let L=X,MW=w-180;if(photo){const ph=H-26,pw=Math.min(ph*1.35,ph*photo.width/photo.height),k=Math.max(pw/photo.width,ph/photo.height);x.save();x.beginPath();x.rect(70,Y,pw,ph);x.clip();x.drawImage(photo,70+(pw-photo.width*k)/2,Y+(ph-photo.height*k)/2,photo.width*k,photo.height*k);x.restore();L=70+pw+40;MW=w-L-90}
+ const msg=$('f-msg').value.trim()||'Notunuz burada görünecek.',fr=val('f-from');let z=66,ls;do{x.font=z+'px Merienda';ls=lines(x,msg,MW);z-=3}while((ls.length+(fr?1.1:0))*(z+3)*1.22>H-20&&z>24);z+=3;
+ x.fillStyle=pal.ink;x.textAlign='left';x.textBaseline='top';ls.forEach((l,i)=>x.fillText(l,L,Y+4+i*z*1.22));if(fr){x.textAlign='right';x.fillText('— '+fr,L+MW,Y+4+ls.length*z*1.22)}x.textBaseline='alphabetic'}
+function paintCover(x,w,h){x.fillStyle=pal.cover;x.fillRect(0,0,w,h);x.globalAlpha=.3;for(let i=0;i<11;i++)for(let j=0;j<8;j++)tile(x,(i+.5)*w/11,(j+.5)*h/8,w/29,'#fff');x.globalAlpha=1;x.fillStyle=pal.cover;const L=w*2/11,U=h/8;x.fillRect(L,U,w-2*L,h-2*U);x.strokeStyle=pal.gold;x.lineWidth=8;x.strokeRect(L,U,w-2*L,h-2*U);x.lineWidth=3;x.strokeRect(L+22,U+22,w-2*L-44,h-2*U-44);
+ x.fillStyle=pal.gold;moon(x,w/2-12,h*.3,95);tile(x,w/2+58,h*.3,24,pal.gold,1);x.fillStyle='#fff';x.textAlign='center';const nm=val('f-to')||'Sizin';fit(x,nm,'$px "Yeseva One"',190,w*.54);x.fillText(nm,w/2,h*.62);x.fillStyle=pal.gold;x.font='64px Merienda';x.fillText('için',w/2,h*.76)}
+function build(){
+ if(root){scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();for(const m of o.material?[].concat(o.material):[]){if(m.map)m.map.dispose();m.dispose()}})}
+ root=grp(scene,0,0,-1.2);S={pops:[],repaint:[],sway:[],candles:[],wob:[]};
+ const sheet=(pw,ph,paint,sc=500)=>{const c=cv(pw*sc,ph*sc),x=c.getContext('2d');paint(x,c.width,c.height);const m=M('#fff',{map:tex(c)});S.repaint.push(()=>{paint(x,c.width,c.height);m.map.needsUpdate=true});return m};
+ mesh(new T.BoxGeometry(W,.026,D),M('#fff'),root,0,-.014,D/2);
+ S.floor=mesh(new T.PlaneGeometry(W,D),sheet(W,D,paintFloor),root,0,.001,D/2);S.floor.rotation.x=-Math.PI/2;S.floor.castShadow=false;S.floor.userData.tap=readNote;
+ const P=S.panel=grp(root,0,.012,0);mesh(new T.BoxGeometry(W,D,.022),M('#fff'),P,0,D/2,-.012);
+ const back=mesh(new T.PlaneGeometry(W,D),sheet(W,D,(x,w,h)=>{x.fillStyle=(()=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,pal.sky[0]);g.addColorStop(1,pal.sky[1]);return g})();x.fillRect(0,0,w,h);x.fillStyle=pal.hill;const b=h*.74;x.fillRect(0,b,w,h);for(const[a,q]of[[.07,60],[.2,95],[.34,55],[.63,62],[.78,100],[.93,58]]){x.beginPath();x.arc(a*w,b+4,q,Math.PI,TAU);x.fill();x.fillRect(a*w-3,b-q-34,6,40);for(const k of[-1,1]){x.fillRect(a*w+k*q*1.25-6,b-q*1.9,12,q*2);x.beginPath();x.moveTo(a*w+k*q*1.25-10,b-q*1.9);x.lineTo(a*w+k*q*1.25,b-q*2.5);x.lineTo(a*w+k*q*1.25+10,b-q*1.9);x.fill()}}},300),P,0,D/2,.001);back.castShadow=false;
+ const cover=mesh(new T.PlaneGeometry(W,D),sheet(W,D,paintCover),P,0,D/2,-.0245);cover.rotation.x=Math.PI;cover.userData.tap=()=>setOpen(true);
+ S.in=grp(P);const words=cutout(2.5,.5,paintWords,S.in,.2,2.33,.09);S.repaint.push(words.userData.paint);
+ const pop=(g,at)=>{g.userData.at=at;S.pops.push({g,at,v:world.open>at?1:.001,s:0});return g},gold=()=>M(pal.gold,{roughness:.4,emissive:pal.gold,emissiveIntensity:.18});
+ // crescent and stars on the sky
+ {const s=new T.Shape();s.absarc(0,0,.22,.62,TAU-.62,false);s.absarc(.092,0,.158,TAU-.93,.93,true);const m=mesh(new T.ExtrudeGeometry(s,{depth:.03,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:2,curveSegments:40}),gold(),grp(S.in,-1.37,2.3,.08));m.rotation.z=.5;S.sway.push([m.parent,.07,0,'z'])}
+ {const q=rnd(5),n=130,d=new T.Object3D(),st=S.stars=new T.InstancedMesh(new T.OctahedronGeometry(.011),new T.MeshBasicMaterial({color:'#fff6d8',transparent:true,opacity:.2}),n);for(let i=0;i<n;i++){let X,Y;do{X=(q()-.5)*3.3;Y=.95+q()*1.6}while(Math.abs(X)<1.25&&Y>1&&Y<1.62||X>-1.1&&X<1.5&&Y>2.1);d.position.set(X,Y,.02);d.scale.setScalar(.5+q()*1.5);d.updateMatrix();st.setMatrixAt(i,d.matrix)}st.raycast=()=>{};S.in.add(st)}
+ // mosque
+ S.win=[];const lit2=(w,h,paint)=>{const a=cv(w,h),b=cv(w,h),x=a.getContext('2d'),e=b.getContext('2d');x.fillStyle=pal.stone;x.fillRect(0,0,w,h);e.fillStyle='#000';e.fillRect(0,0,w,h);paint(x,e);const m=M('#fff',{map:tex(a),emissiveMap:tex(b),emissive:'#ffffff',emissiveIntensity:0});S.win.push(m);return m};
+ const arch=(c,x,y,w,h)=>{c.beginPath();c.moveTo(x-w/2,y+h);c.lineTo(x-w/2,y+w*.6);c.quadraticCurveTo(x-w/2,y+w*.12,x,y-w*.12);c.quadraticCurveTo(x+w/2,y+w*.12,x+w/2,y+w*.6);c.lineTo(x+w/2,y+h);c.fill()};
+ const facade=(W,H,n,door)=>lit2(W,H,(x,e)=>{x.fillStyle=pal.roof;x.fillRect(0,0,W,16);for(let i=0;i<W;i+=32)tile(x,i+16,34,11,i/32%2?pal.trim:pal.dome);for(let i=0;i<n;i++){const X=(i+.5)*W/n,mid=door&&i===(n-1)/2,w=W/n*(mid?.78:.56),y=mid?66:88;x.fillStyle=pal.dome;arch(x,X,y-10,w+20,H);x.fillStyle=mid?pal.roof:'#27486b';arch(x,X,y,w,H-y-(mid?0:26));e.fillStyle='#ffb84d';arch(e,X,y,w,H-y-(mid?0:26));x.fillStyle=pal.gold;if(mid){x.fillRect(X-2,y,4,H)}else{x.fillRect(X-1.5,y,3,H-y-26)}}});
+ const mq=pop(grp(root,0,0,.72),.5),body=mesh(new T.BoxGeometry(1.5,.46,.76),[facade(380,256,3),facade(380,256,3),M(pal.stone),M(pal.stone),facade(760,256,7,1),M(pal.stone)],mq,0,.23);mesh(new T.BoxGeometry(1.58,.035,.84),M(pal.roof),mq,0,.47);mesh(new T.BoxGeometry(1.7,.05,1),M('#fff'),mq,0,.02,.04);
+ const dome=(p,q,x,y,z,sq=.92)=>{const d=grp(p,x,y,z),m=mesh(new T.SphereGeometry(q,40,20,0,TAU,0,Math.PI/2),M(pal.dome,{roughness:.55}),d);m.scale.y=sq;mesh(new T.TorusGeometry(q,q*.045,8,48),gold(),d).rotation.x=Math.PI/2;return d};
+ const alem=(p,y,k=1)=>{const a=grp(p,0,y,0);mesh(new T.CylinderGeometry(.008*k,.014*k,.12*k,8),gold(),a,0,.06*k);mesh(new T.SphereGeometry(.026*k,12,10),gold(),a,0,.04*k);const t=mesh(new T.TorusGeometry(.035*k,.009*k,8,24,TAU*.8),gold(),a,0,.155*k);t.rotation.z=Math.PI*.7};
+ const up=pop(grp(root,0,.48,.72),.62);for(const[x,z]of[[-.56,0],[.56,0],[0,.24]])dome(up,.2,x,0,z);for(const x of[-.62,.62])for(const z of[-.26,.28])dome(up,.09,x,0,z);
+ mesh(new T.CylinderGeometry(.44,.46,.2,48,1,true),lit2(1024,110,(x,e)=>{for(let i=0;i<16;i++){x.fillStyle='#27486b';arch(x,i*64+32,34,30,60);e.fillStyle='#ffb84d';arch(e,i*64+32,34,30,60)}x.fillStyle=pal.trim;x.fillRect(0,0,1024,10)}),up,0,.1,-.04);const big=dome(up,.45,0,.2,-.04,.95);alem(big,.42);up.userData.tap=mq.userData.tap=()=>{wob(up);doves()};
+ // minarets
+ S.bal=[];[-1.2,1.2].forEach((x,i)=>{const g=pop(grp(root,x,0,.62),.58+i*.05);mesh(new T.BoxGeometry(.21,.3,.21),M(pal.stone),g,0,.15);mesh(new T.CylinderGeometry(.058,.08,1.56,20),M(pal.stone),g,0,1.07);for(const y of[1.24,1.66]){mesh(new T.CylinderGeometry(.115,.07,.07,20),M(pal.stone),g,0,y);const r=mesh(new T.TorusGeometry(.108,.014,8,28),new T.MeshBasicMaterial({color:pal.gold}),g,0,y+.05);r.rotation.x=Math.PI/2;r.castShadow=false;S.bal.push(r.material)}mesh(new T.ConeGeometry(.085,.3,24),M(pal.roof),g,0,1.99);alem(g,2.13,.65);g.userData.tap=()=>wob(g)});
+ // mahya: words in lights hung between the minarets
+ {const g=pop(grp(root,0,0,.62),.72),dots=mahyaDots('MÜBAREK OLSUN'),q=.0325,sag=x=>-.05*(1-(x/1.1)**2),top=1.645,d=new T.Object3D(),n=dots.length;
+  const rope=y=>{const m=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({length:13},(_,i)=>{const x=-1.1+i*2.2/12;return new T.Vector3(x,y+sag(x),0)})),40,.0035,5),M('#d8c79c'),g);m.castShadow=false};rope(1.735);rope(1.35);
+  const im=new T.InstancedMesh(new T.SphereGeometry(.0125,10,8),new T.MeshBasicMaterial({color:'#ffffff'}),n),ps=new Float32Array(n*3),cs=new Float32Array(n*3);im.raycast=()=>{};
+  dots.forEach(([a,b],i)=>{const x=a*q,y=top-b*q+sag(x)-.005;d.position.set(x,y,.006);d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,new T.Color('#8a7a58'));ps.set([x,y,.02],i*3)});g.add(im);
+  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(ps,3));pg.setAttribute('color',new T.BufferAttribute(cs,3));const pt=new T.Points(pg,new T.PointsMaterial({size:.42,map:halo(),vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));pt.raycast=()=>{};pt.frustumCulled=false;g.add(pt);
+  S.mah={im,pg,cs,at:dots.map(k=>Math.min(4,Math.floor(k[2]*5))),v:[0,0,0,0,0]}}
+ // cypresses
+ [[-1.52,.36,.95],[1.52,.36,.9],[-1.5,.95,.6],[1.5,.95,.62]].forEach(([x,z,k],i)=>{const g=pop(grp(root,x,0,z),.66+i*.02),q=[[0,0],[.1,.06],[.15,.25],[.12,.55],[.05,.85],[0,.98]].map(a=>new T.Vector2(a[0]*k,a[1]*k+.06));mesh(new T.LatheGeometry(new T.SplineCurve(q).getPoints(24),20),M('#2c7a58'),g);mesh(new T.CylinderGeometry(.02,.025,.1,8),M('#7a4a2e'),g,0,.05);S.sway.push([g,.02,i,'z'])});
+ // lamps
+ S.candles=[];for(let i=0;i<5;i++){const x=(i-2)*.47,g=pop(grp(root,x,0,1.47-Math.abs(i-2)*.05),.74+i*.02),pr=[[0,0],[.06,0],[.064,.016],[.03,.04],[.05,.06],[.105,.11],[.118,.155],[.095,.2],[.058,.232],[.06,.25],[.088,.3],[.112,.345]].map(a=>new T.Vector2(...a)),c=cv(512,256),e=c.getContext('2d');e.fillStyle=pal.lamp[1];e.fillRect(0,0,512,256);for(let j=0;j<8;j++){tile(e,j*64+32,118,20,pal.lamp[0],1);e.fillStyle=pal.trim;e.beginPath();e.arc(j*64,118,7,0,TAU);e.fill();e.fillStyle=pal.lamp[0];e.beginPath();e.ellipse(j*64+32,28,9,20,0,0,TAU);e.fill()}e.fillRect(0,66,512,7);e.fillRect(0,160,512,7);
+  const t=tex(c),m=M('#fff',{map:t,emissiveMap:t,emissive:'#ff9a35',emissiveIntensity:0,roughness:.3,side:T.DoubleSide});mesh(new T.LatheGeometry(pr,36),m,g);const rim=mesh(new T.TorusGeometry(.112,.006,8,36),gold(),g,0,.345);rim.rotation.x=Math.PI/2;
+  const f=grp(g,0,.36,0),o=mesh(new T.SphereGeometry(.036,14,12),new T.MeshBasicMaterial({color:'#ffa53a'}),f);o.scale.set(1,1.9,1);o.castShadow=false;const u=mesh(new T.SphereGeometry(.02,12,10),new T.MeshBasicMaterial({color:'#fff6c8'}),f,0,-.01,.02);u.scale.y=1.8;u.castShadow=false;f.scale.setScalar(.001);
+  const h=new T.Sprite(new T.SpriteMaterial({map:halo(),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));h.scale.setScalar(.62);h.raycast=()=>{};f.add(h);const C={g,f,m,lit:false,ph:i*1.7};g.userData.tap=()=>light(C);S.candles.push(C)}
+ // doves
+ S.doves=[[-.72,1.63,.5],[.24,1.66,-.5],[.7,1.62,-1]].map(([x,z,a],i)=>{const g=pop(grp(root,x,0,z),.78),b=grp(g),w=M('#ffffff');const k=mesh(new T.SphereGeometry(.05,18,12),w,b,0,.06);k.scale.set(.8,.8,1.35);mesh(new T.SphereGeometry(.03,14,10),w,b,0,.115,.055);mesh(new T.ConeGeometry(.01,.03,8),M('#f0a03c'),b,0,.112,.095).rotation.x=Math.PI/2;const t=mesh(new T.ConeGeometry(.035,.08,10),w,b,0,.065,-.085);t.rotation.x=-1.7;t.scale.z=.3;const W2=[-1,1].map(s=>{const q=grp(b,s*.03,.08,0),m=mesh(new T.SphereGeometry(.06,14,8),w,q,s*.05,0,-.01);m.scale.set(1,.14,.62);return q});b.rotation.y=a;g.userData.tap=()=>doves();return{b,W2,a,x,z,t:0,i}});
+ // cat
+ {const g=pop(grp(root,1.32,0,1.36),.8),c=M('#f0943e'),w=M('#fff4e6');g.rotation.y=-.45;const b=mesh(new T.SphereGeometry(.12,24,18),c,g,0,.12,-.02);b.scale.set(.9,1.1,1);const ch=mesh(new T.SphereGeometry(.07,16,12),w,g,0,.12,.065);ch.scale.y=1.2;const h=S.cat=grp(g,0,.29,.03);mesh(new T.SphereGeometry(.088,24,18),c,h);for(const k of[-1,1]){mesh(new T.ConeGeometry(.032,.065,4),c,h,k*.052,.082,0);mesh(new T.SphereGeometry(.013,10,8),M('#1a1014',{roughness:.3}),h,k*.033,.012,.08);mesh(new T.SphereGeometry(.03,12,8),w,g,k*.05,.025,.1)}const mz=mesh(new T.SphereGeometry(.034,14,10),w,h,0,-.022,.068);mz.scale.y=.75;mesh(new T.SphereGeometry(.01,8,6),M('#e06a6a'),h,0,-.008,.1);const t=mesh(new T.TorusGeometry(.1,.022,8,20,Math.PI*1.1),c,g,.07,.03,-.04);t.rotation.x=Math.PI/2;g.userData.tap=()=>{g.userData.hop=1};S.catG=g}
+ scene.background.set(pal.table);S.bg=new T.Color(pal.table);S.dusk=S.bg.clone().multiplyScalar(.3);
+ document.documentElement.style.setProperty('--table',pal.table);document.documentElement.style.setProperty('--ink',pal.ink);document.documentElement.style.setProperty('--accent',pal.accent);label();
+}
+let HT;function halo(){if(!HT){const c=cv(128,128),x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,214,130,.95)');g.addColorStop(.35,'rgba(255,160,70,.35)');g.addColorStop(1,'rgba(255,140,50,0)');x.fillStyle=g;x.fillRect(0,0,128,128);HT=tex(c)}return HT}
+const lit=()=>S?S.candles.filter(c=>c.lit).length:0;
+function light(C){if(C.lit)return wob(C.g);C.lit=true;const p=new T.Vector3();C.g.getWorldPosition(p);p.y=.4;motes(p,9);if(lit()===5){say('');doves();for(let i=0;i<4;i++)setTimeout(()=>motes(new T.Vector3((i-1.5)*.7,.5,.3),16),i*220)}ui()}
+function doves(){if(!still)S.doves.forEach((d,i)=>{if(!d.t)d.t=1+i*.06})}
+function wob(g){const p=S.pops.find(q=>q.g===g);if(p)p.s+=still?0:2}
+function motes(p,n){if(still||!p)return;const c=new T.Color();for(let i=0;i<n;i++){const k=conf.i++%conf.n,a=Math.random()*TAU,u=Math.random();Object.assign(conf.p[k],{on:1,life:1.2+Math.random()*1.6,x:p.x+Math.cos(a)*u*.25,y:p.y,z:p.z+Math.sin(a)*u*.25,vx:Math.cos(a)*u*.16,vy:.22+Math.random()*.4,vz:Math.sin(a)*u*.16});conf.im.setColorAt(k,c.set(i%3?'#ffd377':'#fff6dc'))}conf.im.instanceColor.needsUpdate=true}
+
+/* camera: fits the card to any screen shape */
+const V=(x,y,z)=>new T.Vector3(x,y,z-1.2);let poses;
+function pose(pts,el,top,bot){const c=cam.clone(),tg=new T.Vector3(0,.6,0),dir=new T.Vector3(0,Math.sin(el),Math.cos(el)),v=new T.Vector3();let dist=8;
+ for(let k=0;k<5;k++){let lo=2,hi=40;for(let i=0;i<26;i++){const m=(lo+hi)/2;c.position.copy(tg).addScaledVector(dir,m);c.lookAt(tg);c.updateMatrixWorld();let ok=true,a=9,b=-9;for(const p of pts){v.copy(p).project(c);a=Math.min(a,v.y);b=Math.max(b,v.y);if(Math.abs(v.x)>.95)ok=false}if(b-a>2-top-bot)ok=false;ok?hi=m:lo=m}
+  dist=hi;c.position.copy(tg).addScaledVector(dir,dist);c.lookAt(tg);c.updateMatrixWorld();let a=9,b=-9;for(const p of pts){v.copy(p).project(c);a=Math.min(a,v.y);b=Math.max(b,v.y)}
+  const off=(a+b)/2-(bot-top)/2;tg.addScaledVector(new T.Vector3(0,1,0).applyQuaternion(c.quaternion),off*Math.tan(c.fov*Math.PI/360)*dist)}
+ return{el,dist,tg}}
+function size(){const r=$('stage').getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const bar=Math.min(.56,2*(w<560?122:82)/h);
+ poses=[pose([V(-1.7,0,0),V(1.7,0,0),V(-1.7,0,D),V(1.7,0,D)],1.02,Math.min(.55,250/h),bar),pose([V(-1.7,0,D),V(1.7,0,D),V(-1.7,2.68,-.3),V(1.7,2.68,-.3),V(-1.7,2.3,.3),V(1.7,2.3,.3)],.46,.1,bar)]}
+
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,tg=new T_Vec();
+function T_Vec(){return T?new T.Vector3():{}}
+let last=0;const ob=T?new T.Object3D():0;
+function tick(now){requestAnimationFrame(tick);step(Math.min(.05,(now-last)/1000||0));last=now}
+function step(dt){world.t+=dt;const t=world.t,W0=world;
+ const d=W0.goal-W0.open;W0.open=still?W0.goal:Math.abs(d)<dt/2.4?W0.goal:W0.open+Math.sign(d)*dt/2.4;
+ const e=ease(W0.open);S.panel.rotation.x=Math.PI/2-(Math.PI/2+.12)*e;S.in.visible=W0.open>.25;
+ for(const p of S.pops){const g=W0.open>p.at?1:0;if(still)p.v=g||.001;else{const n=4,h=dt/n;for(let i=0;i<n;i++){p.s+=((g-p.v)*130-p.s*(g?9:22))*h;p.v+=p.s*h}}const v=Math.max(.001,p.v);p.g.visible=v>.02;p.g.scale.set(1+(1-v)*.35*Math.min(1,v*2),v,1+(1-v)*.35*Math.min(1,v*2))}
+ const n=lit(),lv=W0.open>.97?1:0,k5=n/5;
+ if(!still){for(const[g,a,ph,x]of S.sway)g.rotation[x]=Math.sin(t*1.1+ph)*a;
+  const c=S.catG,h=c.userData.hop||0;c.userData.hop=Math.max(0,h-dt*1.2);c.position.y=Math.abs(Math.sin(h*Math.PI*2))*.12*h;S.cat.rotation.z=Math.sin(t*.9)*.12;S.cat.rotation.y=Math.sin(t*.5)*.4;
+  for(const d of S.doves){if(d.t>0){d.t=Math.max(0,d.t-dt/4.6);const u=Math.min(1,Math.max(0,1-d.t)),s=Math.sin(u*Math.PI),a=ease(u)*TAU*(d.i%2?-1:1);d.b.position.set(Math.sin(a)*s*(.9+d.i*.2)*1,s*(1.25+d.i*.16),-s*.25+(1-Math.cos(a))*.12);d.b.rotation.y=d.a+a+(s>.02?Math.PI/2*s:0);d.W2.forEach((w,j)=>w.rotation.z=(j?1:-1)*(Math.sin(t*19+d.i)*.8*Math.min(1,s*4)))}else{d.b.position.set(0,0,0);d.b.rotation.y=d.a;d.b.rotation.x=Math.max(0,Math.sin(t*3+d.i*2))*.35;d.W2.forEach((w,j)=>w.rotation.z=(j?-1:1)*.9)}}}
+ for(const C of S.candles){C.v=(C.v||0)+((C.lit?1:0)-(C.v||0))*Math.min(1,dt*5);const c=Math.max(.001,C.v);C.f.visible=c>.03;C.f.scale.set(c,c*(still?1:1+.1*Math.sin(t*9+C.ph)+.05*Math.sin(t*21+C.ph)),c);C.m.emissiveIntensity=C.v*.62*(still?1:1+.06*Math.sin(t*9+C.ph))}
+ W0.g=(W0.g||0)+(k5*lv-(W0.g||0))*Math.min(1,dt*2.2);const G=W0.g;for(const m of S.win)m.emissiveIntensity=G*1.05;S.stars.material.opacity=.18+.82*G;const bc=new T.Color(pal.gold);for(const m of S.bal)m.color.copy(bc).multiplyScalar(.45+.9*G);
+ {const H=S.mah,on=new T.Color('#ffe9a0'),off=new T.Color('#8a7a58'),c=new T.Color();H.v=H.v.map((v,i)=>v+((lv&&n>i?1:0)-v)*Math.min(1,dt*3.2));H.at.forEach((a,i)=>{const v=H.v[a],f=still?1:.9+.1*Math.sin(t*5+i*2.3);H.im.setColorAt(i,c.copy(off).lerp(on,v));H.cs[i*3]=.3*v*f;H.cs[i*3+1]=.2*v*f;H.cs[i*3+2]=.07*v*f});H.im.instanceColor.needsUpdate=true;H.pg.attributes.color.needsUpdate=true}
+ W0.mood+=(lv-W0.mood)*Math.min(1,dt*2);const m=W0.mood;scene.background.copy(S.bg).lerp(S.dusk,m*(1-.35*G));sun.intensity=.62-m*(.34-.1*G);hemi.intensity=.62-m*(.26-.08*G);glow.position.set(0,.62,.42);glow.intensity=m*.72*G*(still?1:1+.04*Math.sin(t*9));
+ conf.p.forEach((q,i)=>{if(q.on){q.x+=(q.vx+Math.sin(t*1.7+i)*.06)*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;if((q.life-=dt)<=0){q.on=0;q.y=-9}}ob.position.set(q.x,q.y,q.z);ob.scale.setScalar(q.on?Math.min(1,q.life)*(.7+.3*Math.sin(t*5+i)):.001);ob.rotation.set(0,0,0);ob.updateMatrix();conf.im.setMatrixAt(i,ob.matrix)});conf.im.instanceMatrix.needsUpdate=true;
+ W0.yaw+=(W0.yawT-W0.yaw)*Math.min(1,dt*7);const A=poses[0],B=poses[1],c=ease(Math.min(1,W0.open*1.1)),el=A.el+(B.el-A.el)*c,ds=A.dist+(B.dist-A.dist)*c,az=W0.yaw+(still?0:Math.sin(t*.4)*.03*c);tg.lerpVectors(A.tg,B.tg,c);
+ cam.position.set(tg.x+Math.sin(az)*Math.cos(el)*ds,tg.y+Math.sin(el)*ds,tg.z+Math.cos(az)*Math.cos(el)*ds);cam.lookAt(tg);R.render(scene,cam)}
+
+/* controls */
+function label(){const to=val('f-to'),fr=val('f-from');$('gl').setAttribute('aria-label','Üç boyutlu açılır kandil kartı'+(to?', '+to+' için':'')+(fr?', gönderen '+fr:'')+'. Cami, iki minare arasında ışıklı mahya, beş kandil, güvercinler ve bir kedi. '+wish().join(' ')+'.');$('h-to').textContent=(to||'Sizin')+' için bir kart';$('h-from').textContent=fr?'Gönderen: '+fr:''}
+function ui(){const o=world.goal===1;document.body.classList.toggle('opened',o);const fr=document.body.classList.contains('friend');$('hello').hidden=!fr;$('b-back').hidden=!fr||!!got;$('b-reply').hidden=!got||!o;$('b-open').textContent=o?'Kapat':'Kartı aç';$('b-open').className=o?'btn':'btn pri';$('b-blow').hidden=!o;$('b-blow').textContent=lit()<5?'Kandilleri yak':'Yeniden başla';$('b-note').hidden=!o}
+function setOpen(v){world.goal=v?1:0;if(v){S.candles.forEach(c=>c.lit=false);setTimeout(()=>world.goal&&lit()<5&&say('Kandillere dokunup yakın'),2600)}ui()}
+$('b-open').onclick=()=>S&&setOpen(!world.goal);
+$('b-blow').onclick=()=>{if(!S)return;if(lit()<5)S.candles.filter(c=>!c.lit).forEach((c,i)=>setTimeout(()=>light(c),i*380));else{S.candles.forEach(c=>c.lit=false);ui()}};
+function readNote(){$('n-msg').textContent=$('f-msg').value.trim()||'Notunuz burada görünecek.';$('n-from').textContent=val('f-from')?'— '+val('f-from'):'';$('n-img').hidden=!photo;if(photo)$('n-img').src=photo.toDataURL('image/jpeg',.85);$('note').showModal()}
+$('b-note').onclick=readNote;$('n-x').onclick=()=>$('note').close();$('note').onclick=e=>{if(e.target===$('note'))$('note').close()};
+$('b-friend').onclick=()=>{if(!S)return;document.body.classList.add('friend');scrollTo(0,0);say('');world.open=0;S.pops.forEach(p=>{p.v=.001;p.s=0});setOpen(false)};
+$('b-back').onclick=()=>{document.body.classList.remove('friend');world.goal=1;ui()};
+['h-siz','h-sen'].forEach(i=>$(i).addEventListener('change',()=>{if(NT.includes($('f-msg').value.trim()))$('f-msg').value=NT[+sen()]}));
+/* sending */
+const url=()=>new URL(NIGHT[$('f-gun').selectedIndex]+'/#'+pack(),location.href.split('#')[0].replace(/index\.html$/,'')).href;
+const need=()=>{if(val('f-from'))return true;$('st').textContent='Önce adınızı yazın ki kartın kimden geldiği belli olsun.';$('f-from').focus();return false};
+$('b-wa').onclick=()=>{if(!need())return;const to=val('f-to'),w=(to?to+', ':'')+(sen()?'sana bir kandil kartı hazırladım. Aç ve kandilleri yak: ':'size bir kandil kartı hazırladım. Açıp kandilleri yakın: ')+url();$('st').textContent='';const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(w);a.target='_blank';a.rel='noopener';a.click()};
+$('b-copy').onclick=async()=>{if(!need())return;try{await navigator.clipboard.writeText(url());$('st').textContent='Bağlantı kopyalandı.'}catch{$('st').textContent='Bağlantıyı buradan kopyalayın:';const i=document.createElement('input');i.id='link';i.readOnly=true;i.value=url();$('st').append(i);i.select()}};
+$('b-reply').onclick=()=>{try{sessionStorage.setItem('reply',got.from)}catch{}location.href=location.pathname};
+if(!got)try{const b=sessionStorage.getItem('reply');if(b){$('f-to').value=b.slice(0,20);sessionStorage.removeItem('reply')}}catch{}
+let deb=0;const redo=()=>{clearTimeout(deb);deb=setTimeout(()=>{if(S){S.repaint.forEach(f=>f());label()}},110)};
+['f-to','f-from','f-msg'].forEach(i=>$(i).addEventListener('input',redo));
+['f-gun','h-siz','h-sen'].forEach(i=>$(i).addEventListener('change',redo));
+document.querySelectorAll('[name=pal]').forEach(r=>r.addEventListener('change',()=>{pal=PAL[r.value];if(S){build();ui()}}));
+let dr=null;const gl=$('gl');
+gl.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,w:world.yawT,m:0};gl.setPointerCapture(e.pointerId)};
+gl.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math.hypot(dx,e.clientY-dr.y)>6)dr.m=1;if(dr.m)world.yawT=Math.max(-.7,Math.min(.7,dr.w-dx/300))};
+gl.onpointercancel=()=>dr=null;
+gl.onpointerup=e=>{const q=dr;dr=null;if(!q||q.m||!S)return;const r=gl.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);if(!world.goal)return setOpen(true);
+ for(const h of ray.intersectObject(root,true)){for(let o=h.object;o;o=o.parent)if(o.userData.tap){if(o===S.floor&&root.worldToLocal(h.point.clone()).z<1.75)return;return o.userData.tap(h.point)}if(h.object.visible)return}};
+}
+</script>
+</body></html>
