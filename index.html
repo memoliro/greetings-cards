@@ -65,7 +65,7 @@ select{width:100%;min-height:52px;padding:0 40px 0 14px;border-radius:12px;borde
     </div>
     <button class="btn pri" id="go"><span id="bar"></span><span id="lab">Gönder</span></button>
     <p id="st" role="status"></p>
-    <a class="btn" id="save" href="mirac-video/mirac-kandili.mp4?v=2" download="mirac-kandili.mp4">Videoyu indir</a>
+    <a class="btn" id="save" href="mirac-video/mirac-kandili.mp4?v=3" download="mirac-kandili.mp4">Videoyu indir</a>
     <div class="own">
       <p>Üç boyutlu, açılan bir kart mı istersiniz? Kandilleri alıcı kendisi yakar.</p>
       <a class="btn" href="kandil/">Kendi kartını hazırla</a>
@@ -75,8 +75,8 @@ select{width:100%;min-height:52px;padding:0 40px 0 14px;border-radius:12px;borde
 <script>
 {
 /* raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page */
-const VER=4;
-const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('v'),c=$('cv'),READY='mirac-video/mirac-kandili.mp4?v=2';
+const VER=5;
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('v'),c=$('cv'),READY='mirac-video/mirac-kandili.mp4?v=3';
 /* words for every day: [title, line for Siz, line for Sen, wish] */
 const DAY={mirac:['Miraç','Kandiliniz','Kandilin'],berat:['Berat','Kandiliniz','Kandilin'],kadir:['Kadir','Geceniz','Gecen'],mevlid:['Mevlid','Kandiliniz','Kandilin'],regaip:['Regaip','Kandiliniz','Kandilin'],cuma:['Cumanız',0,0,'mübarek olsun','Cuman'],ramazan:['Ramazan','Bayramınız','Bayramın'],kurban:['Kurban','Bayramınız','Bayramın'],'23nisan':['23 Nisan','Bayramınız','Bayramın','kutlu olsun'],'19mayis':['19 Mayıs','Bayramınız','Bayramın','kutlu olsun'],zafer:['Zafer','Bayramınız','Bayramın','kutlu olsun'],cumhuriyet:['Cumhuriyet','Bayramınız','Bayramın','kutlu olsun']};
 /* last day of each occasion in 2027, Türkiye calendar */

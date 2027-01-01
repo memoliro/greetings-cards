@@ -3,7 +3,7 @@
    el.bin     = the hand and sleeve (hand mesh from webxr-input-profiles, MIT), in three close poses
    Everything is a function of time, so the same picture can be shown live or turned into a video. */
 (()=>{
-const T=window.THREE,W=1080,H=1920,TAU=Math.PI*2,DUR=27.1,START=.45,END=22.93,FPS=30;
+const T=window.THREE,W=1080,H=1920,TAU=Math.PI*2,DUR=28.4,START=.45,END=23.6,FPS=30;
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c};
 const PAPER={lacivert:[[.004,.016,.072],[.011,.038,.145],[.004,.095,.135],'#030914'],bordo:[[.046,.004,.011],[.115,.012,.026],[.006,.072,.088],'#0d0206'],zumrut:[[.002,.032,.027],[.006,.082,.066],[.011,.03,.10],'#010b09']};
 let F,R,sc,cam,mat,pen,HAND,SLV,KEY,INK,timRT,BASE='',Q='';
@@ -43,9 +43,9 @@ function layout(lines){
  moonFrom=t;t+=.25;{const cx=540,cy=lines.some(l=>l[3])?1535:350,R0=52,n=160,m=[];for(let i=0;i<n;i++){const a=(-40-280*i/(n-1))*Math.PI/180,c=[Math.cos(a),Math.sin(a)],d=[cx+R0*c[0]-cx-20,cy+R0*c[1]-cy+6],bb=d[0]*c[0]+d[1]*c[1],q=bb*bb-(d[0]**2+d[1]**2-42*42);let th=q>0?bb-Math.sqrt(q):2;th=Math.max(1.2,Math.min(th,40))*Math.min(1,Math.min(i,n-1-i)/8+.15);m.push([cx+(R0-th/2)*c[0],cy+(R0-th/2)*c[1],th/2,c])}
   const tt=add(m.map(p=>[p[0],p[1]]),{sp:430,size:100,kind:3,nib:0}),N=tt.length,at=f=>{const u=f*(n-1),i=Math.min(n-2,u|0),k=u-i;return[0,1].map(z=>m[i][3][z]+(m[i+1][3][z]-m[i][3][z])*k).map(v=>v*(m[i][2]+(m[i+1][2]-m[i][2])*k))},c=P.slice(-N);for(let i=1;i<N;i++)SEG.push([tt[i],[c[i-1][1],c[i-1][2]],[c[i][1],c[i][2]],at((i-1)/(N-1)),at(i/(N-1)),null]);
   add([[cx+26,cy-4],[cx+27,cy-3],[cx+28,cy-2]],{sp:300,size:100,kind:3,nib:0});DIA.push([t-.05,t+.1,cx+27,cy-3,15]);t+=.1}
- /* two lengths, one piece of music for each: 27 s, or 34 s with a name */
- const named=lines.some(l=>l[3]),E1=named?29.9:END,k=(E1-START)/(t-START),f=v=>START+(v-START)*k;SEG.forEach(s=>s[0]=f(s[0]));DIA.forEach(s=>{s[0]=f(s[0]);s[1]=f(s[1])});P.forEach(s=>s[0]=f(s[0]));
- return{SEG,DIA,path:P,end:E1,dur:named?34:DUR,named,nameEnd:f(nameEnd),k}}
+ /* two lengths, one piece of music for each: 28 s, or 33 s with a name */
+ const named=lines.some(l=>l[3]),E1=named?28.9:END,k=(E1-START)/(t-START),f=v=>START+(v-START)*k;SEG.forEach(s=>s[0]=f(s[0]));DIA.forEach(s=>{s[0]=f(s[0]);s[1]=f(s[1])});P.forEach(s=>s[0]=f(s[0]));
+ return{SEG,DIA,path:P,end:E1,dur:named?32.85:DUR,named,nameEnd:f(nameEnd),k}}
 /* ---------- ink: coverage, relief and the moment each spot is written ---------- */
 const Y0=200,HH=1400;
 function inkMaps(L){const q=1.25,w=W*q|0,h=HH*q|0,c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,w,h);x.setTransform(q,0,0,q,0,-Y0*q);x.fillStyle='#fff';x.beginPath();
