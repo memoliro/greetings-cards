@@ -35,17 +35,17 @@ function layout(lines){
   let s0=0,bd=1e9;for(let i=0;i<Math.min(60,n);i++){const q=Math.hypot(w[i][0]-x,w[i][1]-y);if(q<bd){bd=q;s0=i}}
   add(w.slice(s0),{...o,sp:[700,456,720][kind],cont:true,tail:true})}
  const LS=665/(()=>{const b=box('mübarek olsun');return b[1]-b[0]})();
- lines.forEach((ln,li)=>{const[txt,kind,base]=ln,b=box(txt),fitw=w=>w/(b[1]-b[0]),size=kind===0?Math.min(236,fitw(600),low(txt)>.2?84/low(txt):1e9):Math.min(LS,fitw(kind===1?640:665)),nib=kind===0?Math.max(17,Math.min(26,25*size/238)):13,x0=(W-(b[1]-b[0])*size)/2-b[0]*size-[44,26,34][kind],o={size,nib,kind,sp:(kind===0?1.15:3)*560};if(li)t+=.42;
+ lines.forEach((ln,li)=>{const[txt,kind,base,who]=ln,b=box(txt),fitw=w=>w/(b[1]-b[0]),size=who?Math.min(190,fitw(590)):kind===0?Math.min(236,fitw(600),low(txt)>.2?84/low(txt):1e9):Math.min(LS,fitw(kind===1?640:665)),nib=who?Math.max(13,Math.min(20,25*size/238)):kind===0?Math.max(17,Math.min(26,25*size/238)):13,x0=(W-(b[1]-b[0])*size)/2-b[0]*size-[44,26,34][kind],o={size,nib,kind,sp:(who?1.5:kind===0?1.15:3)*560};if(li)t+=.42;
   let X=0,i=0,ex=null;const words=txt.split(' ');words.forEach((wd,wi)=>{let first=true;const marks=[];for(const ch of wd){if(i)X+=(F.k[txt[i-1]+ch]||0)/1000;const g=F.g[ch],M=q=>{const r=[];for(let j=0;j<q.length;j+=2)r.push([x0+(X+q[j]/1000)*size,base+q[j+1]/1000*size]);return r};
     g[1].forEach(q=>{ex=M(q);add(ex,{...o,cont:!first});first=false});const two='öüÖÜ'.includes(ch);g[2].forEach((q,j)=>marks.push([M(q),two?(j?.022:-.022):0]));X+=g[0]/1000;i++}
-   if(wi===words.length-1)tail(kind,ex,x0+b[0]*size,x0+b[1]*size,o,kind?0:Math.max(0,low(txt)*size+nib+10-(ex[ex.length-1][1]-base+132)));if(marks.length)t+=.1;marks.forEach(m=>add(m[0],{...o,mark:true,shift:m[1]}));X+=F.g[' '][0]/1000;i++;t+=.12});if(!li)nameEnd=t});
+   if(wi===words.length-1)tail(kind,ex,x0+b[0]*size,x0+b[1]*size,o,kind?0:Math.max(0,low(txt)*size+nib+10-(ex[ex.length-1][1]-base+132)));if(marks.length)t+=.1;marks.forEach(m=>add(m[0],{...o,mark:true,shift:m[1]}));X+=F.g[' '][0]/1000;i++;t+=.12});if(kind===0)nameEnd=t});
  /* crescent with a diamond dot, as in hat */
- moonFrom=t;t+=.25;{const cx=540,cy=350,R0=52,n=160,m=[];for(let i=0;i<n;i++){const a=(-40-280*i/(n-1))*Math.PI/180,c=[Math.cos(a),Math.sin(a)],d=[cx+R0*c[0]-cx-20,cy+R0*c[1]-cy+6],bb=d[0]*c[0]+d[1]*c[1],q=bb*bb-(d[0]**2+d[1]**2-42*42);let th=q>0?bb-Math.sqrt(q):2;th=Math.max(1.2,Math.min(th,40))*Math.min(1,Math.min(i,n-1-i)/8+.15);m.push([cx+(R0-th/2)*c[0],cy+(R0-th/2)*c[1],th/2,c])}
+ moonFrom=t;t+=.25;{const cx=540,cy=lines.some(l=>l[3])?1535:350,R0=52,n=160,m=[];for(let i=0;i<n;i++){const a=(-40-280*i/(n-1))*Math.PI/180,c=[Math.cos(a),Math.sin(a)],d=[cx+R0*c[0]-cx-20,cy+R0*c[1]-cy+6],bb=d[0]*c[0]+d[1]*c[1],q=bb*bb-(d[0]**2+d[1]**2-42*42);let th=q>0?bb-Math.sqrt(q):2;th=Math.max(1.2,Math.min(th,40))*Math.min(1,Math.min(i,n-1-i)/8+.15);m.push([cx+(R0-th/2)*c[0],cy+(R0-th/2)*c[1],th/2,c])}
   const tt=add(m.map(p=>[p[0],p[1]]),{sp:430,size:100,kind:3,nib:0}),N=tt.length,at=f=>{const u=f*(n-1),i=Math.min(n-2,u|0),k=u-i;return[0,1].map(z=>m[i][3][z]+(m[i+1][3][z]-m[i][3][z])*k).map(v=>v*(m[i][2]+(m[i+1][2]-m[i][2])*k))},c=P.slice(-N);for(let i=1;i<N;i++)SEG.push([tt[i],[c[i-1][1],c[i-1][2]],[c[i][1],c[i][2]],at((i-1)/(N-1)),at(i/(N-1)),null]);
   add([[cx+26,cy-4],[cx+27,cy-3],[cx+28,cy-2]],{sp:300,size:100,kind:3,nib:0});DIA.push([t-.05,t+.1,cx+27,cy-3,15]);t+=.1}
  /* every film lasts the same, so the music always fits */
- const k=(END-START)/(t-START),f=v=>START+(v-START)*k;SEG.forEach(s=>s[0]=f(s[0]));DIA.forEach(s=>{s[0]=f(s[0]);s[1]=f(s[1])});P.forEach(s=>s[0]=f(s[0]));
- return{SEG,DIA,path:P,end:END,nameEnd:f(nameEnd),k}}
+ const E1=lines.some(l=>l[3])?24.5:END,k=(E1-START)/(t-START),f=v=>START+(v-START)*k;SEG.forEach(s=>s[0]=f(s[0]));DIA.forEach(s=>{s[0]=f(s[0]);s[1]=f(s[1])});P.forEach(s=>s[0]=f(s[0]));
+ return{SEG,DIA,path:P,end:E1,nameEnd:f(nameEnd),k}}
 /* ---------- ink: coverage, relief and the moment each spot is written ---------- */
 const Y0=200,HH=1400;
 function inkMaps(L){const q=1.25,w=W*q|0,h=HH*q|0,c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,w,h);x.setTransform(q,0,0,q,0,-Y0*q);x.fillStyle='#fff';x.beginPath();
@@ -160,5 +160,6 @@ async function pick(big){const o=[];if(big)o.push([1080,1920,'avc1.640028',55e5]
 async function film({big,progress,stop}){const c=await pick(big);if(!c)throw Error('codec');const au=await music(),M=window.Mp4Muxer,target=new M.ArrayBufferTarget(),mx=new M.Muxer({target,fastStart:'in-memory',video:{codec:'avc',width:c.width,height:c.height,frameRate:FPS},audio:{codec:'aac',numberOfChannels:2,sampleRate:44100}});let bad=null;const v=new VideoEncoder({output:(k,m)=>mx.addVideoChunk(k,m),error:e=>bad=e});v.configure(c);const N=Math.round(DUR*FPS),ow=sw,oh=sh;size(c.width,c.height);
  try{for(let i=0;i<N;i++){if(bad)throw bad;if(stop&&stop())throw Error('stop');draw(i/FPS);const f=new VideoFrame(R.domElement,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});v.encode(f,{keyFrame:i%60===0});f.close();while(v.encodeQueueSize>3)await new Promise(r=>setTimeout(r,2));if(i%3===0){progress&&progress(i/N);await new Promise(r=>{const m=new MessageChannel;m.port1.onmessage=()=>r();m.port2.postMessage(0)})}}
   await v.flush();const d=1024/44100*1e6;au.forEach((a,i)=>{const t=i*d;if(t<DUR*1e6)mx.addAudioChunkRaw(a,'key',Math.round(t),Math.round(d),i?undefined:{decoderConfig:{codec:'mp4a.40.2',numberOfChannels:2,sampleRate:44100,description:new Uint8Array([0x12,0x10])}})});mx.finalize();progress&&progress(1);return new Blob([target.buffer],{type:'video/mp4'})}finally{if(v.state!=='closed')v.close();size(ow,oh)}}
-window.Yazi={init,set,draw,size,film,DUR,END,get ink(){return INK}};
+const clean=s=>{s=s.replace(/[âÂ]/g,'a').replace(/[îÎ]/g,'i').replace(/[ûÛ]/g,'u');return[...s].filter(c=>F.g[c]).join('').replace(/\s+/g,' ').trim()};
+window.Yazi={clean,init,set,draw,size,film,DUR,END,get ink(){return INK}};
 })();
