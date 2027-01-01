@@ -297,7 +297,7 @@ $('b-vid').onclick=()=>{if(S&&need())film()};
 $('v-send').onclick=async()=>{try{await navigator.share({files:[VF]})}catch(e){if(e.name!=='AbortError')$('v-st').textContent='Paylaşım açılamadı. Cihaza kaydedip WhatsApp’tan gönderin.'}};
 $('v-x').onclick=()=>$('vid').close();$('vid').addEventListener('close',()=>{if(stopRec)stopRec();$('v-box').replaceChildren()});
 /* sending */
-const url=()=>new URL('../'+NIGHT[$('f-gun').selectedIndex]+'/#'+(readable()||pack()),location.href.split('#')[0].replace(/index\.html$/,'')).href;
+const url=()=>new URL('../'+NIGHT[$('f-gun').selectedIndex]+'/#'+(readable()||pack()),location.href.split('#')[0].replace(/index\.html$/,'')).href.replace('//kart.jsm-tools.com/','//tebrikdavet.com/'); /* cards made on the old address use the new one */
 const need=()=>{if(val('f-from'))return true;$('st').textContent='Önce adınızı yazın ki kartın kimden geldiği belli olsun.';$('f-from').focus();return false};
 /* only the link, no words: WhatsApp then shows the picture card without the address text */
 $('b-wa').onclick=()=>{if(!need())return;$('st').textContent='WhatsApp’ta kartın resmi görününce gönderin, yaklaşık 2 saniye sürer.';const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(url());a.target='_blank';a.rel='noopener';a.click()};

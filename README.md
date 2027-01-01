@@ -19,7 +19,7 @@ With the ready-made note the link is readable: `/cuma/#Yasemin/Sehmus` (then `/s
 No photos, no ads, no visitor counting. Pages are marked `noindex`.
 
 ## Hosting
-Cloudflare Pages, connected to this repo: no build command, output folder `/`, custom domain `kart.jsm-tools.com`.
+Cloudflare Pages, connected to this repo: no build command, output folder `/`, custom domain `tebrikdavet.com`.
 
 ## Moving to another address
-Preview pictures need a full address. Replace `https://kart.jsm-tools.com/` in `kandil/*/index.html`.
+Preview pictures need a full address. Replace `https://tebrikdavet.com/` in `kandil/*/index.html`.
