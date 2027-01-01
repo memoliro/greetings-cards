@@ -2,6 +2,8 @@
 
 Interactive 3D pop-up greeting cards. First card: Turkish Kandil card with a mahya lit between the minarets.
 
+- `index.html` is the front page: the ready-made Miraç video with a send button. From 6 January 2027 (Istanbul time) it forwards to `kandil/`.
+- `mirac-video/` holds the video, its poster and the WhatsApp preview picture.
 - `kandil/` is the card maker and the card itself.
 - `kandil/<night>/` is a small page per night that gives WhatsApp its preview picture, then opens the card.
 - `vendor/` holds three.js and the fonts, so nothing loads from other sites.
