@@ -13,6 +13,8 @@ Interactive 3D pop-up greeting cards. First card: Turkish Kandil card with a mah
 ## How links work
 The names, note, night and colour are written into the link after the `#`. Browsers do not send that part to any server, so no card is stored anywhere. Anyone who has the link can read the card, and a sent card cannot be deleted.
 
+With the ready-made note the link is readable: `/cuma/#Yasemin/Sehmus` (then `/sen`, `/lale` or `/gul` if chosen; `Ayse_Teyze.2` marks the Turkish letter at place 2). A note written by hand uses the longer coded form. Old `/kandil/<night>/` links keep working.
+
 ## Not in the test
 No photos, no ads, no visitor counting. Pages are marked `noindex`.
 

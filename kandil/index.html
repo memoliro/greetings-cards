@@ -125,7 +125,12 @@ $('f-msg').value=note0();
 /* ---- the card travels inside the link, after the #, which browsers never send to a server ---- */
 const PK=['cini','lale','gul'],NIGHT=['mirac','berat','kadir','mevlid','regaip','cuma'];
 function pack(){const m=$('f-msg').value.trim(),d=[1,$('f-gun').selectedIndex,+sen(),PK.indexOf(document.querySelector('[name=pal]:checked').value),val('f-to'),val('f-from'),m===note0()?0:m];return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function unpack(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==1||!NIGHT[d[1]]||!PK[d[3]])return null;const s=d[2]?1:0;return{n:d[1],s,p:PK[d[3]],to:t(d[4],20),from:t(d[5],24),msg:d[6]===0?NT[+(d[1]===5)][s]:t(d[6],260)}}catch{return null}}
+/* readable links when the ready-made note is used: /cuma/#Ayse_Teyze.2/Mehmet/sen/lale  (.2 = the letter at place 2 is the Turkish one, so the s is a ş) */
+const TRK='çğıöşüÇĞİÖŞÜ',ASC='cgiosuCGIOSU';
+function plain(n){const p=[];let o='';const a=[...n];for(let i=0;i<a.length;i++){const k=TRK.indexOf(a[i]);if(k>=0){p.push(i);o+=ASC[k]}else if(/[A-Za-z0-9 ]/.test(a[i]))o+=a[i]===' '?'_':a[i];else return null}return o+(p.length?'.'+p.join('-'):'')}
+function unplain(t){const[a,b]=t.split('.'),o=[...a.replace(/_/g,' ')];if(b)b.split('-').forEach(i=>{const k=ASC.indexOf(o[+i]);if(k>=0)o[+i]=TRK[k]});return o.join('')}
+function readable(){if($('f-msg').value.trim()!==note0())return null;const a=plain(val('f-to')),b=plain(val('f-from')),c=document.querySelector('[name=pal]:checked').value;return a===null||b===null?null:a+'/'+b+(sen()?'/sen':'')+(c==='cini'?'':'/'+c)}
+function unpack(h){try{if(h.includes('/')){const[g,a='',b='',...o]=h.split('/'),n=NIGHT.indexOf(g),s=+o.includes('sen');return n<0?null:{n,s,p:PK.find(k=>o.includes(k))||'cini',to:unplain(a).slice(0,20),from:unplain(b).slice(0,24),msg:NT[+(n===5)][s]}}const b=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==1||!NIGHT[d[1]]||!PK[d[3]])return null;const s=d[2]?1:0;return{n:d[1],s,p:PK[d[3]],to:t(d[4],20),from:t(d[5],24),msg:d[6]===0?NT[+(d[1]===5)][s]:t(d[6],260)}}catch{return null}}
 const got=location.hash.length>1?unpack(location.hash.slice(1)):null,bad=location.hash.length>1&&!got;
 if(got){$('f-gun').selectedIndex=got.n;$(got.s?'h-sen':'h-siz').checked=true;$('p-'+got.p).checked=true;$('f-to').value=got.to;$('f-from').value=got.from;$('f-msg').value=got.msg;document.body.classList.add('friend')}
 addEventListener('hashchange',()=>location.reload());
@@ -292,7 +297,7 @@ $('b-vid').onclick=()=>{if(S&&need())film()};
 $('v-send').onclick=async()=>{try{await navigator.share({files:[VF]})}catch(e){if(e.name!=='AbortError')$('v-st').textContent='Paylaşım açılamadı. Cihaza kaydedip WhatsApp’tan gönderin.'}};
 $('v-x').onclick=()=>$('vid').close();$('vid').addEventListener('close',()=>{if(stopRec)stopRec();$('v-box').replaceChildren()});
 /* sending */
-const url=()=>new URL(NIGHT[$('f-gun').selectedIndex]+'/#'+pack(),location.href.split('#')[0].replace(/index\.html$/,'')).href;
+const url=()=>new URL('../'+NIGHT[$('f-gun').selectedIndex]+'/#'+(readable()||pack()),location.href.split('#')[0].replace(/index\.html$/,'')).href;
 const need=()=>{if(val('f-from'))return true;$('st').textContent='Önce adınızı yazın ki kartın kimden geldiği belli olsun.';$('f-from').focus();return false};
 $('b-wa').onclick=()=>{if(!need())return;const to=val('f-to'),w=(to?to+', ':'')+(sen()?'sana bir '+(fri()?'Cuma':'kandil')+' kartı hazırladım. Aç ve kandilleri yak: ':'size bir '+(fri()?'Cuma':'kandil')+' kartı hazırladım. Açıp kandilleri yakın: ')+url();$('st').textContent='';const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(w);a.target='_blank';a.rel='noopener';a.click()};
 $('b-copy').onclick=async()=>{if(!need())return;try{await navigator.clipboard.writeText(url());$('st').textContent='Bağlantı kopyalandı.'}catch{$('st').textContent='Bağlantıyı buradan kopyalayın:';const i=document.createElement('input');i.id='link';i.readOnly=true;i.value=url();$('st').append(i);i.select()}};
