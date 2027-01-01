@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="tr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Miraç Kandili videosu: altın yazıyla hazır tebrik</title>
+<title>Kandil ve bayram videosu: altın yazıyla tebrik hazırla</title>
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<meta name="description" content="Altın yazıyla yazılan Miraç Kandili videosunu WhatsApp’tan gönderin veya kendi üç boyutlu kartınızı hazırlayın.">
+<meta name="description" content="Kandil, Cuma veya bayram gününü seçin; kamış kalem altın mürekkeple yazsın, videoyu WhatsApp’tan gönderin.">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Tebrik Davet">
-<meta property="og:title" content="Miraç Kandiliniz mübarek olsun">
-<meta property="og:description" content="Altın yazıyla hazırlanan videoyu izleyin, sevdiklerinize gönderin.">
+<meta property="og:title" content="Altın yazıyla kandil ve bayram tebriği">
+<meta property="og:description" content="Gününüzü seçin, kalem yazsın, videoyu sevdiklerinize gönderin.">
 <meta property="og:url" content="https://tebrikdavet.com/">
 <meta property="og:image" content="https://tebrikdavet.com/mirac-video/onizleme.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lacivert kâğıt üzerine altın mürekkeple yazılmış Miraç yazısı">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-/* the Miraç video is the front page until the day after the kandil (Istanbul time); then the card maker takes over */
-if(Date.now()>Date.parse('2027-01-06T00:00:00+03:00'))location.replace('kandil/');
-</script>
 <link rel="stylesheet" href="vendor/fonts.css"><link rel="icon" href="data:,">
 <style>
 :root{--night:#0c1f47;--deep:#081531;--gold:#f0c664;--tile:#12707c;--paper:#f6efe0}
@@ -24,7 +20,7 @@ body{margin:0;min-height:100svh;color-scheme:dark;background:var(--deep);color:v
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;display:grid;grid-template-columns:auto minmax(0,430px);gap:clamp(32px,6vw,88px);justify-content:center;align-items:center;min-height:100svh;padding:28px 20px}
 #frame{position:relative;height:min(86svh,820px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--night);box-shadow:0 0 0 1px rgba(240,198,100,.5),0 30px 80px rgba(0,0,0,.55)}
-#frame video,#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#frame video,#frame img,#frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #snd{position:absolute;right:12px;bottom:12px;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--paper);color:var(--deep);font:700 16px "Nunito Sans",sans-serif;cursor:pointer}
 h1{font:400 clamp(36px,4.6vw,56px)/1.05 "Yeseva One",Georgia,serif;color:var(--gold);margin:0 0 12px;text-wrap:balance}
 p{margin:0 0 22px;max-width:38ch}
@@ -35,8 +31,18 @@ p{margin:0 0 22px;max-width:38ch}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 #st{min-height:1.5em;margin:0 0 16px;font-weight:600;color:var(--gold)}
 .own{margin-top:22px;padding-top:24px;border-top:1px solid rgba(240,198,100,.3)}.own p{margin-bottom:14px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;margin:0 0 18px}
+.pick>*{margin:0;border:0;padding:0}.pick .wide{grid-column:1/-1}
+.pick b,legend{display:block;font-weight:700;margin-bottom:6px;padding:0;font-size:16px}
+select{width:100%;min-height:52px;padding:0 40px 0 14px;border-radius:12px;border:2px solid rgba(240,198,100,.55);background:#0f2452 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f0c664' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center;color:var(--paper);font:600 17px "Nunito Sans",sans-serif;appearance:none;-webkit-appearance:none}
+.seg{display:flex;gap:8px}.seg label{flex:1;position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:2px solid rgba(240,198,100,.35);font-weight:700}
+.seg input:checked+span{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.clr span{font-size:15px}.clr label:nth-child(1) span{background:#1a3a7c}.clr label:nth-child(2) span{background:#641b2c}.clr label:nth-child(3) span{background:#115647}
+#wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:12px;background:var(--paper);color:var(--deep);font-weight:700;white-space:nowrap}
+.btn.pri{position:relative;overflow:hidden}#bar{position:absolute;inset:0;background:rgba(255,255,255,.45);transform-origin:left;transform:scaleX(0)}#lab{position:relative}
 [hidden]{display:none!important}
-@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:14px;padding:12px 16px 36px}#frame{height:auto;width:min(100%,calc((100svh - 108px)*9/16));min-width:220px;box-shadow:0 0 0 1px rgba(240,198,100,.5)}.side{width:100%;max-width:430px;display:flex;flex-direction:column}#go{order:-2;margin-bottom:6px}#st{order:-1;text-align:center;margin-bottom:6px}h1{font-size:32px;text-align:center;margin-bottom:8px}.side>p:not(#st){text-align:center;margin:0 auto 18px}}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:14px;padding:12px 16px 36px}#frame{height:auto;width:min(100%,calc((100svh - 190px)*9/16));min-width:220px;box-shadow:0 0 0 1px rgba(240,198,100,.5)}.side{width:100%;max-width:430px;display:flex;flex-direction:column}#go{order:-3;margin-bottom:6px}#st{order:-2;text-align:center;margin-bottom:6px}h1{font-size:32px;text-align:center;margin-bottom:8px}.pick{order:-1;margin-bottom:16px}#save{order:0}#h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.own{order:2}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -44,12 +50,18 @@ p{margin:0 0 22px;max-width:38ch}
   <div id="frame">
     <img src="mirac-video/afis.jpg" width="720" height="1280" alt="Çini bordürlü lacivert kâğıtta altın yazıyla: Miraç Kandiliniz mübarek olsun">
     <video id="v" playsinline muted loop hidden aria-label="Kamış kalem tutan bir el altın mürekkeple Miraç Kandiliniz mübarek olsun yazıyor"></video>
+    <canvas id="cv" width="540" height="960" role="img" hidden></canvas>
+    <div id="wait" role="status" hidden>Kalem hazırlanıyor…</div>
     <button id="snd" hidden>Sesi aç</button>
   </div>
   <div class="side">
-    <h1>Miraç Kandiliniz mübarek olsun</h1>
-    <p>Hazır videoyu sevdiklerinize gönderin. Alıcının hiçbir linke dokunması gerekmez.</p>
-    <button class="btn pri" id="go">Gönder</button>
+    <h1 id="h">Miraç Kandiliniz mübarek olsun</h1>
+    <div class="pick">
+      <label class="wide"><b>Hangi gün?</b><select id="gun"><optgroup label="Kandiller ve Cuma"><option value="mirac">Miraç Kandili</option><option value="berat">Berat Kandili</option><option value="kadir">Kadir Gecesi</option><option value="mevlid">Mevlid Kandili</option><option value="regaip">Regaip Kandili</option><option value="cuma">Cuma</option></optgroup><optgroup label="Dinî bayramlar"><option value="ramazan">Ramazan Bayramı</option><option value="kurban">Kurban Bayramı</option></optgroup><optgroup label="Millî bayramlar"><option value="23nisan">23 Nisan</option><option value="19mayis">19 Mayıs</option><option value="zafer">Zafer Bayramı</option><option value="cumhuriyet">Cumhuriyet Bayramı</option></optgroup></select></label>
+      <fieldset class="wide"><legend>Hitap</legend><div class="seg"><label><input type="radio" name="hit" value="siz" checked><span>Siz</span></label><label><input type="radio" name="hit" value="sen"><span>Sen</span></label></div></fieldset>
+      <fieldset class="wide"><legend>Kâğıt</legend><div class="seg clr"><label><input type="radio" name="pap" value="lacivert" checked><span>Lacivert</span></label><label><input type="radio" name="pap" value="bordo"><span>Bordo</span></label><label><input type="radio" name="pap" value="zumrut"><span>Zümrüt</span></label></div></fieldset>
+    </div>
+    <button class="btn pri" id="go"><span id="bar"></span><span id="lab">Gönder</span></button>
     <p id="st" role="status"></p>
     <a class="btn" id="save" href="mirac-video/mirac-kandili.mp4" download="mirac-kandili.mp4">Videoyu indir</a>
     <div class="own">
@@ -60,17 +72,41 @@ p{margin:0 0 22px;max-width:38ch}
 </main>
 <script>
 {
-const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('v'),U='mirac-video/mirac-kandili.mp4';
-let file=null,loading=null;
-const say=t=>$('st').textContent=t;
-/* one download: the same bytes play here and get shared */
-function get(){return loading||(loading=fetch(U).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{file=new File([b],'mirac-kandili.mp4',{type:'video/mp4'});v.src=URL.createObjectURL(file);v.hidden=false;$('snd').hidden=false;if(!still)v.play().catch(()=>{});else{v.controls=true;v.loop=false;$('snd').hidden=true}return file}).catch(e=>{loading=null;throw e}))}
-if(!(navigator.connection&&navigator.connection.saveData))get().catch(()=>{});
-$('snd').onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}$('snd').textContent=v.muted?'Sesi aç':'Sesi kapat'};
-async function send(){
- if(!navigator.canShare||!navigator.canShare({files:[file]})){say('Videoyu indirin, sonra WhatsApp’tan gönderin.');$('save').focus();return}
- try{await navigator.share({files:[file]});say('')}catch(e){if(e.name==='NotAllowedError')say('Video hazır. Bir kez daha Gönder’e dokunun.');else if(e.name!=='AbortError')say('Paylaşım açılamadı. Videoyu indirip WhatsApp’tan gönderin.')}}
-$('go').onclick=async()=>{if(file)return send();const b=$('go');b.setAttribute('aria-busy','true');say('Video hazırlanıyor…');try{await get();say('');await send()}catch{say('Video yüklenemedi. İnternetinizi kontrol edip yeniden deneyin.')}b.removeAttribute('aria-busy')};
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=$('v'),c=$('cv'),READY='mirac-video/mirac-kandili.mp4';
+/* words for every day: [title, line for Siz, line for Sen, wish] */
+const DAY={mirac:['Miraç','Kandiliniz','Kandilin'],berat:['Berat','Kandiliniz','Kandilin'],kadir:['Kadir','Geceniz','Gecen'],mevlid:['Mevlid','Kandiliniz','Kandilin'],regaip:['Regaip','Kandiliniz','Kandilin'],cuma:['Cumanız',0,0,'mübarek olsun','Cuman'],ramazan:['Ramazan','Bayramınız','Bayramın'],kurban:['Kurban','Bayramınız','Bayramın'],'23nisan':['23 Nisan','Bayramınız','Bayramın','kutlu olsun'],'19mayis':['19 Mayıs','Bayramınız','Bayramın','kutlu olsun'],zafer:['Zafer','Bayramınız','Bayramın','kutlu olsun'],cumhuriyet:['Cumhuriyet','Bayramınız','Bayramın','kutlu olsun']};
+/* last day of each occasion in 2027, Türkiye calendar */
+const CAL=[[104,'mirac'],[122,'berat'],[305,'kadir'],[311,'ramazan'],[423,'23nisan'],[518,'kurban'],[519,'19mayis'],[813,'mevlid'],[830,'zafer'],[1029,'cumhuriyet'],[1202,'regaip'],[1224,'mirac']];
+{const n=new Date(),day=q=>new Date(2027,(q/100|0)-1,q%100,23,59),x=CAL.find(q=>day(q[0])>=n),near=x&&day(x[0])-n<4.2*864e5;let g=n.getDay()===5&&!near?'cuma':x?x[1]:'cuma';const h=location.hash.slice(1);if(DAY[h])g=h;$('gun').value=g}
+const val=n=>document.querySelector('[name='+n+']:checked').value;
+function words(){const d=DAY[$('gun').value],sen=val('hit')==='sen',w=d[3]||'mübarek olsun';return d[1]?[d[0],d[sen?2:1],w]:[sen?d[4]:d[0],null,w]}
+const isReady=()=>$('gun').value==='mirac'&&val('hit')==='siz'&&val('pap')==='lacivert';
+let file=null,url='',mode='',job=0,run=0,eng=null,t0=0,fast=false,busy=false,halt=false;const au=new Audio();au.loop=true;au.preload='none';au.src='yazi/muzik.aac';
+const say=t=>$('st').textContent=t,lab=(t,p)=>{$('lab').textContent=t;$('bar').style.transform='scaleX('+(p||0)+')'};
+const name=()=>$('gun').value+'-tebrik';
+function show(f){file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$('save').href=url;$('save').download=f.name;$('save').textContent=f.type==='video/mp4'?'Videoyu indir':'Resmi indir';$('save').hidden=false;lab('Gönder');if(f.type!=='video/mp4')return;
+ run++;au.pause();v.src=url;v.hidden=false;c.hidden=true;$('wait').hidden=true;$('snd').hidden=false;if(still){v.controls=true;v.loop=false;$('snd').hidden=true}else v.play().catch(()=>{})}
+const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(Error(u))};document.head.append(e)});
+const engine=()=>eng||(eng=(async()=>{await script('vendor/three-0.149.0.min.js');await Promise.all([script('yazi/motor.js'),script('vendor/mp4-muxer-5.2.2.js')]);await Yazi.init(c,'yazi/')})().catch(e=>{eng=null;throw e}));
+/* live writing on the page */
+function play(){const me=++run;let n=0,sum=0,last=0,w=540;Yazi.size(w,960);t0=performance.now();(function f(now){if(me!==run)return;if(!document.hidden&&!busy){let t=(performance.now()-t0)/1000;if(!au.paused&&au.readyState>1)t=au.currentTime;else if(t>Yazi.DUR){t0=performance.now();t=0}if(still)t=26.5;Yazi.draw(Math.min(t,Yazi.DUR));if(last){const d=now-last;if(d<400){sum+=d;if(++n===40){const a=sum/n;fast=a<21;if(a>42&&w>360){w=360;Yazi.size(360,640)}n=sum=0}}}last=now;if(still)return}else last=0;requestAnimationFrame(f)})(performance.now())}
+async function change(){const me=++job;halt=true;file=null;say('');$('h').textContent=words().filter(Boolean).join(' ');const g='#'+$('gun').value;if(location.hash!==g)history.replaceState(null,'',g);$('save').hidden=true;
+ if(isReady()){mode='ready';run++;au.pause();c.hidden=true;v.hidden=true;$('snd').hidden=true;$('wait').hidden=true;$('save').hidden=false;$('save').href=READY;$('save').download='mirac-kandili.mp4';$('save').textContent='Videoyu indir';lab('Gönder');if(!(navigator.connection&&navigator.connection.saveData))get(me).catch(()=>{});return}
+ mode='live';lab('Videoyu hazırla');$('wait').textContent='Kalem hazırlanıyor…';$('wait').hidden=false;$('snd').hidden=true;
+ try{await engine();while(busy)await new Promise(r=>setTimeout(r,30));if(me!==job)return;await new Promise(r=>setTimeout(r,30));const w=words(),L=w[1]?[[w[0],0,745],[w[1],1,1130],[w[2],2,1335]]:[[w[0],0,800],[w[2],2,1200]];Yazi.set(L,val('pap'));c.setAttribute('aria-label','Kamış kalem tutan bir el altın mürekkeple yazıyor: '+w.filter(Boolean).join(' '));v.pause();v.hidden=true;c.hidden=false;$('wait').hidden=true;$('snd').hidden=still;play();if(!v.muted){au.currentTime=0;au.play().catch(mute)}}
+ catch(e){console.error(e);if(me!==job)return;$('wait').hidden=true;lab('Yeniden dene');say('Kalem bu cihazda açılamadı. Aşağıdan kart hazırlayabilirsiniz.')}}
+let ld=null;function get(me){return(ld||(ld=fetch(READY).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(e=>{ld=null;throw e}))).then(b=>{if(me===job)show(new File([b],'mirac-kandili.mp4',{type:'video/mp4'}))})}
+function mute(){v.muted=true;au.pause();$('snd').textContent='Sesi aç'}
+$('snd').onclick=()=>{if(!v.muted){t0=performance.now()-au.currentTime*1000;return mute()}v.muted=false;$('snd').textContent='Sesi kapat';if(c.hidden){v.currentTime=0;v.play().catch(()=>{})}else{au.currentTime=0;au.play().catch(mute)}};
+async function send(){if(!navigator.canShare||!navigator.canShare({files:[file]})){say((file.type==='video/mp4'?'Videoyu':'Resmi')+' indirin, sonra WhatsApp’tan gönderin.');$('save').focus();return}
+ try{await navigator.share({files:[file]});say('')}catch(e){if(e.name==='NotAllowedError')say('Hazır. Bir kez daha Gönder’e dokunun.');else if(e.name!=='AbortError')say('Paylaşım açılamadı. İndirip WhatsApp’tan gönderin.')}}
+/* turns the writing into a film on this device */
+async function make(){const me=job;busy=true;halt=false;au.pause();let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch{}say('Video bu cihazda hazırlanıyor. Lütfen bu sayfada kalın.');lab('Hazırlanıyor %0 · Vazgeç',0);
+ try{const b=await Yazi.film({big:fast,stop:()=>halt,progress:p=>lab('Hazırlanıyor %'+Math.round(p*100)+' · Vazgeç',p)});if(me===job){show(new File([b],name()+'.mp4',{type:'video/mp4'}));say('Videonuz hazır. Gönder’e dokunun.')}}
+ catch(e){if(e.message==='stop'){if(me===job){say('');lab('Videoyu hazırla')}}else{console.error(e);if(me===job){Yazi.size(1080,1920);Yazi.draw(26.5);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));show(new File([b],name()+'.jpg',{type:'image/jpeg'}));say('Bu tarayıcı video hazırlayamıyor; yerine resim hazırladım. Gönder’e dokunun.')}}}
+ finally{busy=false;if(wl)wl.release().catch(()=>{});if(!c.hidden&&me===job)play()}}
+$('go').onclick=async()=>{if(busy){halt=true;return}if(file)return send();if(mode==='ready'){say('Video yükleniyor…');const me=job;try{await get(me);say('');await send()}catch{say('Video yüklenemedi. İnternetinizi kontrol edip yeniden deneyin.')}return}if(c.hidden)return change();make()};
+const chosen=()=>{change();if(innerWidth<781)scrollTo({top:0,behavior:still?'auto':'smooth'})};$('gun').onchange=chosen;document.querySelectorAll('[type=radio]').forEach(r=>r.onchange=chosen);change();
 /* gold dust on the night sky, drifting away from the pointer */
 if(!still){const c=$('sky'),x=c.getContext('2d');let W,H,P,mx=-999,my=-999;const fit=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.min(110,W*H/9000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.5,s:.06+Math.random()*.2,a:Math.random()*6.28,vx:0}))};fit();let lw=W;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fit()}});addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
  (function f(t){if(!document.hidden){x.clearRect(0,0,W,H);for(const p of P){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110&&d>1)p.vx+=dx/d*.05;p.vx*=.96;p.y-=p.s;p.x+=p.vx+Math.sin(t/2400+p.a)*.08;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}x.globalAlpha=.25+.45*(.5+.5*Math.sin(t/900+p.a*3));x.fillStyle='#f0c664';x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}}requestAnimationFrame(f)})(0)}
