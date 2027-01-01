@@ -6,11 +6,18 @@ Interactive 3D pop-up greeting cards. First card: Turkish Kandil card with a mah
 - `kandil/<night>/` is a small page per night that gives WhatsApp its preview picture, then opens the card.
 - `vendor/` holds three.js and the fonts, so nothing loads from other sites.
 
+## Two ways to send
+1. **Video (main):** a 12 second MP4 of the card opening, recorded on the sender's device and shared through the phone's share menu. Nothing to tap for the receiver. If the browser cannot record MP4, it makes a picture instead.
+2. **Link:** opens the playable card.
+
 ## How links work
 The names, note, night and colour are written into the link after the `#`. Browsers do not send that part to any server, so no card is stored anywhere. Anyone who has the link can read the card, and a sent card cannot be deleted.
 
 ## Not in the test
 No photos, no ads, no visitor counting. Pages are marked `noindex`.
 
+## Hosting
+Cloudflare Pages, connected to this repo: no build command, output folder `/`, custom domain `kart.jsm-tools.com`.
+
 ## Moving to another address
-Preview pictures need a full address. Replace `https://memoliro.github.io/greetings-cards/` in `kandil/*/index.html`.
+Preview pictures need a full address. Replace `https://kart.jsm-tools.com/` in `kandil/*/index.html`.

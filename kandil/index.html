@@ -69,6 +69,8 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;padding:0;mar
 .ph input{position:absolute;opacity:0;width:1px;height:1px}.ph label:focus-within{outline:3px solid var(--ink)}
 .small{font-size:14px;margin:10px 0 0}.side .pri{width:100%}
 dialog{border:0;border-radius:16px;padding:26px;width:min(460px,calc(100% - 32px));color:var(--ink);background:#fffaf3}
+#vid h2{font:400 26px/1.1 "Yeseva One",Georgia,serif;margin:0 0 12px}#vid .small{font:400 15px/1.5 "Nunito Sans",sans-serif;margin:10px 0 12px}
+#v-box>*{display:block;height:min(52vh,520px);width:auto;max-width:100%;margin:0 auto;border-radius:12px;background:#0c2b45}#v-save{display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 dialog::backdrop{background:rgba(40,8,20,.55)}
 dialog p{font:400 24px/1.4 Merienda,cursive;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
 dialog img{display:block;max-width:100%;max-height:38vh;border-radius:8px;margin:0 0 16px}
@@ -88,14 +90,21 @@ dialog img{display:block;max-width:100%;max-height:38vh;border-radius:8px;margin
     <label><input type="radio" name="pal" id="p-gul" value="gul"><span style="background:linear-gradient(90deg,#b0669c 50%,#54265f 50%)"></span>Gül</label>
   </div></fieldset>
   <div class="send">
-    <button class="btn pri" id="b-wa">WhatsApp’tan gönder</button>
+    <button class="btn pri" id="b-vid">Video olarak gönder</button>
+    <button class="btn" id="b-wa">Bağlantı olarak gönder</button>
     <button class="btn" id="b-copy">Bağlantıyı kopyala</button>
     <button class="btn" id="b-friend">Alıcının gözünden gör</button>
   </div>
   <p class="small" id="st" role="status"></p>
-  <p class="small">Kartın sözleri bağlantının içindedir, hiçbir yere kaydedilmez. Bağlantıyı alan herkes kartı okuyabilir.</p>
+  <p class="small">Video, alıcının hiçbir bağlantıya dokunmadan izleyebileceği hâlidir ve bu cihazda hazırlanır. Kartın sözleri bağlantının içindedir, hiçbir yere kaydedilmez. Bağlantıyı alan herkes kartı okuyabilir.</p>
 </section>
 </div>
+<dialog id="vid" aria-labelledby="v-t">
+  <h2 id="v-t">Video hazırlanıyor</h2>
+  <div id="v-box"></div>
+  <p class="small" id="v-st" role="status">Yaklaşık 12 saniye sürer. Lütfen bu sayfada kalın.</p>
+  <div class="send"><button class="btn pri" id="v-send" hidden>Paylaş</button><a class="btn" id="v-save" hidden>Cihaza kaydet</a><button class="btn" id="v-x">Vazgeç</button></div>
+</dialog>
 <dialog id="note" aria-label="Kartın içindeki not"><img id="n-img" alt="Karttaki fotoğraf" hidden><p id="n-msg"></p><p id="n-from" style="text-align:right"></p><button class="btn pri" id="n-x">Kapat</button></dialog>
 
 <script src="../vendor/three-0.149.0.min.js"></script>
@@ -225,7 +234,7 @@ function pose(pts,el,top,bot){const c=cam.clone(),tg=new T.Vector3(0,.6,0),dir=n
   dist=hi;c.position.copy(tg).addScaledVector(dir,dist);c.lookAt(tg);c.updateMatrixWorld();let a=9,b=-9;for(const p of pts){v.copy(p).project(c);a=Math.min(a,v.y);b=Math.max(b,v.y)}
   const off=(a+b)/2-(bot-top)/2;tg.addScaledVector(new T.Vector3(0,1,0).applyQuaternion(c.quaternion),off*Math.tan(c.fov*Math.PI/360)*dist)}
  return{el,dist,tg}}
-function size(){const r=$('stage').getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const bar=Math.min(.56,2*(w<560?122:82)/h);
+function size(){const r=world.rec||$('stage').getBoundingClientRect();R.setPixelRatio(world.rec?1:Math.min(devicePixelRatio||1,2));const w=Math.max(1,r.width),h=Math.max(1,r.height);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const bar=world.rec?.08:Math.min(.56,2*(w<560?122:82)/h);
  poses=[pose([V(-1.7,0,0),V(1.7,0,0),V(-1.7,0,D),V(1.7,0,D)],1.02,Math.min(.55,250/h),bar),pose([V(-1.7,0,D),V(1.7,0,D),V(-1.7,2.68,-.3),V(1.7,2.68,-.3),V(-1.7,2.3,.3),V(1.7,2.3,.3)],.46,.1,bar)]}
 
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,tg=new T_Vec();
@@ -246,7 +255,7 @@ function step(dt){world.t+=dt;const t=world.t,W0=world;
  W0.mood+=(lv-W0.mood)*Math.min(1,dt*2);const m=W0.mood;scene.background.copy(S.bg).lerp(S.dusk,m*(1-.35*G));sun.intensity=.62-m*(.34-.1*G);hemi.intensity=.62-m*(.26-.08*G);glow.position.set(0,.62,.42);glow.intensity=m*.72*G*(still?1:1+.04*Math.sin(t*9));
  conf.p.forEach((q,i)=>{if(q.on){q.x+=(q.vx+Math.sin(t*1.7+i)*.06)*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;if((q.life-=dt)<=0){q.on=0;q.y=-9}}ob.position.set(q.x,q.y,q.z);ob.scale.setScalar(q.on?Math.min(1,q.life)*(.7+.3*Math.sin(t*5+i)):.001);ob.rotation.set(0,0,0);ob.updateMatrix();conf.im.setMatrixAt(i,ob.matrix)});conf.im.instanceMatrix.needsUpdate=true;
  W0.yaw+=(W0.yawT-W0.yaw)*Math.min(1,dt*7);const A=poses[0],B=poses[1],c=ease(Math.min(1,W0.open*1.1)),el=A.el+(B.el-A.el)*c,ds=A.dist+(B.dist-A.dist)*c,az=W0.yaw+(still?0:Math.sin(t*.4)*.03*c);tg.lerpVectors(A.tg,B.tg,c);
- cam.position.set(tg.x+Math.sin(az)*Math.cos(el)*ds,tg.y+Math.sin(el)*ds,tg.z+Math.cos(az)*Math.cos(el)*ds);cam.lookAt(tg);R.render(scene,cam)}
+ cam.position.set(tg.x+Math.sin(az)*Math.cos(el)*ds,tg.y+Math.sin(el)*ds,tg.z+Math.cos(az)*Math.cos(el)*ds);cam.lookAt(tg);R.render(scene,cam);if(world.rec)world.rec.draw(dt)}
 
 /* controls */
 function label(){const to=val('f-to'),fr=val('f-from');$('gl').setAttribute('aria-label','Üç boyutlu açılır kandil kartı'+(to?', '+to+' için':'')+(fr?', gönderen '+fr:'')+'. Cami, iki minare arasında ışıklı mahya, beş kandil, güvercinler ve bir kedi. '+wish().join(' ')+'.');$('h-to').textContent=(to||'Sizin')+' için bir kart';$('h-from').textContent=fr?'Gönderen: '+fr:''}
@@ -259,6 +268,25 @@ $('b-note').onclick=readNote;$('n-x').onclick=()=>$('note').close();$('note').on
 $('b-friend').onclick=()=>{if(!S)return;document.body.classList.add('friend');scrollTo(0,0);say('');world.open=0;S.pops.forEach(p=>{p.v=.001;p.s=0});setOpen(false)};
 $('b-back').onclick=()=>{document.body.classList.remove('friend');world.goal=1;ui()};
 ['h-siz','h-sen'].forEach(i=>$(i).addEventListener('change',()=>{if(NT.includes($('f-msg').value.trim()))$('f-msg').value=NT[+sen()]}));
+/* the card as a video: nothing to tap, made on this device */
+let VF=null,stopRec=null;
+const VT=()=>['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+function film(){const X=720,Y=1280,G=840,c=cv(X,Y),x=c.getContext('2d'),type=VT(),chunks=[];let q=0,k=0,done=false,rec=null;
+ $('v-t').textContent=type?'Video hazırlanıyor':'Resim hazırlanıyor';$('v-st').textContent='Yaklaşık 12 saniye sürer. Lütfen bu sayfada kalın.';$('v-send').hidden=$('v-save').hidden=true;$('v-x').textContent='Vazgeç';$('v-box').replaceChildren(c);c.setAttribute('role','img');c.setAttribute('aria-label','Hazırlanan kart');$('vid').showModal();
+ const to=val('f-to'),fr=val('f-from'),msg=$('f-msg').value.trim();x.font='40px Merienda';let z=42,ls;do{x.font=z+'px Merienda';ls=lines(x,msg,X-110);z-=2}while(ls.length*z*1.4>250&&z>20);z+=2;
+ world.yawT=world.yaw=0;world.open=world.goal=0;S.pops.forEach(p=>{p.v=.001;p.s=0});S.candles.forEach(a=>{a.lit=false;a.v=0});world.mood=world.g=0;S.mah.v=[0,0,0,0,0];
+ const end=ok=>{if(done)return;done=true;stopRec=null;world.rec=null;size();world.goal=world.open=1;ui();if(rec&&rec.state!=='inactive'){rec.onstop=()=>{if(ok)ready(new Blob(chunks,{type:'video/mp4'}),'kandil-karti.mp4')};rec.stop()}else if(ok)c.toBlob(b=>ready(b,'kandil-karti.jpg'),'image/jpeg',.9)};
+ stopRec=()=>end(false);
+ world.rec={width:X,height:G,draw(dt){if(done)return;q+=dt;x.fillStyle=scene.background.getStyle();x.fillRect(0,0,X,Y);x.drawImage($('gl'),0,70,X,G);
+  x.textAlign='center';x.fillStyle='#fff';if(to){x.globalAlpha=Math.max(0,1-Math.max(0,q-1.6)*2);x.font='52px "Yeseva One"';let n=52;while(x.measureText(to+' için').width>X-60&&n>24){n-=2;x.font=n+'px "Yeseva One"'}x.fillText(to+' için',X/2,110);x.globalAlpha=1}
+  const a=Math.min(1,Math.max(0,q-4));if(a){x.globalAlpha=a;x.font=z+'px Merienda';ls.forEach((l,i)=>x.fillText(l,X/2,950+i*z*1.4));if(fr)x.fillText('— '+fr,X/2,950+(ls.length+.35)*z*1.4);x.globalAlpha=1}
+  if(q>1.3&&!world.goal)world.goal=1;if(k<5&&q>4.3+k*.75){light(S.candles[k++])}if(q>12)end(true)}};size();
+ if(type){rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:3e6});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onerror=()=>{end(false);$('v-st').textContent='Video hazırlanamadı. Bağlantı olarak göndermeyi deneyin.'};rec.start(500)}}
+function ready(b,name){const m=name.endsWith('mp4'),u=URL.createObjectURL(b),e=document.createElement(m?'video':'img');e.src=u;if(m){e.controls=e.playsInline=e.loop=e.muted=e.autoplay=true;e.setAttribute('aria-label','Kandil kartı videosu')}else e.alt='Kandil kartı resmi';$('v-box').replaceChildren(e);VF=new File([b],name,{type:b.type});
+ const can=!!(navigator.canShare&&navigator.canShare({files:[VF]}));$('v-t').textContent=m?'Videonuz hazır':'Resminiz hazır';$('v-st').textContent=can?'Paylaş’a dokunun, sonra WhatsApp’ı ve kişiyi seçin.':'Cihaza kaydedin, sonra WhatsApp’tan gönderin.';$('v-send').hidden=!can;$('v-save').hidden=false;$('v-save').href=u;$('v-save').download=name;$('v-x').textContent='Kapat'}
+$('b-vid').onclick=()=>{if(S&&need())film()};
+$('v-send').onclick=async()=>{try{await navigator.share({files:[VF]})}catch(e){if(e.name!=='AbortError')$('v-st').textContent='Paylaşım açılamadı. Cihaza kaydedip WhatsApp’tan gönderin.'}};
+$('v-x').onclick=()=>$('vid').close();$('vid').addEventListener('close',()=>{if(stopRec)stopRec();$('v-box').replaceChildren()});
 /* sending */
 const url=()=>new URL(NIGHT[$('f-gun').selectedIndex]+'/#'+pack(),location.href.split('#')[0].replace(/index\.html$/,'')).href;
 const need=()=>{if(val('f-from'))return true;$('st').textContent='Önce adınızı yazın ki kartın kimden geldiği belli olsun.';$('f-from').focus();return false};
