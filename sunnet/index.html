@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sünnet tebriği: Maşallah yazılı video</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#081531">
+<meta name="description" content="Küçük beyin adıyla Maşallah yazılan, WhatsApp’tan gönderilen sünnet tebriği.">
+<link rel="canonical" href="https://tebrikdavet.com/sunnet/">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Tebrik Davet">
+<meta property="og:title" content="Sünnet tebriği: Maşallah yazılı video"><meta property="og:description" content="Küçük beyin adıyla Maşallah yazılan, WhatsApp’tan gönderilen sünnet tebriği."><meta property="og:url" content="https://tebrikdavet.com/sunnet/">
+<meta property="og:image" content="https://tebrikdavet.com/resim/sunnet-link.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Çini bordürlü kâğıtlarda altın yazı: Maşallah, Sünnetin hayırlı olsun">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../resim/ikon-192.png"><link rel="apple-touch-icon" href="../resim/ikon-180.png">
+<link rel="stylesheet" href="../vendor/fonts.css"><link rel="stylesheet" href="../yazi/sayfa.css?v=7">
+</head><body data-kat="sunnet">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><a class="brand" href="../"><svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>Tebrik Davet</a><nav aria-label="Tebrikler"><a href="../kandil-tebrigi/">Cuma ve kandil</a><a href="../bayram-tebrigi/">Dinî bayram</a><a href="../milli-bayram/">Millî bayram</a><a href="../dogum-gunu/">Doğum günü</a><a href="../sunnet/" aria-current="page">Sünnet</a><a href="../dugun/">Düğün</a><a href="../kendi-yazin/">Kendi yazın</a><a href="../hat-sanati/">Hat sanatı</a><a href="../kandil/">3B kart</a></nav></header>
+<main>
+  <div id="frame">
+    <img src="../resim/sunnet.jpg" width="720" height="1280" alt="Çini bordürlü kâğıtta altın yazıyla: Maşallah, Sünnetin hayırlı olsun">
+    <video id="v" playsinline muted loop hidden aria-label="Kamış kalem tutan bir el altın mürekkeple tebriğinizi yazıyor"></video>
+    <canvas id="cv" width="540" height="960" role="img" hidden></canvas>
+    <div id="wait" role="status" hidden>Kalem hazırlanıyor…</div>
+    <button id="snd" hidden>Sesi aç</button>
+  </div>
+  <div class="side">
+    <h1 id="h">Maşallah Sünnetiniz hayırlı olsun</h1>
+    <div class="pick">
+      <label id="gunl"><b>Hangi yazı?</b><select id="gun"></select></label>
+      <label><b>Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Mehmet" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+      <fieldset id="hitl"><legend>Hitap</legend><div class="seg"><label><input type="radio" name="hit" value="siz" checked><span>Siz</span></label><label><input type="radio" name="hit" value="sen"><span>Sen</span></label></div></fieldset>
+      <fieldset><legend>Kâğıt</legend><div class="seg clr"><label><input type="radio" name="pap" value="lacivert" checked><span>Lacivert</span></label><label><input type="radio" name="pap" value="bordo"><span>Bordo</span></label><label><input type="radio" name="pap" value="zumrut"><span>Zümrüt</span></label></div></fieldset>
+      <fieldset><legend>Müzik</legend><div class="seg"><label><input type="radio" name="muz" value="ney" checked><span>Ney</span></label><label><input type="radio" name="muz" value="yok"><span>Müziksiz</span></label></div></fieldset>
+    </div>
+    <button class="btn pri" id="go"><span id="bar"></span><span id="lab">Videoyu hazırla</span></button>
+    <p id="st" role="status"></p>
+    <a class="btn" id="save" hidden>Videoyu indir</a>
+  </div>
+</main>
+<script src="../yazi/gunler.js?v=7"></script><script src="../yazi/sayfa.js?v=7"></script><script src="../yazi/gok.js?v=7"></script>
+</body></html>
