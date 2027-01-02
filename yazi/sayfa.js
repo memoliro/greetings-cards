@@ -17,9 +17,12 @@ function fill(g){const C=CAT[kat],ids=Object.keys(C.d);$('gun').replaceChildren(
 function ui(){const C=CAT[kat],d3=tab==='3b';document.body.dataset.tab=tab;
  all('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.value===tab));
  all('#occ a').forEach(a=>{const k=a.dataset.k,ok=can(k,tab);a.hidden=tab==='hat'&&!ok;if(k===kat)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');ok?a.removeAttribute('aria-disabled'):a.setAttribute('aria-disabled','true')});
- $('gunb').textContent=C.q||'';$('gunl').hidden=Object.keys(C.d).length<2;$('ozl').hidden=!C.own;$('ad').placeholder=C.ph||(kat==='sunnet'?'Mehmet':'Ayşe Teyze');
+ $('gunb').textContent=C.q||'';$('gunl').hidden=Object.keys(C.d).length<2;$('ozl').hidden=!C.own;$('yasl').hidden=!d3||!C.yas;pals(C.pals);$('ad').placeholder=C.ph||(kat==='sunnet'?'Mehmet':'Ayşe Teyze');
  $('hitl').hidden=!item().sen;$('papl').hidden=$('muzl').hidden=d3;for(const i of['froml','notl','pall','lnk'])$(i).hidden=!d3;
  $('h').textContent=(who()?who()+(kat==='dugun'?': ':', '):'')+words().filter(Boolean).join(' ')}
+/* each 3D scene brings its own colours */
+const PAL0=[['cini','Çini','#12666d'],['lale','Lale','#a33a27'],['gul','Gül','#7d3f70']];
+function pals(p=PAL0){const s=document.querySelector('#pall .seg');if(s.dataset.p===p[0][0])return;s.dataset.p=p[0][0];s.replaceChildren(...p.map(([k,t,c],i)=>{const l=document.createElement('label'),r=document.createElement('input'),x=document.createElement('span');r.type='radio';r.name='pal';r.value=k;r.checked=!i;x.textContent=t;x.style.background=c;l.append(r,x);return l}))}
 function near(){const n=$('occ'),a=n.querySelector('[aria-current]');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-16}
 function words(){if(CAT[kat].own)return['o1','o2','o3'].map(txt);const d=item();return val('hit')==='sen'&&d.sen||d.siz}
 const who=()=>txt('ad').split(' ').map(w=>w&&w!=='ve'?w[0].toLocaleUpperCase('tr')+w.slice(1):w).join(' ');
@@ -33,13 +36,13 @@ function show(f,quiet){file=f;if(url)URL.revokeObjectURL(url);url=URL.createObje
 const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(Error(u))};document.head.append(e)});
 const engine=()=>eng||(eng=(async()=>{await script(R+'vendor/three-0.149.0.min.js');await Promise.all([script(R+'yazi/motor.js?v='+VER),script(R+'vendor/mp4-muxer-5.2.2.js')]);await Yazi.init(c,R+'yazi/','?v='+VER)})().catch(e=>{eng=null;throw e}));
 /* the 3D card is its own page inside the preview; it loads only when the 3B tab is opened */
-let fr=null,kp=null,kart=null;const card=()=>kp||(kp=new Promise((ok,no)=>{fr=document.createElement('iframe');fr.title='Üç boyutlu kart';fr.allow='web-share';fr.src=R+'kandil/?g';fr.onload=()=>{kart=fr.contentWindow.Kart;if(kart&&kart.works())ok(kart);else no(Error('3d'))};$('frame').insertBefore(fr,v)}).catch(e=>{kp=null;if(fr)fr.remove();fr=kart=null;throw e}));
+let fr=null,kp=null,kart=null,ks='';const card=()=>{const src=R+(CAT[kat].kart||'kandil/')+'?g';if(ks!==src){if(fr)fr.remove();fr=kp=kart=null;ks=src}return kp||(kp=new Promise((ok,no)=>{fr=document.createElement('iframe');fr.title='Üç boyutlu kart';fr.allow='web-share';fr.src=src;const me=fr;fr.onload=()=>{if(me!==fr)return;kart=fr.contentWindow.Kart;if(kart&&kart.works())ok(kart);else no(Error('3d'))};$('frame').insertBefore(fr,v)}).catch(e=>{kp=null;if(fr)fr.remove();fr=kart=null;throw e}))};
 /* live writing on the page */
 function play(){const me=++run;let n=0,sum=0,last=0,w=540;Yazi.size(w,960);t0=performance.now();(function f(now){if(me!==run)return;if(!document.hidden&&!busy){let t=(performance.now()-t0)/1000;if(!au.paused&&au.readyState>1)t=au.currentTime;else if(t>Yazi.ink.dur){t0=performance.now();t=0}if(still)t=Yazi.ink.dur-1;Yazi.draw(Math.min(t,Yazi.ink.dur));if(last){const d=now-last;if(d<400){sum+=d;if(++n===40){const a=sum/n;fast=a<21;if(a>42&&w>360){w=360;Yazi.size(360,640)}n=sum=0}}}last=now;if(still)return}else last=0;requestAnimationFrame(f)})(performance.now())}
 async function change(){const me=++job;halt=true;if(kart)kart.stop();file=null;say('');ui();$('save').hidden=$('snd').hidden=true;const d3=tab==='3b';if(fr)fr.hidden=!d3;if(kart)kart.pause(!d3);
  const img=document.querySelector('#frame img');img.style.filter=isReady()&&img.dataset.r?'':'blur(22px) brightness(.55)';first();
  if(d3){mode='3b';run++;au.pause();c.hidden=v.hidden=true;v.pause();$('wait').textContent='Kart hazırlanıyor…';$('wait').hidden=false;
-  try{const k=await card();while(busy)await new Promise(r=>setTimeout(r,30));if(me!==job){if(tab!=='3b'){fr.hidden=true;k.pause(true)}return}k.set({day:$('gun').value,sen:val('hit')==='sen',pal:val('pal'),to:who(),from:txt('kim'),msg:$('not').value.trim()});$('wait').hidden=true}
+  try{while(busy)await new Promise(r=>setTimeout(r,30));if(me!==job)return;const k=await card();while(busy)await new Promise(r=>setTimeout(r,30));if(me!==job){if(tab!=='3b'&&fr){fr.hidden=true;k.pause(true)}return}k.set({day:$('gun').value,sen:val('hit')==='sen',pal:val('pal'),to:who(),from:txt('kim'),yas:$('yas').value,msg:$('not').value.trim()});$('wait').hidden=true}
   catch(e){console.error(e);if(me!==job)return;$('wait').hidden=true;say('3B kart bu cihazda açılamadı. Kalem sekmesini deneyin.')}return}
  if(isReady()){mode='ready';run++;au.pause();c.hidden=v.hidden=true;$('wait').hidden=true;if(!(navigator.connection&&navigator.connection.saveData))get(me).catch(()=>{});return}
  mode='live';$('wait').textContent='Kalem hazırlanıyor…';$('wait').hidden=false;
@@ -60,10 +63,10 @@ $('go').onclick=async()=>{if(busy){halt=true;if(kart)kart.stop();return}if(file)
 $('lnk').onclick=async()=>{if(!kart)return;if(!txt('kim')){$('opt').open=true;say('Link için önce adınızı yazın ki kartın kimden geldiği belli olsun.');$('kim').focus();return}typed();const u=kart.link();try{await navigator.clipboard.writeText(u);say('Link kopyalandı. WhatsApp’ta yapıştırın, kartın resmi görününce gönderin.')}catch{say(u)}};
 /* any choice by the person also goes into the address, so a page can be reopened or shared as it is */
 const chosen=()=>{history.replaceState(null,'',R+PAGE[kat]+'/#'+$('gun').value+(tab==='kalem'?'':'-'+tab));const a=document.querySelector('#occ [data-k='+kat+']');document.title=a.dataset.t;change()};
-all('#tabs button').forEach(b=>b.onclick=()=>{if(b.value===tab)return;if(innerWidth<960)$('opt').open=false;tab=b.value;const k=can(want,tab)?want:can(kat,tab)?kat:find(nextDay(DAYS.filter(g=>can(find(g),tab))));if(k!==kat){kat=k;fill()}chosen();near();if(kat!==want)say((tab==='3b'?'3B kart':'Hat')+' şimdilik '+(tab==='3b'?'Cuma ve kandiller':'Cuma, kandil ve dinî bayramlar')+' için hazır.')});
+all('#tabs button').forEach(b=>b.onclick=()=>{if(b.value===tab)return;if(innerWidth<960)$('opt').open=false;tab=b.value;const k=can(want,tab)?want:can(kat,tab)?kat:find(nextDay(DAYS.filter(g=>can(find(g),tab))));if(k!==kat){kat=k;fill()}chosen();near();if(kat!==want)say((tab==='3b'?'3B kart':'Hat')+' şimdilik '+(tab==='3b'?'Cuma, kandil ve doğum günü':'Cuma, kandil ve dinî bayramlar')+' için hazır.')});
 all('#occ a').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const k=a.dataset.k;if(!can(k,tab))return say('Bu kartın 3B sahnesi hazırlanıyor. Kalem sekmesinde hazır.');want=k;if(k===kat)return;kat=k;fill();chosen();near()});
-$('gun').onchange=chosen;all('[name=hit],[name=pap],[name=muz],[name=pal]').forEach(r=>r.onchange=()=>change());
-let wt=0;const texts=['ad','o1','o2','o3','kim','not'],now=()=>texts.map(i=>$(i).value.trim()).join('|');let was='';function typed(){clearTimeout(wt);if(now()!==was){was=now();change()}}
+$('gun').onchange=chosen;all('[name=hit],[name=pap],[name=muz]').forEach(r=>r.onchange=()=>change());$('pall').onchange=()=>change();
+let wt=0;const texts=['ad','o1','o2','o3','kim','not','yas'],now=()=>texts.map(i=>$(i).value.trim()).join('|');let was='';function typed(){clearTimeout(wt);if(now()!==was){was=now();change()}}
 for(const i of texts){$(i).oninput=()=>{clearTimeout(wt);wt=setTimeout(typed,900)};if(i!=='not')$(i).onkeydown=e=>{if(e.key==='Enter')$(i).blur()};$(i).onchange=typed}
 /* options are open beside the preview on a computer, folded on a phone */
 {const m=matchMedia('(min-width:960px)'),f=()=>{$('opt').open=m.matches;so()},so=()=>{$('so').textContent=$('opt').open?'Tamam':'Seçenekler';$('so').setAttribute('aria-expanded',$('opt').open)};f();m.onchange=f;$('opt').ontoggle=so;$('so').onclick=()=>{$('opt').open=!$('opt').open};$('frame').addEventListener('click',()=>{if(!m.matches)$('opt').open=false});

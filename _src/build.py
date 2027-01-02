@@ -2,7 +2,7 @@
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=10
+VER=11
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
@@ -64,6 +64,7 @@ def page(k,tab,slug,t,d,h,alt,img):
         <fieldset id="papl"><legend>Kâğıt</legend>{seg('pap',[('lacivert','Lacivert'),('bordo','Bordo'),('zumrut','Zümrüt')],True)}</fieldset>
         <fieldset id="muzl"><legend>Müzik</legend>{seg('muz',[('ney','Ney'),('yok','Müziksiz')])}</fieldset>
         <fieldset id="pall" hidden><legend>Renk</legend>{seg('pal',[('cini','Çini'),('lale','Lale'),('gul','Gül')],True)}</fieldset>
+        <label id="yasl" hidden><b>Yaş <i>(balonlarda yazar)</i></b><input id="yas" type="number" inputmode="numeric" min="1" max="120" placeholder="30"></label>
         <label id="froml" hidden><b>Gönderen</b><input id="kim" maxlength="24" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
         <label id="notl" hidden><b>Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>
       </div></details>
@@ -82,4 +83,18 @@ for k,slug,menu,t,d,h,alt in P:
     os.makedirs(os.path.join(ROOT,slug),exist_ok=True)
     hat=k=='hat';open(os.path.join(ROOT,slug,'index.html'),'w').write(page('kandil' if hat else k,'hat' if hat else 'kalem',slug,t,d,h,alt,f'resim/{slug}-link.jpg').replace('mirac-video/afis.jpg" data-r="1"',f'resim/{slug}.jpg"') if hat else page(k,'kalem',slug,t,d,h,alt,f'resim/{slug}-link.jpg'))
 open(os.path.join(ROOT,'index.html'),'w').write(page(None,'kalem','','Tebrik Davet: altın kalemle yazılan tebrik videoları','Kandil, bayram, doğum günü, sünnet ve düğün için tebriğinizi bir el altın mürekkeple yazsın. Videoyu WhatsApp’tan gönderin.','Tebriğinizi altın kalem yazsın','Lacivert kâğıt üzerine altın mürekkeple yazılmış Miraç yazısı','mirac-video/onizleme.jpg'))
+# 3D cards: one page per scene; this is also the address a card link opens
+K3=[('dogum','Doğum günü kartınız var','Bir doğum günü kartınız var. Açın ve mumları üfleyin.','Krema süslü kalp pastası, mumları ve balonları olan üç boyutlu doğum günü kartı','../../dogum-gunu/#dogumgunu-3b')]
+for k,t,d,alt,to in K3:
+    os.makedirs(os.path.join(ROOT,'kart',k),exist_ok=True)
+    h=head(t,d,f'kart/{k}/',f'kart/{k}/onizleme.jpg',alt,'../../').replace('yazi/sayfa.css','kart/motor.css')
+    open(os.path.join(ROOT,'kart',k,'index.html'),'w').write(h+f'''</head><body>
+<main id="stage"><canvas id="gl" role="img" aria-label="{alt}"></canvas>
+<div id="wait">Kart hazırlanıyor…</div><div id="hello" hidden><h1 id="h-to"></h1><p id="h-from"></p></div><div id="hint" role="status" hidden></div>
+<div class="bar"><button class="btn pri" id="b-open">Kartı aç</button><button class="btn pri" id="b-act" hidden></button><button class="btn" id="b-note" hidden>Notu oku</button><button class="btn" id="b-reply" hidden>Siz de gönderin</button></div></main>
+<dialog id="note" aria-label="Kartın içindeki not"><p id="n-msg"></p><p id="n-from" style="text-align:right"></p><button class="btn pri" id="n-x">Kapat</button></dialog>
+<noscript><a href="{to}">Kart hazırlayın</a></noscript>
+<script src="../../vendor/three-0.149.0.min.js"></script><script src="../{k}.js?v={VER}"></script><script src="../motor.js?v={VER}"></script>
+</body></html>
+''')
 print('home +',len(P))

@@ -7,7 +7,7 @@ window.CAT={
  cuma:{d3:1,d:{cuma:{t:'Cuma',siz:['Cumanız','','mübarek olsun'],sen:['Cuman','','mübarek olsun'],hat:'cuma'}}},
  dini:{q:'Hangi bayram?',d:{ramazan:B('Ramazan','Ramazan Bayramı','ramazan'),kurban:B('Kurban','Kurban Bayramı','kurban')}},
  milli:{q:'Hangi bayram?',quiet:1,d:{'23nisan':B('23 Nisan','23 Nisan',0,'kutlu olsun'),'19mayis':B('19 Mayıs','19 Mayıs',0,'kutlu olsun'),zafer:B('Zafer','Zafer Bayramı',0,'kutlu olsun'),cumhuriyet:B('Cumhuriyet','Cumhuriyet Bayramı',0,'kutlu olsun')}},
- dogum:{q:'Hangi yazı?',quiet:1,orn:'lale',d:{dogumgunu:{t:'Doğum günün kutlu olsun',siz:['Doğum','Gününüz','kutlu olsun'],sen:['Doğum','Günün','kutlu olsun']},nice:{t:'Nice mutlu yıllara',siz:['Nice','mutlu','yıllara']}}},
+ dogum:{d3:1,kart:'kart/dogum/',yas:1,pals:[['kiraz','Kiraz','#c8183a'],['fistik','Fıstık','#55763a'],['gece','Gece','#16326a']],q:'Hangi yazı?',quiet:1,orn:'lale',d:{dogumgunu:{t:'Doğum günün kutlu olsun',siz:['Doğum','Gününüz','kutlu olsun'],sen:['Doğum','Günün','kutlu olsun']},nice:{t:'Nice mutlu yıllara',siz:['Nice','mutlu','yıllara']}}},
  sunnet:{q:'Hangi yazı?',quiet:1,d:{masallah:{t:'Maşallah, sünnetin hayırlı olsun',siz:['Maşallah','Sünnetiniz','hayırlı olsun'],sen:['Maşallah','Sünnetin','hayırlı olsun']},sunnet:{t:'Sünnet düğününüz hayırlı olsun',siz:['Sünnet','Düğününüz','hayırlı olsun']}}},
  dugun:{q:'Hangi yazı?',quiet:1,orn:'yuzuk',ph:'Ayşe ve Ali',d:{omur:{t:'Bir ömür boyu mutluluklar',siz:['Bir Ömür','boyu','mutluluklar']},dugun:{t:'Düğününüz mübarek olsun',siz:['Düğününüz','','mübarek olsun']},nisan:{t:'Nişanınız hayırlı olsun',siz:['Nişanınız','','hayırlı olsun']}}},
  ozel:{own:1,quiet:1,orn:'lale',d:{ozel:{t:'Kendi yazın',siz:null}}}};

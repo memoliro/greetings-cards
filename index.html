@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://tebrikdavet.com/mirac-video/onizleme.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Lacivert kâğıt üzerine altın mürekkeple yazılmış Miraç yazısı">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="resim/ikon-192.png"><link rel="apple-touch-icon" href="resim/ikon-180.png">
-<link rel="stylesheet" href="vendor/fonts.css"><link rel="stylesheet" href="yazi/sayfa.css?v=10">
+<link rel="stylesheet" href="vendor/fonts.css"><link rel="stylesheet" href="yazi/sayfa.css?v=11">
 </head><body data-tab="kalem">
 <canvas id="sky" aria-hidden="true"></canvas>
 <header><a class="brand" href="./"><svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>Tebrik Davet</a>
@@ -36,6 +36,7 @@
         <fieldset id="papl"><legend>Kâğıt</legend><div class="seg"><label><input type="radio" name="pap" value="lacivert" checked><span class="c-lacivert">Lacivert</span></label><label><input type="radio" name="pap" value="bordo"><span class="c-bordo">Bordo</span></label><label><input type="radio" name="pap" value="zumrut"><span class="c-zumrut">Zümrüt</span></label></div></fieldset>
         <fieldset id="muzl"><legend>Müzik</legend><div class="seg"><label><input type="radio" name="muz" value="ney" checked><span>Ney</span></label><label><input type="radio" name="muz" value="yok"><span>Müziksiz</span></label></div></fieldset>
         <fieldset id="pall" hidden><legend>Renk</legend><div class="seg"><label><input type="radio" name="pal" value="cini" checked><span class="c-cini">Çini</span></label><label><input type="radio" name="pal" value="lale"><span class="c-lale">Lale</span></label><label><input type="radio" name="pal" value="gul"><span class="c-gul">Gül</span></label></div></fieldset>
+        <label id="yasl" hidden><b>Yaş <i>(balonlarda yazar)</i></b><input id="yas" type="number" inputmode="numeric" min="1" max="120" placeholder="30"></label>
         <label id="froml" hidden><b>Gönderen</b><input id="kim" maxlength="24" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
         <label id="notl" hidden><b>Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>
       </div></details>
@@ -47,5 +48,5 @@
 <ol><li>Günü seçin, isterseniz bir isim yazın.</li><li>Gönder’e dokunun; video telefonunuzda hazırlanır.</li><li>WhatsApp’ı ve kişiyi seçin.</li></ol>
 <p>Karşı tarafa video gider, linke dokunması gerekmez. Yazdığınız isimler hiçbir yere kaydedilmez. 3B kartı isterseniz link olarak da gönderebilirsiniz; linki alan herkes kartı okuyabilir.</p>
 <h2>Tüm tebrikler</h2><ul><li><a href="kandil-tebrigi/">Kandil</a></li><li><a href="cuma-tebrigi/">Cuma</a></li><li><a href="bayram-tebrigi/">Dinî bayram</a></li><li><a href="milli-bayram/">Millî bayram</a></li><li><a href="dogum-gunu/">Doğum günü</a></li><li><a href="sunnet/">Sünnet</a></li><li><a href="dugun/">Düğün</a></li><li><a href="kendi-yazin/">Kendi yazın</a></li><li><a href="hat-sanati/">Hat sanatı</a></li></ul><button class="x">Kapat</button></dialog>
-<script src="yazi/gunler.js?v=10"></script><script src="yazi/sayfa.js?v=10"></script><script src="yazi/gok.js?v=10"></script>
+<script src="yazi/gunler.js?v=11"></script><script src="yazi/sayfa.js?v=11"></script><script src="yazi/gok.js?v=11"></script>
 </body></html>
