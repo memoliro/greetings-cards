@@ -126,6 +126,8 @@ for k,js,t,d,alt,to in K3:
 ''')
 def mk(path,t,d,body,im,ialt,ldj,deep):
     os.makedirs(os.path.join(ROOT,path),exist_ok=True);open(os.path.join(ROOT,path,'index.html'),'w').write(X.shell(lambda *a:head(*a,True),P,'../'*deep,t,d,path,im,ialt,body,ldj,VER,LALE))
+# without this file Cloudflare answers every wrong address with the home page
+open(os.path.join(ROOT,'404.html'),'w').write(X.shell(head,P,'/','Sayfa bulunamadı','Aradığınız sayfa bulunamadı.','','mirac-video/onizleme.jpg','Altın kalemle yazılan Miraç Kandili tebriği','<div class="ic"><h1>Bu sayfa bulunamadı</h1><p class="lede">Adres yanlış yazılmış ya da sayfa taşınmış olabilir.</p><p class="cta"><a class="dg" href="/">Tebrik hazırla</a><span>Hazır mesajlar için <a href="/blog/">bloga</a> bakabilirsiniz.</span></p></div>','',VER,LALE).replace(f'<link rel="canonical" href="{SITE}">',''))
 ALLP=['']+[p[1]+'/' for p in P]+X.sirket(ROOT,mk)+X.blog(ROOT,mk)
 open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{X.ISO}</lastmod></url>\n' for p in ALLP)+'</urlset>\n')
 open(os.path.join(ROOT,'robots.txt'),'w').write('User-agent: *\nDisallow: /_src/\nAllow: /\n\nSitemap: '+SITE+'sitemap.xml\n')
