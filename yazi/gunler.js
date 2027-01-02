@@ -3,18 +3,18 @@
 {
 const K=(t,n,hat)=>({t:n,siz:[t,'Kandiliniz','mübarek olsun'],sen:[t,'Kandilin','mübarek olsun'],hat}),B=(t,n,hat,w)=>({t:n,siz:[t,'Bayramınız',w||'mübarek olsun'],sen:[t,'Bayramın',w||'mübarek olsun'],hat});
 window.CAT={
- kandil:{q:'Hangi gün?',d:{mirac:K('Miraç','Miraç Kandili','mirac'),berat:K('Berat','Berat Kandili','berat'),kadir:{t:'Kadir Gecesi',siz:['Kadir','Geceniz','mübarek olsun'],sen:['Kadir','Gecen','mübarek olsun'],hat:'kadir'},mevlid:K('Mevlid','Mevlid Kandili','mevlid'),regaip:K('Regaip','Regaip Kandili','regaip'),cuma:{t:'Cuma',siz:['Cumanız','','mübarek olsun'],sen:['Cuman','','mübarek olsun'],hat:'cuma'}}},
+ kandil:{d3:1,q:'Hangi kandil?',d:{mirac:K('Miraç','Miraç Kandili','mirac'),berat:K('Berat','Berat Kandili','berat'),kadir:{t:'Kadir Gecesi',siz:['Kadir','Geceniz','mübarek olsun'],sen:['Kadir','Gecen','mübarek olsun'],hat:'kadir'},mevlid:K('Mevlid','Mevlid Kandili','mevlid'),regaip:K('Regaip','Regaip Kandili','regaip')}},
+ cuma:{d3:1,d:{cuma:{t:'Cuma',siz:['Cumanız','','mübarek olsun'],sen:['Cuman','','mübarek olsun'],hat:'cuma'}}},
  dini:{q:'Hangi bayram?',d:{ramazan:B('Ramazan','Ramazan Bayramı','ramazan'),kurban:B('Kurban','Kurban Bayramı','kurban')}},
  milli:{q:'Hangi bayram?',quiet:1,d:{'23nisan':B('23 Nisan','23 Nisan',0,'kutlu olsun'),'19mayis':B('19 Mayıs','19 Mayıs',0,'kutlu olsun'),zafer:B('Zafer','Zafer Bayramı',0,'kutlu olsun'),cumhuriyet:B('Cumhuriyet','Cumhuriyet Bayramı',0,'kutlu olsun')}},
  dogum:{q:'Hangi yazı?',quiet:1,orn:'lale',d:{dogumgunu:{t:'Doğum günün kutlu olsun',siz:['Doğum','Gününüz','kutlu olsun'],sen:['Doğum','Günün','kutlu olsun']},nice:{t:'Nice mutlu yıllara',siz:['Nice','mutlu','yıllara']}}},
  sunnet:{q:'Hangi yazı?',quiet:1,d:{masallah:{t:'Maşallah, sünnetin hayırlı olsun',siz:['Maşallah','Sünnetiniz','hayırlı olsun'],sen:['Maşallah','Sünnetin','hayırlı olsun']},sunnet:{t:'Sünnet düğününüz hayırlı olsun',siz:['Sünnet','Düğününüz','hayırlı olsun']}}},
  dugun:{q:'Hangi yazı?',quiet:1,orn:'yuzuk',ph:'Ayşe ve Ali',d:{omur:{t:'Bir ömür boyu mutluluklar',siz:['Bir Ömür','boyu','mutluluklar']},dugun:{t:'Düğününüz mübarek olsun',siz:['Düğününüz','','mübarek olsun']},nisan:{t:'Nişanınız hayırlı olsun',siz:['Nişanınız','','hayırlı olsun']}}},
- ozel:{quiet:1,orn:'lale',d:{ozel:{t:'Kendi yazın',siz:null}}}};
+ ozel:{own:1,quiet:1,orn:'lale',d:{ozel:{t:'Kendi yazın',siz:null}}}};
 }
 /* last day of each occasion in 2027, Türkiye calendar */
 window.CAL=[[104,'mirac'],[122,'berat'],[305,'kadir'],[311,'ramazan'],[423,'23nisan'],[518,'kurban'],[519,'19mayis'],[813,'mevlid'],[830,'zafer'],[1029,'cumhuriyet'],[1202,'regaip'],[1224,'mirac']];
-CAT.hat={q:'Hangi gün?',d:{...CAT.kandil.d,...CAT.dini.d}};
-window.PAGE={kandil:'kandil-tebrigi',dini:'bayram-tebrigi',milli:'milli-bayram',dogum:'dogum-gunu',sunnet:'sunnet',dugun:'dugun',ozel:'kendi-yazin',hat:'hat-sanati'};
+window.PAGE={kandil:'kandil-tebrigi',cuma:'cuma-tebrigi',dini:'bayram-tebrigi',milli:'milli-bayram',dogum:'dogum-gunu',sunnet:'sunnet',dugun:'dugun',ozel:'kendi-yazin'};
 window.calDay=q=>new Date(2027,(q/100|0)-1,q%100,23,59);
 /* the nearest occasion among ids; on a Friday with nothing close, Cuma */
 window.nextDay=ids=>{const n=new Date(),x=CAL.find(q=>ids.includes(q[1])&&calDay(q[0])>=n),near=x&&calDay(x[0])-n<4.2*864e5;return ids.includes('cuma')&&(!x||n.getDay()===5&&!near)?'cuma':x?x[1]:ids[0]};

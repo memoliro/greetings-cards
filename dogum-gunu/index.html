@@ -7,34 +7,45 @@
 <link rel="canonical" href="https://tebrikdavet.com/dogum-gunu/">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Tebrik Davet">
 <meta property="og:title" content="İsme özel doğum günü videosu"><meta property="og:description" content="Adını yazın; kalem doğum günü dileğinizi altın harflerle, gözünüzün önünde yazsın."><meta property="og:url" content="https://tebrikdavet.com/dogum-gunu/">
-<meta property="og:image" content="https://tebrikdavet.com/resim/dogum-gunu-link.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Çini bordürlü kâğıtlarda altın yazı: Doğum Günün kutlu olsun">
+<meta property="og:image" content="https://tebrikdavet.com/resim/dogum-gunu-link.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Doğum Günün kutlu olsun">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../resim/ikon-192.png"><link rel="apple-touch-icon" href="../resim/ikon-180.png">
-<link rel="stylesheet" href="../vendor/fonts.css"><link rel="stylesheet" href="../yazi/sayfa.css?v=8">
-</head><body data-kat="dogum">
+<link rel="stylesheet" href="../vendor/fonts.css"><link rel="stylesheet" href="../yazi/sayfa.css?v=9">
+</head><body data-kat="dogum" data-tab="kalem">
 <canvas id="sky" aria-hidden="true"></canvas>
-<header><a class="brand" href="../"><svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>Tebrik Davet</a><nav aria-label="Tebrikler"><a href="../kandil-tebrigi/">Cuma ve kandil</a><a href="../bayram-tebrigi/">Dinî bayram</a><a href="../milli-bayram/">Millî bayram</a><a href="../dogum-gunu/" aria-current="page">Doğum günü</a><a href="../sunnet/">Sünnet</a><a href="../dugun/">Düğün</a><a href="../kendi-yazin/">Kendi yazın</a><a href="../hat-sanati/">Hat sanatı</a><a href="../kandil/">3B kart</a></nav></header>
+<header><a class="brand" href="../"><svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>Tebrik Davet</a>
+  <div id="tabs" role="group" aria-label="Nasıl hazırlansın?"><button value="kalem" aria-pressed="true">Kalem</button><button value="3b" aria-pressed="false">3B</button><button value="hat" aria-pressed="false">Hat</button></div>
+  <button id="mnu" aria-label="Menü" aria-haspopup="dialog"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20" stroke="#f0c664" stroke-width="2.5" stroke-linecap="round"/></svg></button></header>
 <main>
+  <nav id="occ" aria-label="Ne için?"><a href="../kandil-tebrigi/" data-k="kandil" data-t="Kandil tebriği: altın yazılı video veya 3B kart">Kandil</a><a href="../cuma-tebrigi/" data-k="cuma" data-t="Hayırlı Cumalar videosu ve 3B Cuma kartı">Cuma</a><a href="../bayram-tebrigi/" data-k="dini" data-t="Ramazan ve Kurban Bayramı tebrik videosu">Dinî bayram</a><a href="../milli-bayram/" data-k="milli" data-t="23 Nisan, 19 Mayıs, 30 Ağustos ve 29 Ekim kutlaması">Millî bayram</a><a href="../dogum-gunu/" data-k="dogum" data-t="İsme özel doğum günü videosu">Doğum günü</a><a href="../sunnet/" data-k="sunnet" data-t="Sünnet tebriği: Maşallah yazılı video">Sünnet</a><a href="../dugun/" data-k="dugun" data-t="Düğün ve nişan tebriği, çiftin adıyla">Düğün</a><a href="../kendi-yazin/" data-k="ozel" data-t="Kendi sözünüzü altın kalemle yazdırın">Kendi yazın</a></nav>
   <div id="frame">
     <img src="../resim/dogum-gunu.jpg" width="720" height="1280" alt="Çini bordürlü kâğıtta altın yazıyla: Doğum Günün kutlu olsun">
-    <video id="v" playsinline muted loop hidden aria-label="Kamış kalem tutan bir el altın mürekkeple tebriğinizi yazıyor"></video>
     <canvas id="cv" width="540" height="960" role="img" hidden></canvas>
+    <video id="v" playsinline muted loop hidden aria-label="Hazırlanan tebrik videosu"></video>
     <div id="wait" role="status" hidden>Kalem hazırlanıyor…</div>
     <button id="snd" hidden>Sesi aç</button>
   </div>
   <div class="side">
     <h1 id="h">Doğum Gününüz kutlu olsun</h1>
     <div class="pick">
-      <label id="gunl"><b>Hangi yazı?</b><select id="gun"></select></label>
-      <label><b>Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
-      <fieldset id="hitl"><legend>Hitap</legend><div class="seg"><label><input type="radio" name="hit" value="siz" checked><span>Siz</span></label><label><input type="radio" name="hit" value="sen"><span>Sen</span></label></div></fieldset>
-      <fieldset><legend>Kâğıt</legend><div class="seg clr"><label><input type="radio" name="pap" value="lacivert" checked><span>Lacivert</span></label><label><input type="radio" name="pap" value="bordo"><span>Bordo</span></label><label><input type="radio" name="pap" value="zumrut"><span>Zümrüt</span></label></div></fieldset>
-      <fieldset><legend>Müzik</legend><div class="seg"><label><input type="radio" name="muz" value="ney" checked><span>Ney</span></label><label><input type="radio" name="muz" value="yok"><span>Müziksiz</span></label></div></fieldset>
+      <label id="gunl"><b id="gunb">Hangi gün?</b><select id="gun"></select></label>
+      <div id="ozl" hidden><label><b>Büyük yazı</b><input id="o1" maxlength="14" value="Teşekkürler" autocomplete="off"></label><label><b>İkinci satır</b><input id="o2" maxlength="20" value="güzel" autocomplete="off"></label><label><b>Son satır</b><input id="o3" maxlength="20" value="dilekleriniz için" autocomplete="off"></label></div>
+      <label id="adl"><b>Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+      <details id="opt"><summary>Seçenekler</summary><div class="opts">
+        <fieldset id="hitl"><legend>Hitap</legend><div class="seg"><label><input type="radio" name="hit" value="siz" checked><span>Siz</span></label><label><input type="radio" name="hit" value="sen"><span>Sen</span></label></div></fieldset>
+        <fieldset id="papl"><legend>Kâğıt</legend><div class="seg"><label><input type="radio" name="pap" value="lacivert" checked><span class="c-lacivert">Lacivert</span></label><label><input type="radio" name="pap" value="bordo"><span class="c-bordo">Bordo</span></label><label><input type="radio" name="pap" value="zumrut"><span class="c-zumrut">Zümrüt</span></label></div></fieldset>
+        <fieldset id="muzl"><legend>Müzik</legend><div class="seg"><label><input type="radio" name="muz" value="ney" checked><span>Ney</span></label><label><input type="radio" name="muz" value="yok"><span>Müziksiz</span></label></div></fieldset>
+        <fieldset id="pall" hidden><legend>Renk</legend><div class="seg"><label><input type="radio" name="pal" value="cini" checked><span class="c-cini">Çini</span></label><label><input type="radio" name="pal" value="lale"><span class="c-lale">Lale</span></label><label><input type="radio" name="pal" value="gul"><span class="c-gul">Gül</span></label></div></fieldset>
+        <label id="froml" hidden><b>Gönderen</b><input id="kim" maxlength="24" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+        <label id="notl" hidden><b>Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>
+      </div></details>
     </div>
-    <button class="btn pri" id="go"><span id="bar"></span><span id="lab">Videoyu hazırla</span></button>
-    <p id="st" role="status"></p>
-    <a class="btn" id="save" hidden>Videoyu indir</a>
+    <div class="act"><p id="st" role="status"></p><div class="row"><button id="so" aria-expanded="false" aria-controls="opt">Seçenekler</button><button id="go"><span id="bar"></span><span id="lab">WhatsApp’tan gönder</span></button></div><div class="more"><a id="save" hidden>Videoyu indir</a><button id="lnk" hidden>Linki kopyala</button></div></div>
   </div>
 </main>
-<script src="../yazi/gunler.js?v=8"></script><script src="../yazi/sayfa.js?v=8"></script><script src="../yazi/gok.js?v=8"></script>
+<dialog id="men" aria-labelledby="mt"><h2 id="mt">Nasıl çalışır?</h2>
+<ol><li>Günü seçin, isterseniz bir isim yazın.</li><li>Gönder’e dokunun; video telefonunuzda hazırlanır.</li><li>WhatsApp’ı ve kişiyi seçin.</li></ol>
+<p>Karşı tarafa video gider, linke dokunması gerekmez. Yazdığınız isimler hiçbir yere kaydedilmez. 3B kartı isterseniz link olarak da gönderebilirsiniz; linki alan herkes kartı okuyabilir.</p>
+<h2>Tüm tebrikler</h2><ul><li><a href="../kandil-tebrigi/">Kandil</a></li><li><a href="../cuma-tebrigi/">Cuma</a></li><li><a href="../bayram-tebrigi/">Dinî bayram</a></li><li><a href="../milli-bayram/">Millî bayram</a></li><li><a href="../dogum-gunu/">Doğum günü</a></li><li><a href="../sunnet/">Sünnet</a></li><li><a href="../dugun/">Düğün</a></li><li><a href="../kendi-yazin/">Kendi yazın</a></li><li><a href="../hat-sanati/">Hat sanatı</a></li></ul><button class="x">Kapat</button></dialog>
+<script src="../yazi/gunler.js?v=9"></script><script src="../yazi/sayfa.js?v=9"></script><script src="../yazi/gok.js?v=9"></script>
 </body></html>

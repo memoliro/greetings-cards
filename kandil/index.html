@@ -6,6 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="../vendor/fonts.css">
 <link rel="icon" href="data:,">
+<script>
+/* /kandil/ shows a received card, or the card inside the tool (?g). Anything else belongs in the tool. */
+if(location.hash.length<2&&location.search!=='?g')location.replace('../cuma-tebrigi/#cuma-3b');
+</script>
 <style>
 :root{--table:#1d98a0;--ink:#0c2b45;--accent:#1c4fa3}
 *{box-sizing:border-box;min-width:0}
@@ -32,6 +36,7 @@ h1{font:400 clamp(32px,3.4vw,42px)/1.08 "Yeseva One",Georgia,serif;margin:0 0 8p
 @media(max-width:560px){#hint{bottom:66px}body.friend #hint{bottom:122px}}
 body.friend .app{grid-template-columns:minmax(0,1fr)}body.friend .side{display:none}
 body.opened #hello{opacity:0}
+body.emb .app{grid-template:minmax(0,1fr)/minmax(0,1fr);height:100%}body.emb .side,body.emb .bar>:not(#b-blow){display:none}body.emb .bar{bottom:12px}#flm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}body.emb #hint{bottom:70px;font-size:14px}body.emb #st{display:none}
 @media(max-width:560px){.bar{gap:8px;bottom:12px}.bar .btn{padding:0 13px;font-size:15px;min-height:44px}}
 </style>
 <div class="app">
@@ -77,7 +82,6 @@ dialog img{display:block;max-width:100%;max-height:38vh;border-radius:8px;margin
 @media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:62vh auto;height:auto}body.friend .app{grid-template-rows:100vh;grid-template-rows:100dvh}.side{padding:24px 18px 34px}}
 </style>
 <section class="side">
-  <nav aria-label="Tebrik türü" style="display:flex;gap:4px;padding:4px;border-radius:14px;background:#e2f3f4;margin:0 0 20px"><a href="../" style="flex:1;text-align:center;padding:10px 12px;border-radius:11px;font-weight:700;color:inherit;text-decoration:none">Altın kalem</a><a href="./" aria-current="page" style="flex:1;text-align:center;padding:10px 12px;border-radius:11px;font-weight:700;background:var(--ink);color:#fff;text-decoration:none">3B kart</a></nav>
   <h1>Kartını hazırla</h1>
   <p>Yazdıkça kart değişir. Herkese göndermek veya durumda paylaşmak için ismi boş bırakın.</p>
   <label>Hangi gün?<select id="f-gun"><option>Miraç Kandili</option><option>Berat Kandili</option><option>Kadir Gecesi</option><option>Mevlid Kandili</option><option>Regaip Kandili</option><option>Cuma</option></select></label>
@@ -111,6 +115,7 @@ dialog img{display:block;max-width:100%;max-height:38vh;border-radius:8px;margin
 <script src="../vendor/three-0.149.0.min.js"></script>
 <script>
 {
+const EMB=location.search==='?g';if(EMB)document.body.classList.add('emb');
 const $=i=>document.getElementById(i), T=window.THREE, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PAL={
  cini:{table:'#1d98a0',ink:'#0c2b45',accent:'#1c4fa3',cover:'#1c4fa3',sky:['#123a7c','#1f7fa0'],hill:'#1a5d8e',floor:'#f4fbf8',stone:'#f6efe0',dome:'#2aa3a8',roof:'#1c4fa3',trim:'#e5483a',gold:'#f2bf4e',lamp:['#2f7fd0','#f4f8ff']},
@@ -249,7 +254,7 @@ function size(){const r=world.rec||$('stage').getBoundingClientRect();R.setPixel
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,tg=new T_Vec();
 function T_Vec(){return T?new T.Vector3():{}}
 let last=0;const ob=T?new T.Object3D():0;
-function tick(now){requestAnimationFrame(tick);step(Math.min(.05,(now-last)/1000||0));last=now}
+function tick(now){requestAnimationFrame(tick);if(world.pause){last=now;return}step(Math.min(.05,(now-last)/1000||0));last=now}
 function step(dt){world.t+=dt;const t=world.t,W0=world;
  const d=W0.goal-W0.open;W0.open=still?W0.goal:Math.abs(d)<dt/2.4?W0.goal:W0.open+Math.sign(d)*dt/2.4;
  const e=ease(W0.open);S.panel.rotation.x=Math.PI/2-(Math.PI/2+.12)*e;S.in.visible=W0.open>.25;
@@ -281,18 +286,18 @@ $('b-back').onclick=()=>{document.body.classList.remove('friend');world.goal=1;u
 let VF=null,stopRec=null;
 const VT=()=>['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
 function film(){const X=720,Y=1280,G=840,c=cv(X,Y),x=c.getContext('2d'),type=VT(),chunks=[];let q=0,k=0,done=false,rec=null;
- $('v-t').textContent=type?'Video hazırlanıyor':'Resim hazırlanıyor';$('v-st').textContent='Yaklaşık 12 saniye sürer. Lütfen bu sayfada kalın.';$('v-send').hidden=$('v-save').hidden=true;$('v-x').textContent='Vazgeç';$('v-box').replaceChildren(c);c.setAttribute('role','img');c.setAttribute('aria-label','Hazırlanan kart');$('vid').showModal();
+ $('v-t').textContent=type?'Video hazırlanıyor':'Resim hazırlanıyor';$('v-st').textContent='Yaklaşık 12 saniye sürer. Lütfen bu sayfada kalın.';$('v-send').hidden=$('v-save').hidden=true;$('v-x').textContent='Vazgeç';c.setAttribute('role','img');c.setAttribute('aria-label','Hazırlanan kart');if(EMB){c.id='flm';$('stage').append(c)}else{$('v-box').replaceChildren(c);$('vid').showModal()}
  const to=val('f-to'),fr=val('f-from'),msg=$('f-msg').value.trim();x.font='40px Merienda';let z=42,ls;do{x.font=z+'px Merienda';ls=lines(x,msg,X-110);z-=2}while(ls.length*z*1.4>250&&z>20);z+=2;
  world.yawT=world.yaw=0;world.open=world.goal=0;S.pops.forEach(p=>{p.v=.001;p.s=0});S.candles.forEach(a=>{a.lit=false;a.v=0});world.mood=world.g=0;S.mah.v=[0,0,0,0,0];
- const end=ok=>{if(done)return;done=true;stopRec=null;world.rec=null;S.repaint.forEach(f=>f());size();world.goal=world.open=1;ui();if(rec&&rec.state!=='inactive'){rec.onstop=()=>{if(ok)ready(new Blob(chunks,{type:'video/mp4'}),(fri()?'cuma':'kandil')+'-karti.mp4')};rec.stop()}else if(ok)c.toBlob(b=>ready(b,(fri()?'cuma':'kandil')+'-karti.jpg'),'image/jpeg',.9)};
+ const end=ok=>{if(done)return;done=true;if(EMB){c.remove();if(!ok)film.no(Error('stop'))}stopRec=null;world.rec=null;S.repaint.forEach(f=>f());size();world.goal=world.open=1;ui();if(rec&&rec.state!=='inactive'){rec.onstop=()=>{if(ok)ready(new Blob(chunks,{type:'video/mp4'}),(fri()?'cuma':'kandil')+'-karti.mp4')};rec.stop()}else if(ok)c.toBlob(b=>ready(b,(fri()?'cuma':'kandil')+'-karti.jpg'),'image/jpeg',.9)};
  stopRec=()=>end(false);
- world.rec={width:X,height:G,draw(dt){if(done)return;q+=dt;x.fillStyle=scene.background.getStyle();x.fillRect(0,0,X,Y);x.drawImage($('gl'),0,70-195*(1-ease(Math.min(1,Math.max(0,(q-1.6)/1.8)))),X,G);
+ world.rec={width:X,height:G,draw(dt){if(done)return;q+=dt;if(EMB)film.pr(Math.min(1,q/12));x.fillStyle=scene.background.getStyle();x.fillRect(0,0,X,Y);x.drawImage($('gl'),0,70-195*(1-ease(Math.min(1,Math.max(0,(q-1.6)/1.8)))),X,G);
   x.textAlign='center';x.fillStyle='#fff';
   const o=Math.max(0,1-Math.max(0,q-1.4)*3);if(o){const t='Açmak için dokun'+(sen()?'':'un');x.globalAlpha=o;x.font='700 40px "Nunito Sans"';const w=x.measureText(t).width+80,L=(X-w)/2;x.fillStyle='#fff';x.beginPath();x.roundRect(L,790,w,96,26);x.fill();x.fillStyle=pal.cover;x.fillText(t,X/2,852);x.fillStyle='#fff';x.globalAlpha=1}
   const a=Math.min(1,Math.max(0,q-4));if(a){x.globalAlpha=a;x.font=z+'px Merienda';ls.forEach((l,i)=>x.fillText(l,X/2,950+i*z*1.4));if(fr)x.fillText('— '+fr,X/2,950+(ls.length+.35)*z*1.4);x.globalAlpha=1}
   if(q>1.7&&!world.goal)world.goal=1;if(k<5&&q>4.3+k*.75){light(S.candles[k++])}if(q>12)end(true);if(rec&&rec.state==='inactive'&&!done)rec.start(500)}};S.repaint.forEach(f=>f());size();
- if(type){rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:3e6});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onerror=()=>{end(false);$('v-st').textContent='Video hazırlanamadı. Link olarak göndermeyi deneyin.'}}}
-function ready(b,name){const m=name.endsWith('mp4'),u=URL.createObjectURL(b),e=document.createElement(m?'video':'img');e.src=u;if(m){e.controls=e.playsInline=e.loop=e.muted=e.autoplay=true;e.setAttribute('aria-label','Kart videosu')}else e.alt='Kart resmi';$('v-box').replaceChildren(e);VF=new File([b],name,{type:b.type});
+ if(type){rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:3e6});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onerror=()=>{if(EMB)film.no(Error('rec'));end(false);$('v-st').textContent='Video hazırlanamadı. Link olarak göndermeyi deneyin.'}}}
+function ready(b,name){if(EMB)return film.ok(new File([b],name,{type:b.type}));const m=name.endsWith('mp4'),u=URL.createObjectURL(b),e=document.createElement(m?'video':'img');e.src=u;if(m){e.controls=e.playsInline=e.loop=e.muted=e.autoplay=true;e.setAttribute('aria-label','Kart videosu')}else e.alt='Kart resmi';$('v-box').replaceChildren(e);VF=new File([b],name,{type:b.type});
  const can=!!(navigator.canShare&&navigator.canShare({files:[VF]}));$('v-t').textContent=m?'Videonuz hazır':'Resminiz hazır';$('v-st').textContent=can?'Paylaş’a dokunun, sonra WhatsApp’ı ve kişiyi seçin.':'Cihaza kaydedin, sonra WhatsApp’tan gönderin.';$('v-send').hidden=!can;$('v-save').hidden=false;$('v-save').href=u;$('v-save').download=name;$('v-x').textContent='Kapat'}
 $('b-vid').onclick=()=>{if(S&&need())film()};
 $('v-send').onclick=async()=>{try{await navigator.share({files:[VF]})}catch(e){if(e.name!=='AbortError')$('v-st').textContent='Paylaşım açılamadı. Cihaza kaydedip WhatsApp’tan gönderin.'}};
@@ -303,8 +308,13 @@ const need=()=>{if(val('f-from'))return true;$('st').textContent='Önce adınız
 /* only the link, no words: WhatsApp then shows the picture card without the address text */
 $('b-wa').onclick=()=>{if(!need())return;$('st').textContent='WhatsApp’ta kartın resmi görününce gönderin, yaklaşık 2 saniye sürer.';const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(url());a.target='_blank';a.rel='noopener';a.click()};
 $('b-copy').onclick=async()=>{if(!need())return;try{await navigator.clipboard.writeText(url());$('st').textContent='Link kopyalandı. WhatsApp’ta yapıştırın, kartın resmi görününce gönderin.'}catch{$('st').textContent='Linki buradan kopyalayın:';const i=document.createElement('input');i.id='link';i.readOnly=true;i.value=url();$('st').append(i);i.select()}};
-$('b-reply').onclick=()=>{try{sessionStorage.setItem('reply',got.from)}catch{}location.href=location.pathname};
-if(!got)try{const b=sessionStorage.getItem('reply');if(b){$('f-to').value=b.slice(0,20);sessionStorage.removeItem('reply')}}catch{}
+$('b-reply').onclick=()=>{try{sessionStorage.setItem('reply',got.from)}catch{}location.href='../'+(got.n===5?'cuma':'kandil')+'-tebrigi/#'+NIGHT[got.n]+'-3b'};
+if(bad&&!EMB){try{sessionStorage.setItem('bad','1')}catch{}location.replace('../cuma-tebrigi/#cuma-3b')}
+/* what the tool around the card can ask for */
+if(EMB)window.Kart={
+ set(o){$('f-gun').selectedIndex=NIGHT.indexOf(o.day);$(o.sen?'h-sen':'h-siz').checked=true;$('p-'+o.pal).checked=true;$('f-to').value=o.to;$('f-from').value=o.from;$('f-msg').value=o.msg||note0();const n=PAL[o.pal]!==pal;pal=PAL[o.pal];if(!S)return;if(n){build();ui()}else{S.repaint.forEach(f=>f());label()}},
+ film:pr=>new Promise((ok,no)=>{if(!S)return no(Error('3d'));film.ok=ok;film.no=no;film.pr=pr;film()}),
+ stop(){if(stopRec)stopRec()},pause(v){world.pause=v},link:()=>url(),works:()=>!!T&&!!R};
 let deb=0;const redo=()=>{clearTimeout(deb);deb=setTimeout(()=>{if(S){S.repaint.forEach(f=>f());label()}},110)};
 ['f-to','f-from','f-msg'].forEach(i=>$(i).addEventListener('input',redo));
 ['f-gun','h-siz','h-sen'].forEach(i=>$(i).addEventListener('change',redo));
