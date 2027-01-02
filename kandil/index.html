@@ -321,10 +321,10 @@ let deb=0;const redo=()=>{clearTimeout(deb);deb=setTimeout(()=>{if(S){S.repaint.
 ['f-gun','h-siz','h-sen'].forEach(i=>$(i).addEventListener('change',redo));
 document.querySelectorAll('[name=pal]').forEach(r=>r.addEventListener('change',()=>{pal=PAL[r.value];if(S){build();ui()}}));
 let dr=null;const gl=$('gl');
-gl.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,w:world.yawT,m:0};gl.setPointerCapture(e.pointerId)};
+gl.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,w:world.yawT,m:0,t:e.timeStamp};gl.setPointerCapture(e.pointerId)};
 gl.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math.hypot(dx,e.clientY-dr.y)>6)dr.m=1;if(dr.m)world.yawT=Math.max(-.7,Math.min(.7,dr.w-dx/300))};
 gl.onpointercancel=()=>dr=null;
-gl.onpointerup=e=>{const q=dr;dr=null;if(!q||q.m||!S)return;const r=gl.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);if(!world.goal)return setOpen(true);
+gl.onpointerup=e=>{const q=dr;dr=null;if(q&&q.m&&phone&&e.timeStamp-q.t<420&&Math.abs(e.clientX-q.x)>46&&window.Kart&&Kart.flick){world.yawT=q.w;Kart.flick(e.clientX<q.x?1:-1);return}if(!q||q.m||!S)return;const r=gl.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);if(!world.goal)return setOpen(true);
  for(const h of ray.intersectObject(root,true)){for(let o=h.object;o;o=o.parent)if(o.userData.tap){if(o===S.floor&&root.worldToLocal(h.point.clone()).z<1.75)return;return o.userData.tap(h.point)}if(h.object.visible)return}if(phone)setOpen(false)};
 }
 </script>

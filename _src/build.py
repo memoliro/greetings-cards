@@ -2,7 +2,7 @@
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=16
+VER=18
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
@@ -51,6 +51,7 @@ def page(k,tab,slug,t,d,h,alt,img):
     <img src="{up}{post}"{' data-r="1"' if k in(None,'kandil') else ''} width="720" height="1280" alt="Çini bordürlü kâğıtta altın yazıyla: {palt}">
     <canvas id="cv" width="540" height="960" role="img" hidden></canvas>
     <video id="v" playsinline muted loop hidden aria-label="Hazırlanan tebrik videosu"></video>
+    <div id="ipu" hidden>Renk için kaydırın</div>
     <div id="wait" role="status" hidden>Kalem hazırlanıyor…</div>
     <button id="snd" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="off" d="M17 9.5l5 5m0-5l-5 5"/><path class="son" d="M16.5 9a4.5 4.5 0 010 6M19 6.5a8 8 0 010 11"/></svg><span id="snt">Sesi aç</span></button>
   </div>
@@ -60,17 +61,18 @@ def page(k,tab,slug,t,d,h,alt,img):
       <label id="gunl"><b id="gunb">Hangi gün?</b><select id="gun"></select></label>
       <div id="ozl" hidden><label><b>Büyük yazı</b><input id="o1" maxlength="14" value="Teşekkürler" autocomplete="off"></label><label><b>İkinci satır</b><input id="o2" maxlength="20" value="güzel" autocomplete="off"></label><label><b>Son satır</b><input id="o3" maxlength="20" value="dilekleriniz için" autocomplete="off"></label></div>
       <label id="adl"><b>Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+      <fieldset id="papl"><legend>Kâğıt</legend><div class="seg look"></div></fieldset>
+      <fieldset id="pall" hidden><legend>Renk</legend><div class="seg look"></div></fieldset>
+      <fieldset id="sozl" hidden><legend>Hazır sözler</legend><div id="soz"></div></fieldset>
       <div id="opt"><div class="opts">
         <fieldset id="hitl"><legend>Hitap</legend>{seg('hit',[('siz','Siz'),('sen','Sen')])}</fieldset>
-        <fieldset id="papl"><legend>Kâğıt</legend>{seg('pap',[('lacivert','Lacivert'),('bordo','Bordo'),('zumrut','Zümrüt')],True)}</fieldset>
         <fieldset id="muzl"><legend>Müzik</legend>{seg('muz',[('ney','Ney'),('yok','Müziksiz')])}</fieldset>
-        <fieldset id="pall" hidden><legend>Renk</legend>{seg('pal',[('cini','Çini'),('lale','Lale'),('gul','Gül')],True)}</fieldset>
         <label id="yasl" hidden><b>Yaş <i>(balonlarda yazar)</i></b><input id="yas" type="number" inputmode="numeric" min="1" max="120" placeholder="30"></label>
         <label id="froml" hidden><b>Gönderen</b><input id="kim" maxlength="24" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
         <label id="notl" hidden><b>Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>
       </div></div>
     </div>
-    <div class="act" id="act"><p id="st" role="status"></p><div class="row"><button id="so" aria-expanded="false" aria-controls="sheet">Düzenle</button><button id="go"><span id="bar"></span><span id="lab">WhatsApp’tan gönder</span></button></div><div class="more" id="more"><a id="save" hidden>Videoyu indir</a><button id="lnk" hidden>Linki kopyala</button></div></div>
+    <div class="act" id="act"><div id="dots" aria-hidden="true"></div><p id="st" role="status"></p><div class="row"><button id="so" aria-expanded="false" aria-controls="sheet">Düzenle</button><button id="go"><span id="bar"></span><span id="lab">WhatsApp’tan gönder</span></button></div><div class="more" id="more"><a id="save" hidden>Videoyu indir</a><button id="lnk" hidden>Linki kopyala</button></div></div>
   </div>
 </main>
 <div id="sheet" role="region" aria-label="Seçenekler" hidden><div id="pa"></div><div id="pb" hidden></div></div>
@@ -86,8 +88,10 @@ for k,slug,menu,t,d,h,alt in P:
     hat=k=='hat';open(os.path.join(ROOT,slug,'index.html'),'w').write(page('kandil' if hat else k,'hat' if hat else 'kalem',slug,t,d,h,alt,f'resim/{slug}-link.jpg').replace('mirac-video/afis.jpg" data-r="1"',f'resim/{slug}.jpg"') if hat else page(k,'kalem',slug,t,d,h,alt,f'resim/{slug}-link.jpg'))
 open(os.path.join(ROOT,'index.html'),'w').write(page(None,'kalem','','Tebrik Davet: altın kalemle yazılan tebrik videoları','Kandil, bayram, doğum günü, sünnet ve düğün için tebriğinizi bir el altın mürekkeple yazsın. Videoyu WhatsApp’tan gönderin.','Tebriğinizi altın kalem yazsın','Lacivert kâğıt üzerine altın mürekkeple yazılmış Miraç yazısı','mirac-video/onizleme.jpg'))
 # 3D cards: one page per scene; this is also the address a card link opens
-K3=[('dogum','Doğum günü kartınız var','Bir doğum günü kartınız var. Açın ve mumları üfleyin.','Krema süslü kalp pastası, mumları ve balonları olan üç boyutlu doğum günü kartı','../../dogum-gunu/#dogumgunu-3b')]
-for k,t,d,alt,to in K3:
+K3=[('dogum','dogum','Doğum günü kartınız var','Bir doğum günü kartınız var. Açın ve mumları üfleyin.','Krema süslü kalp pastası, mumları ve balonları olan üç boyutlu doğum günü kartı','../../dogum-gunu/#dogumgunu-3b'),
+('ramazan','bayram','Ramazan Bayramınız mübarek olsun','Bir bayram kartınız var. Açın ve şekerliğe dokunun.','Çini şekerliği, uçuşan şekerleri, dönme dolabı ve camisi olan üç boyutlu Ramazan Bayramı kartı','../../bayram-tebrigi/#ramazan-3b'),
+('kurban','bayram','Kurban Bayramınız mübarek olsun','Bir bayram kartınız var. Açın ve koça dokunun.','Kurdeleli bir koçu, dönme dolabı ve camisi olan üç boyutlu Kurban Bayramı kartı','../../bayram-tebrigi/#kurban-3b')]
+for k,js,t,d,alt,to in K3:
     os.makedirs(os.path.join(ROOT,'kart',k),exist_ok=True)
     h=head(t,d,f'kart/{k}/',f'kart/{k}/onizleme.jpg',alt,'../../').replace('yazi/sayfa.css','kart/motor.css')
     open(os.path.join(ROOT,'kart',k,'index.html'),'w').write(h+f'''</head><body>
@@ -96,7 +100,7 @@ for k,t,d,alt,to in K3:
 <div class="bar"><button class="btn pri" id="b-open">Kartı aç</button><button class="btn pri" id="b-act" hidden></button><button class="btn" id="b-note" hidden>Notu oku</button><button class="btn" id="b-reply" hidden>Siz de gönderin</button></div></main>
 <dialog id="note" aria-label="Kartın içindeki not"><p id="n-msg"></p><p id="n-from" style="text-align:right"></p><button class="btn pri" id="n-x">Kapat</button></dialog>
 <noscript><a href="{to}">Kart hazırlayın</a></noscript>
-<script src="../../vendor/three-0.149.0.min.js"></script><script src="../{k}.js?v={VER}"></script><script src="../motor.js?v={VER}"></script>
+<script src="../../vendor/three-0.149.0.min.js"></script><script src="../{js}.js?v={VER}"></script><script src="../motor.js?v={VER}"></script>
 </body></html>
 ''')
 print('home +',len(P))

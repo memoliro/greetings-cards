@@ -96,20 +96,21 @@ function boot(){
 /* ---- controls ---- */
 function label(){$('gl').setAttribute('aria-label',A.alt(st));$('h-to').textContent=st.to?st.to+' için bir kart':A.hello;$('h-from').textContent=st.from?'Gönderen: '+st.from:''}
 function ui(){const o=world.goal===1;document.body.classList.toggle('opened',o);$('hello').hidden=EMB;$('b-open').textContent=o?'Kapat':'Kartı aç';$('b-open').className=o?'btn':'btn pri';$('b-act').hidden=!o;if(S)$('b-act').textContent=A.action(kit);$('b-note').hidden=$('b-reply').hidden=!o}
-function setOpen(v){world.goal=v?1:0;world.since=0;A.reset(kit);ui()}
+const sweep=()=>conf.p.forEach(q=>{q.on=0;q.y=-9});
+function setOpen(v){if(!v)sweep();world.goal=v?1:0;world.since=0;A.reset(kit);ui()}
 function readNote(){if(EMB)return;$('n-msg').textContent=st.msg;$('n-from').textContent=st.from?'— '+st.from:'';$('note').showModal()}
 $('b-open').onclick=()=>S&&setOpen(!world.goal);$('b-act').onclick=()=>{if(S){A.act(kit);ui()}};$('b-note').onclick=readNote;$('n-x').onclick=()=>$('note').close();
-$('b-reply').onclick=()=>{try{sessionStorage.setItem('reply',st.from)}catch{}location.href=A.home+'#'+A.keys[0]+'-3b'};
+$('b-reply').onclick=()=>{try{sessionStorage.setItem('reply',st.from)}catch{}location.href=A.home+'#'+st.g+'-3b'};
 let dr=null;const gl=$('gl');
-gl.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,w:world.yawT,m:0};gl.setPointerCapture(e.pointerId)};
+gl.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,w:world.yawT,m:0,t:e.timeStamp};gl.setPointerCapture(e.pointerId)};
 gl.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math.hypot(dx,e.clientY-dr.y)>6)dr.m=1;if(dr.m)world.yawT=Math.max(-.7,Math.min(.7,dr.w-dx/300))};gl.onpointercancel=()=>dr=null;
-gl.onpointerup=e=>{const q=dr;dr=null;if(!q||q.m||!S||world.rec)return;if(!world.goal)return setOpen(true);const r=gl.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
+gl.onpointerup=e=>{const q=dr;dr=null;if(q&&q.m&&phone&&e.timeStamp-q.t<420&&Math.abs(e.clientX-q.x)>46&&window.Kart&&Kart.flick){world.yawT=q.w;Kart.flick(e.clientX<q.x?1:-1);return}if(!q||q.m||!S||world.rec)return;if(!world.goal)return setOpen(true);const r=gl.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
  for(const h of ray.intersectObject(root,true)){for(let o=h.object;o;o=o.parent)if(o.userData.tap){if(o===S.floor&&root.worldToLocal(h.point.clone()).z<1.75)return;o.userData.tap(h.point);return ui()}if(h.object.visible)return}if(phone)setOpen(false)};
 /* ---- the card as a video, made on this device ---- */
 let stopRec=null;
 function film(pr){return new Promise((ok,no)=>{if(!S)return no(Error('3d'));const X=720,Y=1280,G=840,LEN=A.filmLen,c=cv(X,Y),x=c.getContext('2d'),chunks=[],type=['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));let q=0,done=false,rec=null;c.id='flm';$('stage').append(c);
  let z=42,ls;do{x.font=z+'px Merienda';ls=lines(x,st.msg,X-110);z-=2}while(ls.length*z*1.4>250&&z>20);z+=2;
- world.yawT=world.yaw=0;world.open=world.goal=world.since=0;world.mood=0;S.pops.forEach(p=>{p.v=.001;p.s=0});A.reset(kit);const name=A.file;
+ world.yawT=world.yaw=0;world.open=world.goal=world.since=0;world.mood=0;sweep();S.pops.forEach(p=>{p.v=.001;p.s=0});A.reset(kit);const name=A.file;
  const end=(good,err)=>{if(done)return;done=true;stopRec=null;world.rec=null;S.repaint.forEach(f=>f());size();world.goal=world.open=1;A.ready(kit);ui();c.remove();if(!good)no(err||Error('stop'));if(rec&&rec.state!=='inactive'){rec.onstop=()=>good&&ok(new File([new Blob(chunks,{type:'video/mp4'})],name+'.mp4',{type:'video/mp4'}));rec.stop()}else if(good)c.toBlob(b=>ok(new File([b],name+'.jpg',{type:'image/jpeg'})),'image/jpeg',.9)};stopRec=()=>end(false);
  world.rec={width:X,height:G,draw(dt){if(done)return;q+=dt;pr(Math.min(1,q/LEN));x.fillStyle=scene.background.getStyle();x.fillRect(0,0,X,Y);x.drawImage($('gl'),0,70-195*(1-ease(Math.min(1,Math.max(0,(q-1.6)/1.8)))),X,G);x.textAlign='center';
   const o=Math.max(0,1-Math.max(0,q-1.4)*3);if(o){const t='Açmak için dokun'+(st.sen?'':'un');x.globalAlpha=o;x.font='700 40px "Nunito Sans"';const w=x.measureText(t).width+80;x.fillStyle='#fff';x.beginPath();x.roundRect((X-w)/2,790,w,96,26);x.fill();x.fillStyle=pal.ink;x.fillText(t,X/2,852);x.globalAlpha=1}
