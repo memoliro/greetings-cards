@@ -73,7 +73,7 @@ function pose(pts,el,top,bot){const c=cam.clone(),tg=new T.Vector3(0,.6,0),dir=n
 function size(){const r=world.rec||$('stage').getBoundingClientRect();if(!world.rec&&(!r.width||!r.height))return;R.setPixelRatio(world.rec?1:Math.max(.8,Math.min(devicePixelRatio||1,2)*world.q));const w=r.width,h=r.height;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const ph=phone&&!world.rec,top=ph?2*(h<420?44:66)/h:.1,bar=world.rec?.08:ph?2*(h<420?10:96)/h:Math.min(.56,2*(w<560?122:82)/h),up=ph&&w/h<.7?.16:0;
  poses=[pose([V(-1.7,0,0),V(1.7,0,0),V(-1.7,0,D),V(1.7,0,D)],1.02,Math.min(.55,250/h),bar),pose([V(-1.7,0,D),V(1.7,0,D),V(-1.7,2.68,-.3),V(1.7,2.68,-.3),V(-1.7,2.3,.3),V(1.7,2.3,.3)],(A.el||.46)+up,top,bar)]}
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;let last=0;
-function tick(now){requestAnimationFrame(tick);if(!world.pause)const d=now-last;step(Math.min(.05,d/1000||0));last=now;pace(d)}
+function tick(now){requestAnimationFrame(tick);const d=now-last;last=now;if(world.pause)return;step(Math.min(.05,d/1000||0));pace(d)}
 /* slower devices: first fewer pixels, then shadows drawn every third frame */
 let pn=0,ps=0,pw=0;function pace(d){if(world.rec||document.hidden||!(d>0)||d>400)return;if(R.shadowMap.autoUpdate===false)R.shadowMap.needsUpdate=++pw%3===0;ps+=d;if(++pn<45)return;const a=ps/pn;pn=ps=0;if(a<21)return;if(world.q>.6){world.q*=.8;size()}else if(R.shadowMap.autoUpdate){R.shadowMap.autoUpdate=false}}
 const ob=T?new T.Object3D():0,tg=T?new T.Vector3():0;
