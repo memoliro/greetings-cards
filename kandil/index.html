@@ -36,8 +36,9 @@ h1{font:400 clamp(32px,3.4vw,42px)/1.08 "Yeseva One",Georgia,serif;margin:0 0 8p
 @media(max-width:560px){#hint{bottom:66px}body.friend #hint{bottom:122px}}
 body.friend .app{grid-template-columns:minmax(0,1fr)}body.friend .side{display:none}
 body.opened #hello{opacity:0}
-body.emb .app{grid-template:minmax(0,1fr)/minmax(0,1fr);height:100%}body.emb .side,body.emb .bar>:not(#b-blow,#b-open){display:none}body.emb .bar{bottom:12px;flex-wrap:nowrap;gap:6px;padding:0 8px}body.emb .bar .btn{padding:0 11px;font-size:14px;white-space:nowrap}#flm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}body.emb #hint{bottom:70px;font-size:14px}body.emb #st{display:none}
+body.emb .app{grid-template:minmax(0,1fr)/minmax(0,1fr);height:100%}body.emb .side,body.emb .bar>:not(#b-blow,#b-open){display:none}body.emb .bar{bottom:12px;flex-wrap:nowrap;gap:6px;padding:0 8px}body.emb .bar .btn{padding:0 11px;font-size:14px;white-space:nowrap}#flm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--table)}body.emb #hint{bottom:70px;font-size:14px}body.emb #st{display:none}body.tel .bar{display:none!important}body.tel #hint{bottom:104px!important}
 @media(max-width:560px){.bar{gap:8px;bottom:12px}.bar .btn{padding:0 13px;font-size:15px;min-height:44px}}
+@media(max-width:200px){body.emb .bar{gap:4px;padding:0 4px}body.emb .bar .btn{padding:0 7px;font-size:12px}body.emb #hint{font-size:12px;padding:6px 9px}}
 </style>
 <div class="app">
 <main id="stage">
@@ -242,14 +243,14 @@ function wob(g){const p=S.pops.find(q=>q.g===g);if(p)p.s+=still?0:2}
 function motes(p,n){if(still||!p)return;const c=new T.Color();for(let i=0;i<n;i++){const k=conf.i++%conf.n,a=Math.random()*TAU,u=Math.random();Object.assign(conf.p[k],{on:1,life:1.2+Math.random()*1.6,x:p.x+Math.cos(a)*u*.25,y:p.y,z:p.z+Math.sin(a)*u*.25,vx:Math.cos(a)*u*.16,vy:.22+Math.random()*.4,vz:Math.sin(a)*u*.16});conf.im.setColorAt(k,c.set(i%3?'#ffd377':'#fff6dc'))}conf.im.instanceColor.needsUpdate=true}
 
 /* camera: fits the card to any screen shape */
-const V=(x,y,z)=>new T.Vector3(x,y,z-1.2);let poses;
+const V=(x,y,z)=>new T.Vector3(x,y,z-1.2);let poses,phone=false,told=false;
 function pose(pts,el,top,bot){const c=cam.clone(),tg=new T.Vector3(0,.6,0),dir=new T.Vector3(0,Math.sin(el),Math.cos(el)),v=new T.Vector3();let dist=8;
  for(let k=0;k<5;k++){let lo=2,hi=40;for(let i=0;i<26;i++){const m=(lo+hi)/2;c.position.copy(tg).addScaledVector(dir,m);c.lookAt(tg);c.updateMatrixWorld();let ok=true,a=9,b=-9;for(const p of pts){v.copy(p).project(c);a=Math.min(a,v.y);b=Math.max(b,v.y);if(Math.abs(v.x)>.95)ok=false}if(b-a>2-top-bot)ok=false;ok?hi=m:lo=m}
   dist=hi;c.position.copy(tg).addScaledVector(dir,dist);c.lookAt(tg);c.updateMatrixWorld();let a=9,b=-9;for(const p of pts){v.copy(p).project(c);a=Math.min(a,v.y);b=Math.max(b,v.y)}
   const off=(a+b)/2-(bot-top)/2;tg.addScaledVector(new T.Vector3(0,1,0).applyQuaternion(c.quaternion),off*Math.tan(c.fov*Math.PI/360)*dist)}
  return{el,dist,tg}}
-function size(){const r=world.rec||$('stage').getBoundingClientRect();R.setPixelRatio(world.rec?1:Math.min(devicePixelRatio||1,2));const w=Math.max(1,r.width),h=Math.max(1,r.height);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const bar=world.rec?.08:Math.min(.56,2*(w<560?122:82)/h);
- poses=[pose([V(-1.7,0,0),V(1.7,0,0),V(-1.7,0,D),V(1.7,0,D)],1.02,Math.min(.55,250/h),bar),pose([V(-1.7,0,D),V(1.7,0,D),V(-1.7,2.68,-.3),V(1.7,2.68,-.3),V(-1.7,2.3,.3),V(1.7,2.3,.3)],.46,.1,bar)]}
+function size(){const r=world.rec||$('stage').getBoundingClientRect();R.setPixelRatio(world.rec?1:Math.min(devicePixelRatio||1,2));const w=Math.max(1,r.width),h=Math.max(1,r.height);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const ph=phone&&!world.rec,top=ph?2*(h<420?44:66)/h:.1,bar=world.rec?.08:ph?2*(h<420?10:96)/h:Math.min(.56,2*(w<560?122:82)/h),up=ph&&w/h<.7?.16:0;
+ poses=[pose([V(-1.7,0,0),V(1.7,0,0),V(-1.7,0,D),V(1.7,0,D)],1.02,Math.min(.55,250/h),bar),pose([V(-1.7,0,D),V(1.7,0,D),V(-1.7,2.68,-.3),V(1.7,2.68,-.3),V(-1.7,2.3,.3),V(1.7,2.3,.3)],.46+up,top,bar)]}
 
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,tg=new T_Vec();
 function T_Vec(){return T?new T.Vector3():{}}
@@ -314,7 +315,7 @@ if(bad&&!EMB){try{sessionStorage.setItem('bad','1')}catch{}location.replace('../
 if(EMB)window.Kart={
  set(o){$('f-gun').selectedIndex=NIGHT.indexOf(o.day);$(o.sen?'h-sen':'h-siz').checked=true;$('p-'+o.pal).checked=true;$('f-to').value=o.to;$('f-from').value=o.from;$('f-msg').value=o.msg||note0();const n=PAL[o.pal]!==pal;pal=PAL[o.pal];if(!S)return;if(n){build();ui()}else{S.repaint.forEach(f=>f());label()}},
  film:pr=>new Promise((ok,no)=>{if(!S)return no(Error('3d'));film.ok=ok;film.no=no;film.pr=pr;film()}),
- stop(){if(stopRec)stopRec()},pause(v){world.pause=v},link:()=>url(),works:()=>!!T&&!!R};
+ stop(){if(stopRec)stopRec()},pause(v){world.pause=v},phone(v){phone=v;document.body.classList.toggle('tel',v);if(R&&poses)size();if(v&&!told){told=true;setTimeout(()=>say('Boş yere dokununca kart kapanır',4500),8000)}},link:()=>url(),works:()=>!!T&&!!R};
 let deb=0;const redo=()=>{clearTimeout(deb);deb=setTimeout(()=>{if(S){S.repaint.forEach(f=>f());label()}},110)};
 ['f-to','f-from','f-msg'].forEach(i=>$(i).addEventListener('input',redo));
 ['f-gun','h-siz','h-sen'].forEach(i=>$(i).addEventListener('change',redo));
@@ -324,7 +325,7 @@ gl.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,w:world.yawT,m:0};gl.setPointer
 gl.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math.hypot(dx,e.clientY-dr.y)>6)dr.m=1;if(dr.m)world.yawT=Math.max(-.7,Math.min(.7,dr.w-dx/300))};
 gl.onpointercancel=()=>dr=null;
 gl.onpointerup=e=>{const q=dr;dr=null;if(!q||q.m||!S)return;const r=gl.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);if(!world.goal)return setOpen(true);
- for(const h of ray.intersectObject(root,true)){for(let o=h.object;o;o=o.parent)if(o.userData.tap){if(o===S.floor&&root.worldToLocal(h.point.clone()).z<1.75)return;return o.userData.tap(h.point)}if(h.object.visible)return}};
+ for(const h of ray.intersectObject(root,true)){for(let o=h.object;o;o=o.parent)if(o.userData.tap){if(o===S.floor&&root.worldToLocal(h.point.clone()).z<1.75)return;return o.userData.tap(h.point)}if(h.object.visible)return}if(phone)setOpen(false)};
 }
 </script>
 </body></html>

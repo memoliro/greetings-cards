@@ -64,14 +64,14 @@ function build(){
  S.in=grp(P);A.build(kit,root);
  S.bg=new T.Color(pal.table);S.dusk=new T.Color(pal.dusk);scene.background=S.bg.clone();for(const k of['table','ink'])document.documentElement.style.setProperty('--'+k,pal[k]);label()}
 /* ---- camera: fits the card to any screen shape ---- */
-const V=(x,y,z)=>new T.Vector3(x,y,z-1.2);let poses;
+const V=(x,y,z)=>new T.Vector3(x,y,z-1.2);let poses,phone=false,told=false;
 function pose(pts,el,top,bot){const c=cam.clone(),tg=new T.Vector3(0,.6,0),dir=new T.Vector3(0,Math.sin(el),Math.cos(el)),v=new T.Vector3();let dist=8;
  for(let k=0;k<5;k++){let lo=2,hi=40;for(let i=0;i<26;i++){const m=(lo+hi)/2;c.position.copy(tg).addScaledVector(dir,m);c.lookAt(tg);c.updateMatrixWorld();let ok=true,a=9,b=-9;for(const p of pts){v.copy(p).project(c);a=Math.min(a,v.y);b=Math.max(b,v.y);if(Math.abs(v.x)>.95)ok=false}if(b-a>2-top-bot)ok=false;ok?hi=m:lo=m}
   dist=hi;c.position.copy(tg).addScaledVector(dir,dist);c.lookAt(tg);c.updateMatrixWorld();let a=9,b=-9;for(const p of pts){v.copy(p).project(c);a=Math.min(a,v.y);b=Math.max(b,v.y)}
   tg.addScaledVector(new T.Vector3(0,1,0).applyQuaternion(c.quaternion),((a+b)/2-(bot-top)/2)*Math.tan(c.fov*Math.PI/360)*dist)}
  return{el,dist,tg}}
-function size(){const r=world.rec||$('stage').getBoundingClientRect();if(!world.rec&&(!r.width||!r.height))return;R.setPixelRatio(world.rec?1:Math.min(devicePixelRatio||1,2));const w=r.width,h=r.height;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const bar=world.rec?.08:Math.min(.56,2*(w<560?122:82)/h);
- poses=[pose([V(-1.7,0,0),V(1.7,0,0),V(-1.7,0,D),V(1.7,0,D)],1.02,Math.min(.55,250/h),bar),pose([V(-1.7,0,D),V(1.7,0,D),V(-1.7,2.68,-.3),V(1.7,2.68,-.3),V(-1.7,2.3,.3),V(1.7,2.3,.3)],A.el||.46,.1,bar)]}
+function size(){const r=world.rec||$('stage').getBoundingClientRect();if(!world.rec&&(!r.width||!r.height))return;R.setPixelRatio(world.rec?1:Math.min(devicePixelRatio||1,2));const w=r.width,h=r.height;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const ph=phone&&!world.rec,top=ph?2*(h<420?44:66)/h:.1,bar=world.rec?.08:ph?2*(h<420?10:96)/h:Math.min(.56,2*(w<560?122:82)/h),up=ph&&w/h<.7?.16:0;
+ poses=[pose([V(-1.7,0,0),V(1.7,0,0),V(-1.7,0,D),V(1.7,0,D)],1.02,Math.min(.55,250/h),bar),pose([V(-1.7,0,D),V(1.7,0,D),V(-1.7,2.68,-.3),V(1.7,2.68,-.3),V(-1.7,2.3,.3),V(1.7,2.3,.3)],(A.el||.46)+up,top,bar)]}
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;let last=0;
 function tick(now){requestAnimationFrame(tick);if(!world.pause)step(Math.min(.05,(now-last)/1000||0));last=now}
 const ob=T?new T.Object3D():0,tg=T?new T.Vector3():0;
@@ -104,7 +104,7 @@ let dr=null;const gl=$('gl');
 gl.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,w:world.yawT,m:0};gl.setPointerCapture(e.pointerId)};
 gl.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x;if(Math.hypot(dx,e.clientY-dr.y)>6)dr.m=1;if(dr.m)world.yawT=Math.max(-.7,Math.min(.7,dr.w-dx/300))};gl.onpointercancel=()=>dr=null;
 gl.onpointerup=e=>{const q=dr;dr=null;if(!q||q.m||!S||world.rec)return;if(!world.goal)return setOpen(true);const r=gl.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
- for(const h of ray.intersectObject(root,true)){for(let o=h.object;o;o=o.parent)if(o.userData.tap){if(o===S.floor&&root.worldToLocal(h.point.clone()).z<1.75)return;o.userData.tap(h.point);return ui()}if(h.object.visible)return}};
+ for(const h of ray.intersectObject(root,true)){for(let o=h.object;o;o=o.parent)if(o.userData.tap){if(o===S.floor&&root.worldToLocal(h.point.clone()).z<1.75)return;o.userData.tap(h.point);return ui()}if(h.object.visible)return}if(phone)setOpen(false)};
 /* ---- the card as a video, made on this device ---- */
 let stopRec=null;
 function film(pr){return new Promise((ok,no)=>{if(!S)return no(Error('3d'));const X=720,Y=1280,G=840,LEN=A.filmLen,c=cv(X,Y),x=c.getContext('2d'),chunks=[],type=['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));let q=0,done=false,rec=null;c.id='flm';$('stage').append(c);
@@ -117,6 +117,6 @@ function film(pr){return new Promise((ok,no)=>{if(!S)return no(Error('3d'));cons
   if(q>1.7&&!world.goal)world.goal=1;A.film(q,kit);if(q>LEN)end(true);if(rec&&rec.state==='inactive'&&!done)rec.start(500)}};S.repaint.forEach(f=>f());size();
  if(type){rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:3.5e6});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onerror=()=>end(false,Error('rec'))}})}
 if(EMB)window.Kart={set(o){const old=JSON.stringify([st.pal,st.yas]);Object.assign(st,{g:A.keys.includes(o.day)?o.day:A.keys[0],sen:o.sen?1:0,pal:PK.includes(o.pal)?o.pal:PK[0],to:o.to,from:o.from,yas:age(o.yas)});st.msg=o.msg||A.note(st);pal=A.pals[st.pal];if(!S)return;if(old!==JSON.stringify([st.pal,st.yas])){build();A.ready(kit)}else{S.repaint.forEach(f=>f());label()}ui()},
- film,stop(){if(stopRec)stopRec()},pause(v){world.pause=v},link:()=>new URL('./#'+hash(),location.href.split(/[?#]/)[0]).href,works:()=>!!T&&!!R};
+ film,stop(){if(stopRec)stopRec()},pause(v){world.pause=v},phone(v){phone=v;document.body.classList.toggle('tel',v);if(R&&poses)size();if(v&&!told){told=true;setTimeout(()=>say('Boş yere dokununca kart kapanır',4500),8000)}},link:()=>new URL('./#'+hash(),location.href.split(/[?#]/)[0]).href,works:()=>!!T&&!!R};
 if(!T)fail();else try{boot()}catch(e){console.error(e);fail()}
 }

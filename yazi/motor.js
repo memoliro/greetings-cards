@@ -93,7 +93,7 @@ function border(){const k=1.34,c=cv(W*k,H*k),x=c.getContext('2d');x.scale(k,k);x
  const t=new T.CanvasTexture(c);t.anisotropy=8;t.generateMipmaps=true;return t}
 function foot(){const c=cv(1024,128),x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1024,128);x.fillStyle='#fff';x.textAlign='center';x.font='600 62px "Nunito Sans",sans-serif';x.fillText('tebrikdavet.com',512,84);return new T.CanvasTexture(c)}
 const VS=`varying vec2 p;void main(){p=vec2(position.x,-position.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const FS=`precision highp float;varying vec2 p;uniform sampler2D ink,tim,bor,ft;uniform vec3 pa,pb,pf;uniform vec2 res;uniform vec4 area;uniform vec2 px;uniform float now,foot,sweep;uniform vec3 eye,tip,dir,lamp;uniform float penOn;
+const FS=`precision highp float;varying vec2 p;uniform sampler2D ink,tim,bor,ft;uniform vec3 pa,pb,pf;uniform vec2 res;uniform vec4 area;uniform vec2 px;uniform float now,foot,sweep,wide;uniform vec3 eye,tip,dir,lamp;uniform float penOn;
 float h1(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 q){return ns(q)*.5+ns(q*2.1)*.25+ns(q*4.3)*.125+ns(q*8.7)*.0625;}
@@ -109,6 +109,13 @@ void main(){
  vec3 b=texture2D(bor,vec2(p.x/1080.,1.-p.y/1920.)).rgb*step(0.,p.x)*step(p.x,1080.)*step(0.,p.y)*step(p.y,1920.);
  paper=mix(paper,pf,b.g*.9);paper=mix(paper,vec3(.42,.05,.035),b.b);
  vec3 col=paper*li*(1.-sh);
+ // on a wide screen the sheet lies on a walnut desk; the film never shows it
+ if(wide>.5){vec2 e=max(vec2(0.)-p,p-vec2(1080.,1920.));float out_=max(e.x,e.y),d=length(max(e-vec2(-6.,-6.),0.));
+  float bd=floor(p.y/470.),yy=p.y+bd*91.,w=ns(vec2(p.x*.0016+bd*7.3,yy*.011))*5.,g=.5+.5*sin((yy*.055+w*3.4+ns(vec2(p.x*.004,yy*.05))*2.2)),f=ns(vec2(p.x*.018,yy*.75))*.55+ns(vec2(p.x*.05,yy*1.9))*.45;
+  vec3 wd=mix(vec3(.030,.013,.007),vec3(.105,.046,.020),g*.55+f*.45)*(.8+.4*h1(vec2(bd,3.)));wd*=1.-.75*smoothstep(5.,0.,abs(fract(p.y/470.)*470.-235.)-231.);
+  vec3 H=normalize(L+V);wd=wd*(.34+2.1*exp(-dl*dl/(1250.*1250.)))+vec3(.5,.36,.2)*pow(max(0.,H.z),90.)*.16;
+  vec2 o=max(max(vec2(14.,26.)-p,p-vec2(1108.,1950.)),0.);wd*=1.-.72*exp(-dot(o,o)/(46.*46.));
+  col=mix(col,wd,smoothstep(-.8,.8,out_));col+=vec3(.05,.06,.08)*smoothstep(5.,0.,abs(out_+3.))*li*.5;}
  // gold leaf of the border, quiet
  {float n1=fb(q*.22)-.45,n2=fb(q*.22+40.)-.45;vec3 N=normalize(vec3(n1*.5,n2*.5,1.));vec3 g=room(reflect(-V,N))*.62+vec3(.16,.085,.015);col=mix(col,g*li*(1.-sh),b.r*.85);}
  // the ink
@@ -122,7 +129,7 @@ void main(){
   float am=texture2D(ink,uv-px*3.).r*smoothstep(-.012,.02,now-texture2D(tim,uv-px*3.).r);col*=1.-.45*am*(1.-on);
   col=mix(col,c*mix(1.,li*.75,.55)*(1.-sh*.75),on);}
  {vec2 f=(p-vec2(540.,1690.))/vec2(440.,55.)+.5;if(f.x>0.&&f.x<1.&&f.y>0.&&f.y<1.)col=mix(col,vec3(.93,.70,.33),texture2D(ft,vec2(f.x,1.-f.y)).r*foot);}
- vec2 vv=(gl_FragCoord.xy/res-.5);col*=1.-.55*dot(vv,vv)*1.3;
+ vec2 vv=(gl_FragCoord.xy/res-.5)*mix(1.,.8,wide);col*=1.-.55*dot(vv,vv)*1.3;
  col=col/(1.+col*.18);gl_FragColor=vec4(pow(max(col,0.),vec3(1./2.2))+(h1(gl_FragCoord.xy+now)-.5)/200.,1.);}`;
 const NZ=`float hh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -131,8 +138,8 @@ vec3 bump(vec3 N,vec3 P,float h,float k){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,
 async function init(canvas,base,ver){BASE=base||'';Q=ver||'';const load=(u,k)=>fetch(BASE+u+Q).then(r=>{if(!r.ok)throw Error(u);return r[k]()});const[f,hats,meta,bin]=await Promise.all([load('harf.json','json'),load('hat.json','json'),load('el.json','json'),load('el.bin','arrayBuffer'),document.fonts.load('600 62px "Nunito Sans"').catch(()=>0)]);F=f;F.hat=hats;
  R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;if(!R.capabilities.isWebGL2||!R.extensions.has('EXT_color_buffer_float')&&!R.extensions.has('EXT_color_buffer_half_float'))throw Error('webgl');
  sc=new T.Scene();sc.background=new T.Color('#030914');cam=new T.PerspectiveCamera(32,W/H,10,9000);const V3=(...a)=>({value:new T.Vector3(...a)});
- mat=new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{ink:{value:null},tim:{value:null},bor:{value:border()},ft:{value:foot()},area:{value:new T.Vector4(0,Y0,W,HH)},px:{value:new T.Vector2(.5/W,.5/HH)},res:{value:new T.Vector2(W,H)},now:{value:0},foot:{value:0},sweep:{value:0},eye:V3(),tip:V3(),dir:V3(),lamp:V3(260,-420,620),penOn:{value:1},pa:V3(),pb:V3(),pf:V3()}});
- const g=new T.PlaneGeometry(2600,3600);g.translate(540,-960,0);sc.add(new T.Mesh(g,mat));
+ mat=new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{ink:{value:null},tim:{value:null},bor:{value:border()},ft:{value:foot()},area:{value:new T.Vector4(0,Y0,W,HH)},px:{value:new T.Vector2(.5/W,.5/HH)},res:{value:new T.Vector2(W,H)},now:{value:0},wide:{value:0},foot:{value:0},sweep:{value:0},eye:V3(),tip:V3(),dir:V3(),lamp:V3(260,-420,620),penOn:{value:1},pa:V3(),pb:V3(),pf:V3()}});
+ const g=new T.PlaneGeometry(7600,4200);g.translate(540,-960,0);sc.add(new T.Mesh(g,mat));
  pen=new T.Group();sc.add(pen);const c=cv(256,1024),x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,1024);gr.addColorStop(0,'#1f0d06');gr.addColorStop(.5,'#3a190b');gr.addColorStop(1,'#5a2a12');x.fillStyle=gr;x.fillRect(0,0,256,1024);for(let i=0;i<420;i++){x.fillStyle=Math.random()<.5?'rgba(40,15,4,.16)':'rgba(255,200,130,.10)';x.fillRect(Math.random()*256,Math.random()*1024,1+Math.random()*2,80+Math.random()*400)}
  const tt=new T.CanvasTexture(c);tt.encoding=T.sRGBEncoding;const wood=new T.MeshPhysicalMaterial({map:tt,roughness:.42,clearcoat:.5,clearcoatRoughness:.3}),cut=new T.MeshStandardMaterial({color:'#7d4a20',roughness:.6}),au=new T.MeshStandardMaterial({color:'#ffc24d',roughness:.22,metalness:.6,emissive:'#7a4200',emissiveIntensity:.45});
  const put=(g,m,y=0,rx=0)=>{const o=new T.Mesh(g,m);o.position.y=y;o.rotation.x=rx;pen.add(o);return o};
@@ -160,10 +167,10 @@ function draw(t){const E=INK.end,p=penAt(t),n=INK.nameEnd,u=mat.uniforms;u.now.v
  u.tip.value.set(p[0],p[1],p[2]);u.dir.value.copy(d);u.penOn.value=1-sm(E+.35,E+.95,t);pen.visible=t<E+1.62;
  /* camera: near the name while it is written, then back to see everything */
  const k=sm(n-.3,n+1.6,t);
- const X=cx+(540-cx)*k,Y=830+(965-830)*k+(-5)*sm(E,E+3,t),Z=2640+(3330-2640)*k-70*sm(E,E+3.5,t),tl=.30*(1-k)+.10*k-.05*sm(E,E+3,t);
+ const X=cx+(540-cx)*k,Y=830+(965-830)*k+(-5)*sm(E,E+3,t),Z=(2640+(3330-2640)*k-70*sm(E,E+3.5,t))*(cam.aspect>.8?.84+.14*k:Math.max(1,.5625/cam.aspect)),tl=.30*(1-k)+.10*k-.05*sm(E,E+3,t);
  cam.position.set(X+20*Math.sin(t*.5)*(1-k),-Y-Math.sin(tl)*Z,Math.cos(tl)*Z);cam.up.set(0,1,0);cam.lookAt(X,-Y,0);u.eye.value.copy(cam.position);u.lamp.value.set(300+60*Math.sin(t*.4)+520*sm(E+.2,E+3,t),-520+30*Math.sin(t*.9),600);
  R.render(sc,cam)}
-let sw=0,sh=0;const size=(w,h)=>{if(w===sw&&h===sh)return;sw=w;sh=h;R.setPixelRatio(1);R.setSize(w,h,false);mat.uniforms.res.value.set(w,h)};
+let sw=0,sh=0;const size=(w,h)=>{if(w===sw&&h===sh)return;sw=w;sh=h;R.setPixelRatio(1);R.setSize(w,h,false);mat.uniforms.res.value.set(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();mat.uniforms.wide.value=Math.abs(w/h-.5625)>.01?1:0};
 function set(lines,paper,opt){INK=layout(lines,opt);useInk(inkMaps(INK));const c=PAPER[paper]||PAPER.lacivert,u=mat.uniforms;u.pa.value.set(...c[0]);u.pb.value.set(...c[1]);u.pf.value.set(...c[2]);sc.background.set(c[3])}
 /* ---------- film: frame by frame, so a slow phone makes the same film as a fast one ---------- */
 async function music(){const b=new Uint8Array(await(await fetch(BASE+(INK.named?'muzik-isim':'muzik')+'.aac'+Q)).arrayBuffer()),o=[];for(let i=0;i+7<b.length&&b[i]===255;){const n=(b[i+3]&3)<<11|b[i+4]<<3|b[i+5]>>5;o.push(b.subarray(i+((b[i+1]&1)?7:9),i+n));i+=n}return o}
