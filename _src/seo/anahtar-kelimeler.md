@@ -121,7 +121,7 @@ Built 2 Jan 2027 with the JSM house rule: build the pool from real evidence, gro
 - **taziye mesajları**: kısa, dini, örnekleri, nasıl yazılır, cevap, teşekkür mesajı, toplu cevap
 - **başınız sağ olsun**: ne cevap verilir, denildiğinde ne denir, nasıl yazılır, ayrı mı yazılır
 - **başsağlığı mesajları**: toplu cevap, dini, kısa, örnekleri
-- **vefat mesajı**: örneği, kısa, dini (the "inna lillahi" phrase waits for a qualified check, like every ayet)
+- **vefat mesajı**: örneği, kısa, dini (the "inna lillahi" ayet, Bakara 156, is on the tool since 2 Jan 2027: text given by the owner, compared with quran.ksu.edu.sa, drawn in Amiri)
 
 Keep both taziye pages quiet: no music, no confetti cards, no site name on the picture. In menus Taziye stands at the end, just before Kişisel mesaj (owner's choice, 2 Jan 2027). The article answers "taziye mesajları" (words to copy); the tool page /taziye-mesaji/ answers people who want to make a picture.
 
