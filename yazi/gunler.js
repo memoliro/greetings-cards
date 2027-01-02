@@ -21,11 +21,13 @@ window.calDay=q=>new Date(2027,(q/100|0)-1,q%100,23,59);
 /* the nearest occasion among ids; on a Friday with nothing close, Cuma */
 window.nextDay=ids=>{const n=new Date(),x=CAL.find(q=>ids.includes(q[1])&&calDay(q[0])>=n),near=x&&calDay(x[0])-n<4.2*864e5;return ids.includes('cuma')&&(!x||n.getDay()===5&&!near)?'cuma':x?x[1]:ids[0]};
 /* where the lines go: w three lines, n the name, hat the key in hat.json */
+/* a long name takes two lines, broken before "&" or "ve", else near the middle */
+window.iki=t=>{t=t.trim();if([...t].length<=18||!t.includes(' '))return[t];const m=t.search(/ (&|\+|ve) /);let i=m;if(m<4||t.length-m<5){i=-1;for(let j=0;j<t.length;j++)if(t[j]===' '&&(i<0||Math.abs(j-t.length/2)<Math.abs(i-t.length/2)))i=j}return[t.slice(0,i),t.slice(i+1)]};
 /* an invitation: the names are the big line, printed details follow */
-window.layInv=(w,n,[d,s,y,a])=>{const c=Yazi.clean,T=[],Y='$px "Yeseva One"',N='700 $px "Nunito Sans"';let at=w[2]?1386:1352;for(const[t,f,z,h]of[[d,Y,54,74],[s&&'Saat '+s,Y,50,72],[y,N,48,54],[a,N,36,0]])if(t){T.push({t,f,z,y:at});at+=h}return{L:w[2]?[[c(n),0,590],[c(w[0]),1,900],[c(w[1]),1,1062],[c(w[2]),2,1222]]:[[c(n),0,665],[c(w[0]),1,1000],[c(w[1]),2,1180]],T}};
+window.layInv=(w,n,[d,s,y,a])=>{const c=Yazi.clean,T=[],Y='$px "Yeseva One"',N='700 $px "Nunito Sans"';let at=w[2]?1386:1352;for(const[t,f,z,h]of[[d,Y,54,74],[s&&'Saat '+s,Y,50,72],[y,N,48,54],[a,N,36,0]])if(t){T.push({t,f,z,y:at});at+=h}const q=iki(c(n)),nm=(y,z)=>q[1]?[[q[0],0,y-150,0,1,z],[q[1],0,y+5,0,0,z]]:[[q[0],0,y]];return{L:w[2]?[...nm(590,138),[c(w[0]),1,900],[c(w[1]),1,1062],[c(w[2]),2,1222]]:[...nm(665,160),[c(w[0]),1,1000],[c(w[1]),2,1180]],T}};
 window.layLines=(w,n,hat)=>{const c=Yazi.clean;w=w.map(c);n=c(n);const o=!!n,L=[];if(hat)L.push([hat,'hat',o?560:490],[w[1]?w[0]+' '+w[1]:w[0],1,o?1125:1060],[w[2],2,o?1335:1275]);
  else{const[a,b,d]=w;if(a&&b&&d)L.push([a,0,o?800:745],[b,1,o?1182:1130],[d,2,o?1370:1335]);else{const q=[a,b,d].filter(Boolean);if(q[0])L.push([q[0],0,o?840:800]);if(q[1])L.push([q[1],2,o?1230:1200])}}
- if(n)L.unshift([n,1,w[1]||hat?455:470,1]);return L};
+ if(n){const q=iki(n),y=w[1]||hat?455:470;L.unshift(...(q[1]?[[q[0],1,y-(hat?118:95),1,1,132],[q[1],1,y+(hat?30:62),1,0,132]]:[[n,1,y,1]]))}return L};
 /* ready words. SON: endings for the pen; SOZ: notes for the 3D cards, [name, siz, sen] */
 window.SON=['mübarek olsun','kutlu olsun','hayırlara vesile olsun','bereketli olsun'];
 {const buyuk=(a,b)=>['Büyüklere','Ellerinizden öper, hayır dualarınızı beklerim. '+a,'Ellerinden öper, hayır dualarını beklerim. '+b];

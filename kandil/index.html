@@ -87,10 +87,10 @@ dialog img{display:block;max-width:100%;max-height:38vh;border-radius:8px;margin
   <h1>Kartını hazırla</h1>
   <p>Yazdıkça kart değişir. Herkese göndermek veya durumda paylaşmak için ismi boş bırakın.</p>
   <label>Hangi gün?<select id="f-gun"><option>Miraç Kandili</option><option>Berat Kandili</option><option>Kadir Gecesi</option><option>Mevlid Kandili</option><option>Regaip Kandili</option><option>Cuma</option></select></label>
-  <label>Kime<input id="f-to" maxlength="20" placeholder="Ayşe Teyze (isteğe bağlı)" autocomplete="off"></label>
+  <label>Kime<input id="f-to" maxlength="40" placeholder="Ayşe Teyze (isteğe bağlı)" autocomplete="off"></label>
   <fieldset><legend>Hitap</legend><div class="hit"><label><input type="radio" name="hit" id="h-siz" value="siz" checked>Siz</label><label><input type="radio" name="hit" id="h-sen" value="sen">Sen</label></div></fieldset>
   <label>Not<textarea id="f-msg" maxlength="260">Bu mübarek gecede dualarınızın kabul olmasını, evinize sağlık, huzur ve bereket gelmesini dilerim.</textarea></label>
-  <label>Gönderen<input id="f-from" maxlength="24" placeholder="Adınız" autocomplete="off"></label>
+  <label>Gönderen<input id="f-from" maxlength="40" placeholder="Adınız" autocomplete="off"></label>
   <fieldset><legend>Renk</legend><div class="sw">
     <label><input type="radio" name="pal" id="p-cini" value="cini" checked><span style="background:linear-gradient(90deg,#1d98a0 50%,#1c4fa3 50%)"></span>Çini</label>
     <label><input type="radio" name="pal" id="p-lale" value="lale"><span style="background:linear-gradient(90deg,#d4533b 50%,#8c1f33 50%)"></span>Lale</label>
@@ -138,7 +138,7 @@ const TRK='çğıöşüÇĞİÖŞÜ',ASC='cgiosuCGIOSU';
 function plain(n){const p=[];let o='';const a=[...n];for(let i=0;i<a.length;i++){const k=TRK.indexOf(a[i]);if(k>=0){p.push(i);o+=ASC[k]}else if(/[A-Za-z0-9 ]/.test(a[i]))o+=a[i]===' '?'_':a[i];else return null}return o+(p.length?'.'+p.join('-'):'')}
 function unplain(t){const[a,b]=t.split('.'),o=[...a.replace(/_/g,' ')];if(b)b.split('-').forEach(i=>{const k=ASC.indexOf(o[+i]);if(k>=0)o[+i]=TRK[k]});return o.join('')}
 function readable(){if($('f-msg').value.trim()!==note0())return null;const a=plain(val('f-to')),b=plain(val('f-from')),c=document.querySelector('[name=pal]:checked').value;return a===null||b===null?null:a+'/'+b+(sen()?'/sen':'')+(c==='cini'?'':'/'+c)}
-function unpack(h){try{if(h.includes('/')){const[g,a='',b='',...o]=h.split('/'),n=NIGHT.indexOf(g),s=+o.includes('sen');return n<0?null:{n,s,p:PK.find(k=>o.includes(k))||'cini',to:unplain(a).slice(0,20),from:unplain(b).slice(0,24),msg:NT[+(n===5)][s]}}const b=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==1||!NIGHT[d[1]]||!PK[d[3]])return null;const s=d[2]?1:0;return{n:d[1],s,p:PK[d[3]],to:t(d[4],20),from:t(d[5],24),msg:d[6]===0?NT[+(d[1]===5)][s]:t(d[6],260)}}catch{return null}}
+function unpack(h){try{if(h.includes('/')){const[g,a='',b='',...o]=h.split('/'),n=NIGHT.indexOf(g),s=+o.includes('sen');return n<0?null:{n,s,p:PK.find(k=>o.includes(k))||'cini',to:unplain(a).slice(0,40),from:unplain(b).slice(0,40),msg:NT[+(n===5)][s]}}const b=atob(h.replace(/-/g,'+').replace(/_/g,'/')),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==1||!NIGHT[d[1]]||!PK[d[3]])return null;const s=d[2]?1:0;return{n:d[1],s,p:PK[d[3]],to:t(d[4],40),from:t(d[5],40),msg:d[6]===0?NT[+(d[1]===5)][s]:t(d[6],260)}}catch{return null}}
 const got=location.hash.length>1?unpack(location.hash.slice(1)):null,bad=location.hash.length>1&&!got;
 if(got){$('f-gun').selectedIndex=got.n;$(got.s?'h-sen':'h-siz').checked=true;$('p-'+got.p).checked=true;$('f-to').value=got.to;$('f-from').value=got.from;$('f-msg').value=got.msg;document.body.classList.add('friend')}
 addEventListener('hashchange',()=>location.reload());
@@ -148,6 +148,8 @@ const say=(t,ms=4200)=>{clearTimeout(say.t);$('hint').textContent=t;$('hint').hi
 /* painting helpers */
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 function lines(x,s,w){const o=[];for(const p of s.split('\n')){let l='';for(const a of p.split(/\s+/)){const t=l?l+' '+a:a;if(x.measureText(t).width>w&&l){o.push(l);l=a}else l=t}o.push(l)}return o}
+const iki=t=>{t=t.trim();if([...t].length<=18||!t.includes(' '))return[t];const m=t.search(/ (&|\+|ve) /);let i=m;if(m<4||t.length-m<5){i=-1;for(let j=0;j<t.length;j++)if(t[j]===' '&&(i<0||Math.abs(j-t.length/2)<Math.abs(i-t.length/2)))i=j}return[t.slice(0,i),t.slice(i+1)]};
+function two(x,t,f,z,w,cx,y,c){const L=iki(t);if(!L[1]){const q=fit(x,t,f,z,w);x.fillText(t,cx,c?y+q*.34:y);return}const m=c?y:y-z*.34;z*=.56;const q=Math.min(...L.map(l=>fit(x,l,f,z,w)));x.font=f.replace('$',q);x.fillText(L[0],cx,m-q*.2);x.fillText(L[1],cx,m+q*.88)}
 function fit(x,s,f,z,w){do{x.font=f.replace('$',z);z-=3}while(x.measureText(s).width>w&&z>16);return z}
 const rnd=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
 /* one eight-pointed star tile, drawn in outline */
@@ -189,7 +191,7 @@ function paintFloor(x,w,h){x.fillStyle=pal.floor;x.fillRect(0,0,w,h);x.globalAlp
  const msg=$('f-msg').value.trim()||'Notunuz burada görünecek.',fr=val('f-from');let z=66,ls;do{x.font=z+'px Merienda';ls=lines(x,msg,MW);z-=3}while((ls.length+(fr?1.1:0))*(z+3)*1.22>H-20&&z>24);z+=3;
  x.fillStyle=pal.ink;x.textAlign='left';x.textBaseline='top';ls.forEach((l,i)=>x.fillText(l,L,Y+4+i*z*1.22));if(fr){x.textAlign='right';x.fillText('— '+fr,L+MW,Y+4+ls.length*z*1.22)}x.textBaseline='alphabetic'}
 function paintCover(x,w,h){x.fillStyle=pal.cover;x.fillRect(0,0,w,h);x.globalAlpha=.3;for(let i=0;i<11;i++)for(let j=0;j<8;j++)tile(x,(i+.5)*w/11,(j+.5)*h/8,w/29,'#fff');x.globalAlpha=1;x.fillStyle=pal.cover;const L=w*2/11,U=h/8;x.fillRect(L,U,w-2*L,h-2*U);x.strokeStyle=pal.gold;x.lineWidth=8;x.strokeRect(L,U,w-2*L,h-2*U);x.lineWidth=3;x.strokeRect(L+22,U+22,w-2*L-44,h-2*U-44);
- x.fillStyle=pal.gold;moon(x,w/2-12,h*.3,95);tile(x,w/2+58,h*.3,24,pal.gold,1);x.fillStyle='#fff';x.textAlign='center';const nm=val('f-to')||(fri()?'Hayırlı Cumalar':'Hayırlı Kandiller');fit(x,nm,'$px "Yeseva One"',190,w*.54);x.fillText(nm,w/2,h*.62);x.fillStyle=pal.gold;x.font='64px Merienda';x.fillText(val('f-to')?'için':val('f-from'),w/2,h*.76)}
+ x.fillStyle=pal.gold;moon(x,w/2-12,h*.3,95);tile(x,w/2+58,h*.3,24,pal.gold,1);x.fillStyle='#fff';x.textAlign='center';const nm=val('f-to')||(fri()?'Hayırlı Cumalar':'Hayırlı Kandiller');two(x,nm,'$px "Yeseva One"',190,w*.54,w/2,h*.62);x.fillStyle=pal.gold;x.font='64px Merienda';x.fillText(val('f-to')?'için':val('f-from'),w/2,h*.76)}
 function build(){
  if(root){scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();for(const m of o.material?[].concat(o.material):[]){if(m.map)m.map.dispose();m.dispose()}})}
  root=grp(scene,0,0,-1.2);S={pops:[],repaint:[],sway:[],candles:[],wob:[]};

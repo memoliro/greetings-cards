@@ -4,7 +4,7 @@ Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new
 import os,sys
 sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import site_ek as X
-VER=33
+VER=34
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil', 'kandil-tebrigi', 'Kandil', 'Kandil Mesajı Hazırla: Altın Yazılı Video ve 3B Kart', 'Miraç, Berat, Kadir, Mevlid ve Regaip için kandil mesajınızı isimle videoya dönüştürün. Ney sesli video ya da mahyalı 3B kart, ücretsiz.', 'Miraç Kandiliniz mübarek olsun', 'Berat Kandiliniz mübarek olsun'),
@@ -47,18 +47,19 @@ def page(k,tab,slug,t,d,h,alt,img):
     return head(t,d,slug+'/' if slug else '',img,alt,up,True)+X.ld(crumb,X.faqld(X.ALT[slug][2]))+f'''</head><body{f' data-kat="{k}"' if k else ''} data-tab="{tab}">
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="app">
-<button id="pk" aria-expanded="false" aria-controls="sheet"><span id="pkt">Tebrik seçin</span><svg width="14" height="9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="#f0c664" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<button id="pk" aria-expanded="false" aria-controls="sheet"><span id="pkt">Şablonlar</span><svg width="14" height="9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="#f0c664" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <header><a class="brand" href="{up or './'}">{LALE}Tebrik Davet</a>
   <div id="tabs" role="group" aria-label="Nasıl hazırlansın?"><button value="kalem" aria-pressed="{str(tab=='kalem').lower()}">Kalem</button><button value="3b" aria-pressed="false">3B / 3D</button><button value="hat" aria-pressed="{str(tab=='hat').lower()}">Hat</button></div>
   <a id="blg" href="{up}blog/">Blog</a>
   <button id="mnu" aria-haspopup="dialog"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20" stroke="#f0c664" stroke-width="2.5" stroke-linecap="round"/></svg><span>Nasıl çalışır?</span></button></header>
 <main>
+  <p id="gah"><b>Şablon seçin</b><span>Tebrik Davet</span></p><div id="gal" role="group" aria-label="Şablonlar"></div>
   <nav id="occ" aria-label="Ne için?">{occ}</nav>
   <div id="frame">
     <img src="{up}{post}"{' data-r="1"' if k in(None,'kandil') else ''} width="720" height="1280" alt="Çini bordürlü kâğıtta altın yazıyla: {palt}">
     <canvas id="cv" width="540" height="960" role="img" hidden></canvas>
     <video id="v" playsinline muted loop hidden aria-label="Hazırlanan tebrik videosu"></video>
-    <div id="ipu" hidden>Renk için kaydırın</div>
+    <div id="ipu" hidden>Başka şablon için kaydırın</div>
     <div id="wait" role="status" hidden>Kalem hazırlanıyor…</div>
     <button id="snd" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="off" d="M17 9.5l5 5m0-5l-5 5"/><path class="son" d="M16.5 9a4.5 4.5 0 010 6M19 6.5a8 8 0 010 11"/></svg><span id="snt">Sesi aç</span></button>
   </div>
@@ -66,9 +67,9 @@ def page(k,tab,slug,t,d,h,alt,img):
     <h1 id="h">{h}</h1>
     <div class="pick">
       <label id="gunl"><b id="gunb">Hangi gün?</b><select id="gun"></select></label>
-      <div id="ozl" hidden><label><b>Büyük yazı</b><input id="o1" maxlength="14" value="Teşekkürler" autocomplete="off"></label><label><b>İkinci satır</b><input id="o2" maxlength="20" value="güzel" autocomplete="off"></label><label><b>Son satır</b><input id="o3" maxlength="20" value="dilekleriniz için" autocomplete="off"></label></div>
-      <label id="adl"><b id="adb">Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
-      <div id="davl" hidden><label><b>Tarih</b><input id="tar" type="date"></label><label><b>Saat</b><input id="saat" type="time" step="300"></label><p id="tarh" role="status"></p><label><b>Yer</b><input id="yer" maxlength="40" placeholder="Düğün salonu" autocomplete="off" enterkeyhint="done"></label><label><b>Adres <i>(isteğe bağlı)</i></b><input id="adr" maxlength="60" placeholder="İlçe, şehir" autocomplete="off" enterkeyhint="done"></label></div>
+      <div id="ozl" hidden><label><b>Büyük yazı</b><input id="o1" maxlength="24" value="Teşekkürler" autocomplete="off"></label><label><b>İkinci satır</b><input id="o2" maxlength="32" value="güzel" autocomplete="off"></label><label><b>Son satır</b><input id="o3" maxlength="32" value="dilekleriniz için" autocomplete="off"></label></div>
+      <label id="adl"><b id="adb">Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="40" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+      <div id="davl" hidden><label><b>Tarih</b><input id="tar" type="date"></label><label><b>Saat</b><input id="saat" type="time" step="300"></label><p id="tarh" role="status"></p><label><b>Yer</b><input id="yer" maxlength="60" placeholder="Düğün salonu" autocomplete="off" enterkeyhint="done"></label><label><b>Adres <i>(isteğe bağlı)</i></b><input id="adr" maxlength="90" placeholder="İlçe, şehir" autocomplete="off" enterkeyhint="done"></label></div>
       <fieldset id="papl"><legend>Zemin</legend><div class="seg look"></div></fieldset>
       <fieldset id="pall" hidden><legend>Renk</legend><div class="seg look"></div></fieldset>
       <fieldset id="sozl" hidden><legend>Hazır sözler</legend><div id="soz"></div></fieldset>
@@ -76,7 +77,7 @@ def page(k,tab,slug,t,d,h,alt,img):
         <fieldset id="hitl"><legend>Hitap</legend>{seg('hit',[('siz','Siz'),('sen','Sen')])}</fieldset>
         <fieldset id="muzl"><legend>Müzik</legend>{seg('muz',[('ney','Ney'),('yok','Müziksiz')])}</fieldset>
         <label id="yasl" hidden><b>Yaş <i>(balonlarda yazar)</i></b><input id="yas" type="number" inputmode="numeric" min="1" max="120" placeholder="30"></label>
-        <label id="froml" hidden><b id="kimb">Gönderen</b><input id="kim" maxlength="30" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+        <label id="froml" hidden><b id="kimb">Gönderen</b><input id="kim" maxlength="40" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
         <label id="notl" hidden><b id="notb">Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>
       </div></div>
     </div>
@@ -87,7 +88,7 @@ def page(k,tab,slug,t,d,h,alt,img):
 </div>
 {X.alt(slug,P,up)}
 <dialog id="men" aria-labelledby="mt"><h2 id="mt">Nasıl çalışır?</h2>
-<ol><li>Günü seçin, isterseniz bir isim yazın.</li><li><span class="te">Hazırla’ya dokunun; video telefonunuzda hazırlanır.</span><span class="bi">Videoyu hazırla’ya tıklayın; video bilgisayarınızda hazırlanır.</span></li><li><span class="te">Gönder’e dokunup WhatsApp’ı ve kişiyi seçin; Instagram, TikTok ya da Facebook’ta da paylaşabilirsiniz.</span><span class="bi">Videoyu indirin, WhatsApp Web’de sohbete ekleyip gönderin.</span></li></ol>
+<ol><li>Şablonu seçin, isterseniz bir isim yazın.</li><li><span class="te">Hazırla’ya dokunun; video telefonunuzda hazırlanır.</span><span class="bi">Videoyu hazırla’ya tıklayın; video bilgisayarınızda hazırlanır.</span></li><li><span class="te">Gönder’e dokunup WhatsApp’ı ve kişiyi seçin; Instagram, TikTok ya da Facebook’ta da paylaşabilirsiniz.</span><span class="bi">Videoyu indirin, WhatsApp Web’de sohbete ekleyip gönderin.</span></li></ol>
 <p>Karşı tarafa video gider, linke dokunması gerekmez. Yazdığınız isimler hiçbir yere kaydedilmez. 3B (3D) kartı isterseniz link olarak da gönderebilirsiniz; linki alan herkes kartı okuyabilir.</p>
 <p>Kabul ederseniz ziyaretleri Google Analytics ile sayıyoruz. Yazdığınız isimler ve notlar ona gönderilmez.</p>
 <h2>Tüm tebrikler</h2><ul>{links}<li><a href="{up}blog/">Blog</a></li></ul><button class="x">Kapat</button></dialog>

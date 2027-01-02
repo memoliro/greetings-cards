@@ -13,8 +13,8 @@ function unplain(t){const[a,b]=t.split('.'),o=[...a.replace(/_/g,' ')];if(b)b.sp
 /* #Ayse/Mehmet/30/sen/gece when the ready note is used, otherwise packed */
 function hash(){const a=plain(st.to),b=plain(st.from);if(!st.inv&&!st.soz&&a!==null&&b!==null&&st.msg===A.note(st))return[a,b,st.yas||'',...(st.sen?['sen']:[]),...(st.pal===PK[0]?[]:[st.pal]),...(st.g===A.keys[0]?[]:[st.g])].join('/').replace(/\/$/,'/');return b64(JSON.stringify([2,st.g,st.sen,st.pal,st.to,st.from,st.yas,st.msg,...(st.soz?[st.inv||0,st.soz]:st.inv?[st.inv]:[])]))}
 const age=v=>{v=parseInt(v,10);return v>0&&v<121?v:0};
-function open(h){try{if(h.includes('/')){const[a,b='',y='',...o]=h.split('/');Object.assign(st,{to:unplain(a).slice(0,20),from:unplain(b).slice(0,24),yas:age(y),sen:+o.includes('sen'),pal:PK.find(k=>o.includes(k))||PK[0],g:A.keys.find(k=>o.includes(k))||A.keys[0]});st.msg=A.note(st);return 1}
- const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==2||!A.keys.includes(d[1])||!PK.includes(d[3]))return 0;Object.assign(st,{g:d[1],sen:d[2]?1:0,pal:d[3],to:t(d[4],20),from:t(d[5],30),inv:Array.isArray(d[8])?[0,1,2,3].map(i=>t(d[8][i],[40,8,40,60][i])):null,soz:Array.isArray(d[9])?[0,1,2].map(i=>t(d[9][i],[14,20,20][i])):null,yas:age(d[6]),msg:t(d[7],260)||A.note(st)});return 1}catch{return 0}}
+function open(h){try{if(h.includes('/')){const[a,b='',y='',...o]=h.split('/');Object.assign(st,{to:unplain(a).slice(0,40),from:unplain(b).slice(0,40),yas:age(y),sen:+o.includes('sen'),pal:PK.find(k=>o.includes(k))||PK[0],g:A.keys.find(k=>o.includes(k))||A.keys[0]});st.msg=A.note(st);return 1}
+ const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==2||!A.keys.includes(d[1])||!PK.includes(d[3]))return 0;Object.assign(st,{g:d[1],sen:d[2]?1:0,pal:d[3],to:t(d[4],40),from:t(d[5],40),inv:Array.isArray(d[8])?[0,1,2,3].map(i=>t(d[8][i],[40,8,60,90][i])):null,soz:Array.isArray(d[9])?[0,1,2].map(i=>t(d[9][i],[24,32,32][i])):null,yas:age(d[6]),msg:t(d[7],260)||A.note(st)});return 1}catch{return 0}}
 const H0=location.hash.slice(1);if(!EMB&&!(H0&&open(H0))){if(H0)try{sessionStorage.setItem('bad','1')}catch{}location.replace(A.home+'#'+(A.first||A.keys[0])+'-3b')}
 if(EMB)st.msg=A.note(st);
 addEventListener('hashchange',()=>location.reload());
@@ -23,6 +23,9 @@ const say=(t,ms=4200)=>{clearTimeout(say.t);$('hint').textContent=t;$('hint').hi
 /* ---- painting helpers ---- */
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 function lines(x,s,w){const o=[];for(const p of s.split('\n')){let l='';for(const a of p.split(/\s+/)){const t=l?l+' '+a:a;if(x.measureText(t).width>w&&l){o.push(l);l=a}else l=t}o.push(l)}return o}
+/* a long name takes two lines */
+const iki=t=>{t=t.trim();if([...t].length<=18||!t.includes(' '))return[t];const m=t.search(/ (&|\+|ve) /);let i=m;if(m<4||t.length-m<5){i=-1;for(let j=0;j<t.length;j++)if(t[j]===' '&&(i<0||Math.abs(j-t.length/2)<Math.abs(i-t.length/2)))i=j}return[t.slice(0,i),t.slice(i+1)]};
+function two(x,t,f,z,w,cx,y,c){const L=iki(t);if(!L[1]){const q=fit(x,t,f,z,w);x.fillText(t,cx,c?y+q*.34:y);return}const m=c?y:y-z*.34;z*=.56;const q=Math.min(...L.map(l=>fit(x,l,f,z,w)));x.font=f.replace('$',q);x.fillText(L[0],cx,m-q*.2);x.fillText(L[1],cx,m+q*.88)}
 function fit(x,s,f,z,w){do{x.font=f.replace('$',z);z-=3}while(x.measureText(s).width>w&&z>16);return z+3}
 const rnd=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
 let R,scene,cam,root,S,sun,hemi,conf,env;
@@ -49,7 +52,7 @@ function burst(x,y,z,n,o={}){if(still)return;const c=new T.Color();for(let i=0;i
 /* join still parts that share a material into one piece, so phones draw far less; parts listed in keep stay free */
 function melt(g,keep=[]){const B=new Map(),inv=new T.Matrix4();g.updateWorldMatrix(true,true);inv.copy(g.matrixWorld).invert();const walk=o=>{if(keep.includes(o))return;if(o.isMesh&&!o.isInstancedMesh&&!Array.isArray(o.material)&&!o.material.map){const k=o.material.uuid;B.has(k)||B.set(k,[]);B.get(k).push(o)}o.children.slice().forEach(walk)};g.children.slice().forEach(walk);
  for(const L of B.values()){if(L.length<2)continue;const P=[],N=[],I=[];let n=0;for(const o of L){const q=o.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld)),a=q.attributes.position,i=q.index;for(const v of a.array)P.push(v);for(const v of q.attributes.normal.array)N.push(v);for(let j=0,m=i?i.count:a.count;j<m;j++)I.push(n+(i?i.getX(j):j));n+=a.count;o.removeFromParent();o.geometry.dispose()}const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.setAttribute('normal',new T.Float32BufferAttribute(N,3));q.setIndex(I);const m=new T.Mesh(q,L[0].material);m.castShadow=m.receiveShadow=true;g.add(m)}}
-const kit={T,melt,W,D,TAU,st,world,still,cv,tex,M,shine,mesh,grp,cutout,pop,wob,pillow,halo,cat,burst,fit,lines,rnd,say,get S(){return S},get pal(){return pal},get conf(){return conf},ui:()=>ui()};
+const kit={T,melt,W,D,TAU,st,world,still,cv,tex,M,shine,mesh,grp,cutout,pop,wob,pillow,halo,cat,burst,fit,iki,two,lines,rnd,say,get S(){return S},get pal(){return pal},get conf(){return conf},ui:()=>ui()};
 /* ---- paper ---- */
 function paintFloor(x,w,h){x.fillStyle=pal.floor;x.fillRect(0,0,w,h);A.floor(x,w,h,kit);
  if(world.rec&&!st.from)return;

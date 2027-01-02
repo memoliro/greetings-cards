@@ -42,10 +42,10 @@ function layout(lines,opt={}){
    const tt=add(a,{sp:mark?900:640,size:200,kind:3,nib:0}),N=tt.length,c=P.slice(-N),T0=L[L.length-1]||1;let j=0;for(let i=1;i<N;i++){const d=i/(N-1)*T0;while(j<L.length-2&&L[j+1]<d)j++;const R=Math.max(rr[j],rr[Math.min(rr.length-1,j+1)])*1.3+6,A=c[Math.max(0,i-3)],B=c[Math.min(N-1,i+3)],l=Math.hypot(B[1]-A[1],B[2]-A[2])||1,u=[(B[1]-A[1])/l,(B[2]-A[2])/l],e0=i===1?R:2,e1=i===N-1?R:2;TQ.push([tt[i],[c[i-1][1]-u[0]*e0,c[i-1][2]-u[1]*e0],[c[i][1]+u[0]*e1,c[i][2]+u[1]*e1],[-u[1]*R,u[0]*R]])}}
   /* anything the pen path missed shows when the word is finished */
   TQ.push([t+.05,[x0,y0+H.h*k/2],[x0+H.w*k,y0+H.h*k/2],[0,H.h*k/2+4]]);t+=.15}
- lines.forEach((ln,li)=>{if(ln[1]==='hat'){if(li)t+=.42;hat(ln[0],ln[2]);nameEnd=t;return}const[txt,kind,base,who]=ln,b=box(txt),fitw=w=>w/(b[1]-b[0]),size=who?Math.min(190,fitw(590)):kind===0?Math.min(236,fitw(600),low(txt)>.2?84/low(txt):1e9):Math.min(LS,fitw(kind===1?640:665)),nib=who?Math.max(13,Math.min(20,25*size/238)):kind===0?Math.max(17,Math.min(26,25*size/238)):13,x0=(W-(b[1]-b[0])*size)/2-b[0]*size-[44,26,34][kind],o={size,nib,kind,sp:(who?1.5:kind===0?1.15:3)*560};if(li)t+=.42;
+ lines.forEach((ln,li)=>{if(ln[1]==='hat'){if(li)t+=.42;hat(ln[0],ln[2]);nameEnd=t;return}const[txt,kind,base,who,plain,top=1e9]=ln,b=box(txt),fitw=w=>w/(b[1]-b[0]),size=who?Math.min(190,top,fitw(590)):kind===0?Math.min(236,top,fitw(600),low(txt)>.2?84/low(txt):1e9):Math.min(LS,fitw(kind===1?640:665)),nib=who?Math.max(13,Math.min(20,25*size/238)):kind===0?Math.max(size<165?13:17,Math.min(26,25*size/238)):13,x0=(W-(b[1]-b[0])*size)/2-b[0]*size-[44,26,34][kind],o={size,nib,kind,sp:(who?1.5:kind===0?1.15:3)*560};if(li)t+=.42;
   let X=0,i=0,ex=null;const words=txt.split(' ');words.forEach((wd,wi)=>{let first=true;const marks=[];for(const ch of wd){if(i)X+=(F.k[txt[i-1]+ch]||0)/1000;const g=F.g[ch],M=q=>{const r=[];for(let j=0;j<q.length;j+=2)r.push([x0+(X+q[j]/1000)*size,base+q[j+1]/1000*size]);return r};
     g[1].forEach(q=>{ex=M(q);add(ex,{...o,cont:!first});first=false});const two='öüÖÜ'.includes(ch);g[2].forEach((q,j)=>marks.push([M(q),two?(j?.022:-.022):0]));X+=g[0]/1000;i++}
-   if(wi===words.length-1&&!"&.,!?-+".includes(wd.slice(-1)))tail(kind,ex,x0+b[0]*size,x0+b[1]*size,o,kind?0:Math.max(0,low(txt)*size+nib+10-(ex[ex.length-1][1]-base+132)));if(marks.length)t+=.1;marks.forEach(m=>add(m[0],{...o,mark:true,shift:m[1]}));X+=F.g[' '][0]/1000;i++;t+=.12});if(kind===0)nameEnd=t});
+   if(!plain&&wi===words.length-1&&!"&.,!?-+".includes(wd.slice(-1)))tail(kind,ex,x0+b[0]*size,x0+b[1]*size,o,kind?0:Math.max(0,low(txt)*size+nib+10-(ex[ex.length-1][1]-base+132)));if(marks.length)t+=.1;marks.forEach(m=>add(m[0],{...o,mark:true,shift:m[1]}));X+=F.g[' '][0]/1000;i++;t+=.12});if(kind===0)nameEnd=t});
  const named=lines.some(l=>l[3]),oy=named?1535:350;
  if(opt.orn==='lale'){t+=.25;const z=.78,X=540,Y=oy-10,at=p=>p.map((v,i)=>(i%2?Y:X)+v*z),sw=(a,b,c)=>f=>(f<.5?a+(b-a)*sm(0,.5,f):b+(c-b)*sm(.5,1,f));for(const[p,q]of[[[0,36,-44,32,-46,-14,-28,-48],sw(1.6,6.5,1.2)],[[0,36,44,32,46,-14,28,-48],sw(1.6,6.5,1.2)],[[0,-58,-24,-28,-18,6,0,20],sw(1,5,1.4)],[[0,-58,24,-28,18,6,0,20],sw(1,5,1.4)],[[0,36,0,58,5,74,-4,96],sw(3,3,1.4)],[[0,82,18,76,36,62,42,38],sw(1.2,6,1)]])brush(bez(at(p)),q,430);DIA.push([t-.02,t+.12,X,Y-76*z,8]);t+=.14}
  else if(opt.orn==='yuzuk'){t+=.25;for(const c of[-21,21])brush(Array.from({length:73},(_,i)=>{const a=-Math.PI/2+(c<0?-1:1)*i/72*TAU;return[540+c+33*Math.cos(a),oy+6+33*Math.sin(a)]}),()=>4.2,430);DIA.push([t-.02,t+.12,561,oy-38,9]);t+=.14}
@@ -141,11 +141,12 @@ void main(){
  vec3 L=lamp-vec3(p.x,-p.y,0.);float dl=length(L);L/=dl;float li=.42+2.5*exp(-dl*dl/(820.*820.));
  // shadow of the pen: a slanting line that softens away from the nib
  float sh=0.;
- vec3 b=texture2D(bor,vec2(p.x/1080.,1.-p.y/1920.)).rgb*(1.-pic)*step(0.,p.x)*step(p.x,1080.)*step(0.,p.y)*step(p.y,1920.);
+ vec3 b=texture2D(bor,vec2(p.x/1080.,1.-p.y/1920.)).rgb*max(0.,1.-pic)*step(0.,p.x)*step(p.x,1080.)*step(0.,p.y)*step(p.y,1920.);
  paper=mix(paper,pf,b.g*.9);paper=mix(paper,vec3(.42,.05,.035),b.b);
  vec3 col=paper*li*(1.-sh);
  // a picture to write on, printed edge to edge
- if(pic>.5)col=pow(texture2D(ph,clamp(vec2(p.x/1080.,1.-p.y/1920.),0.,1.)).rgb,vec3(2.2))*mix(.92,1.2,clamp(li/2.9,0.,1.));
+ // under printed details (pic 2) the scenery sits lower and dimmer
+ if(pic>.5)col=(1.-step(1.5,pic)*.62*smoothstep(1250.,1360.,p.y)*smoothstep(1700.,1560.,p.y))*pow(texture2D(ph,clamp(vec2(p.x/1080.,1.-(p.y-step(1.5,pic)*190.*smoothstep(850.,1400.,p.y))/1920.),0.,1.)).rgb,vec3(2.2))*mix(.92,1.2,clamp(li/2.9,0.,1.));
  // on a wide screen the sheet lies on a walnut desk; the film never shows it
  if(wide>.5){vec2 e=max(vec2(0.)-p,p-vec2(1080.,1920.));float out_=max(e.x,e.y),d=length(max(e-vec2(-6.,-6.),0.));
   float bd=floor(p.y/470.),yy=p.y+bd*91.,w=ns(vec2(p.x*.0016+bd*7.3,yy*.011))*5.,g=.5+.5*sin((yy*.055+w*3.4+ns(vec2(p.x*.004,yy*.05))*2.2)),f=ns(vec2(p.x*.018,yy*.75))*.55+ns(vec2(p.x*.05,yy*1.9))*.45;
@@ -217,7 +218,7 @@ function glass(on){const u=mat.uniforms;u.glass.value=on?1:0;if(!on)return;const
  u.drip.value.forEach((d,i)=>o[i]?d.set(o[i][1],o[i][2],o[i][0]+.9+i*.5,70+(i*67)%130):d.set(0,0,0,0))}
 /* pictures are fetched once, before set() */
 const PIC={};async function photo(n){if(PIC[n])return;const m=new Image;m.src=BASE+'../resim/zemin/'+n+'.jpg'+Q;await m.decode();const t=new T.Texture(m);t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;PIC[n]=t}
-function set(lines,paper,opt){const P=PIC[paper];mat.uniforms.pic.value=P?1:0;if(P)mat.uniforms.ph.value=P;INK=layout(lines,{...opt,mist:paper==='bugu'});glass(INK.mist);useInk(inkMaps(INK));const c=PAPER[paper]||PAPER.lacivert,u=mat.uniforms;u.pa.value.set(...c[0]);u.pb.value.set(...c[1]);u.pf.value.set(...c[2]);sc.background.set(c[3])}
+function set(lines,paper,opt){const P=PIC[paper];mat.uniforms.pic.value=P?opt.txt?2:1:0;if(P)mat.uniforms.ph.value=P;INK=layout(lines,{...opt,mist:paper==='bugu'});glass(INK.mist);useInk(inkMaps(INK));const c=PAPER[paper]||PAPER.lacivert,u=mat.uniforms;u.pa.value.set(...c[0]);u.pb.value.set(...c[1]);u.pf.value.set(...c[2]);sc.background.set(c[3])}
 /* ---------- film: frame by frame, so a slow phone makes the same film as a fast one ---------- */
 async function music(){const b=new Uint8Array(await(await fetch(BASE+(INK.named?'muzik-isim':'muzik')+'.aac'+Q)).arrayBuffer()),o=[];for(let i=0;i+7<b.length&&b[i]===255;){const n=(b[i+3]&3)<<11|b[i+4]<<3|b[i+5]>>5;o.push(b.subarray(i+((b[i+1]&1)?7:9),i+n));i+=n}return o}
 async function pick(big){const o=[];if(big)o.push([1080,1920,'avc1.640028',55e5],[1080,1920,'avc1.4d0028',55e5]);o.push([720,1280,'avc1.64001f',32e5],[720,1280,'avc1.4d001f',32e5],[720,1280,'avc1.42e01f',32e5]);if(!window.VideoEncoder)return null;for(const[width,height,codec,bitrate]of o){const c={codec,width,height,bitrate,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported)return c}catch{}}return null}
