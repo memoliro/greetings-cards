@@ -2,7 +2,7 @@
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=21
+VER=22
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
@@ -12,6 +12,7 @@ P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video v
 ('dogum','dogum-gunu','Doğum günü','İsme özel doğum günü videosu','Adını yazın; kalem doğum günü dileğinizi altın harflerle, gözünüzün önünde yazsın.','Doğum Gününüz kutlu olsun','Doğum Günün kutlu olsun'),
 ('sunnet','sunnet','Sünnet','Sünnet tebriği: Maşallah yazılı video','Küçük beyin adıyla Maşallah yazılan, WhatsApp’tan gönderilen sünnet tebriği.','Maşallah Sünnetiniz hayırlı olsun','Maşallah, Sünnetin hayırlı olsun'),
 ('dugun','dugun','Düğün','Düğün ve nişan tebriği, çiftin adıyla','Gelin ve damadın adını yazın; kalem “Bir ömür boyu mutluluklar” dileğinizi altınla yazsın.','Bir Ömür boyu mutluluklar','Ayşe ve Ali, Bir Ömür boyu mutluluklar'),
+('davet','davetiye','Davetiye','Düğün ve nişan davetiyesi: WhatsApp için video','İsimleri, tarihi ve yeri yazın; altın kalem ya da 3B sahne davetiyenizi videoya dönüştürsün. Üyelik yok.','Düğünümüze davetlisiniz','Ayşe ve Ali, Düğünümüze davetlisiniz'),
 ('ozel','kendi-yazin','Kendi yazın','Kendi sözünüzü altın kalemle yazdırın','Üç satırlık kısa sözünüzü yazın; kamış kalem onu altın mürekkeple videoya yazsın.','Teşekkürler güzel dilekleriniz için','Teşekkürler güzel dilekleriniz için'),
 ('hat','hat-sanati','Hat sanatı','Hat sanatıyla kandil ve bayram tebriği','Günün adı talik hatla, altında Türkçesi. Kandil, Cuma ve bayramlar için.','Kadir Geceniz mübarek olsun','Hat ile Kadir, altında Kadir Geceniz mübarek olsun')]
 LALE='<svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>'
@@ -30,7 +31,7 @@ def head(t,d,path,img,alt,up):
 <link rel="manifest" href="{up}manifest.webmanifest"><link rel="icon" href="{up}resim/ikon-192.png"><link rel="apple-touch-icon" href="{up}resim/ikon-180.png">
 <link rel="stylesheet" href="{up}vendor/fonts.css"><link rel="stylesheet" href="{up}yazi/sayfa.css?v={VER}">
 '''
-ALL=P[:8]
+ALL=P[:9]
 def seg(n,o,col=False):
     return '<div class="seg">'+''.join(f'<label><input type="radio" name="{n}" value="{v}"{" checked" if i==0 else ""}><span{f' class="c-{v}"' if col else ""}>{t}</span></label>' for i,(v,t) in enumerate(o))+'</div>'
 def page(k,tab,slug,t,d,h,alt,img):
@@ -60,7 +61,8 @@ def page(k,tab,slug,t,d,h,alt,img):
     <div class="pick">
       <label id="gunl"><b id="gunb">Hangi gün?</b><select id="gun"></select></label>
       <div id="ozl" hidden><label><b>Büyük yazı</b><input id="o1" maxlength="14" value="Teşekkürler" autocomplete="off"></label><label><b>İkinci satır</b><input id="o2" maxlength="20" value="güzel" autocomplete="off"></label><label><b>Son satır</b><input id="o3" maxlength="20" value="dilekleriniz için" autocomplete="off"></label></div>
-      <label id="adl"><b>Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+      <label id="adl"><b id="adb">Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+      <div id="davl" hidden><label><b>Tarih</b><input id="tar" type="date"></label><label><b>Saat</b><input id="saat" type="time" step="300"></label><label><b>Yer</b><input id="yer" maxlength="40" placeholder="Düğün salonu" autocomplete="off" enterkeyhint="done"></label><label><b>Adres <i>(isteğe bağlı)</i></b><input id="adr" maxlength="60" placeholder="İlçe, şehir" autocomplete="off" enterkeyhint="done"></label></div>
       <fieldset id="papl"><legend>Kâğıt</legend><div class="seg look"></div></fieldset>
       <fieldset id="pall" hidden><legend>Renk</legend><div class="seg look"></div></fieldset>
       <fieldset id="sozl" hidden><legend>Hazır sözler</legend><div id="soz"></div></fieldset>
@@ -68,8 +70,8 @@ def page(k,tab,slug,t,d,h,alt,img):
         <fieldset id="hitl"><legend>Hitap</legend>{seg('hit',[('siz','Siz'),('sen','Sen')])}</fieldset>
         <fieldset id="muzl"><legend>Müzik</legend>{seg('muz',[('ney','Ney'),('yok','Müziksiz')])}</fieldset>
         <label id="yasl" hidden><b>Yaş <i>(balonlarda yazar)</i></b><input id="yas" type="number" inputmode="numeric" min="1" max="120" placeholder="30"></label>
-        <label id="froml" hidden><b>Gönderen</b><input id="kim" maxlength="24" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
-        <label id="notl" hidden><b>Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>
+        <label id="froml" hidden><b id="kimb">Gönderen</b><input id="kim" maxlength="30" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+        <label id="notl" hidden><b id="notb">Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>
       </div></div>
     </div>
     <div class="act" id="act"><div id="dots" aria-hidden="true"></div><p id="st" role="status"></p><div class="row"><button id="so" aria-expanded="false" aria-controls="sheet">Düzenle</button><button id="go"><span id="bar"></span><span id="lab">WhatsApp’tan gönder</span></button></div><div class="more" id="more"><a id="save" hidden>Videoyu indir</a><button id="lnk" hidden>Linki kopyala</button></div></div>
@@ -92,13 +94,15 @@ K3=[('dogum','dogum','Doğum günü kartınız var','Bir doğum günü kartını
 ('ramazan','bayram','Ramazan Bayramınız mübarek olsun','Bir bayram kartınız var. Açın ve şekerliğe dokunun.','Çini şekerliği, uçuşan şekerleri, dönme dolabı ve camisi olan üç boyutlu Ramazan Bayramı kartı','../../bayram-tebrigi/#ramazan-3b'),
 ('kurban','bayram','Kurban Bayramınız mübarek olsun','Bir bayram kartınız var. Açın ve koça dokunun.','Kurdeleli bir koçu, dönme dolabı ve camisi olan üç boyutlu Kurban Bayramı kartı','../../bayram-tebrigi/#kurban-3b'),
 ('dugun','dugun','Mutlu gününüz için bir kart','Size bir kart var. Açın ve yüzüklere dokunun.','Güllü kemeri, iki altın yüzüğü, güvercinleri ve gelin arabası olan üç boyutlu düğün kartı','../../dugun/#omur-3b')]
+K3.append(('davet','dugun','Düğünümüze davetlisiniz','Size bir düğün davetiyesi var. Açın ve yüzüklere dokunun.','Güllü kemeri, iki altın yüzüğü ve gelin arabası olan üç boyutlu davetiye','../../davetiye/#ddugun-3b'))
+K3.append(('davet-nisan','dugun','Nişanımıza davetlisiniz','Size bir nişan davetiyesi var. Açın ve kurdeleyi kesin.','Güllü kemeri ve kırmızı kurdeleli iki altın yüzüğü olan üç boyutlu nişan davetiyesi','../../davetiye/#dnisan-3b'))
 for k,js,t,d,alt,to in K3:
     os.makedirs(os.path.join(ROOT,'kart',k),exist_ok=True)
     h=head(t,d,f'kart/{k}/',f'kart/{k}/onizleme.jpg',alt,'../../').replace('yazi/sayfa.css','kart/motor.css')
     open(os.path.join(ROOT,'kart',k,'index.html'),'w').write(h+f'''</head><body>
 <main id="stage"><canvas id="gl" role="img" aria-label="{alt}"></canvas>
 <div id="wait">Kart hazırlanıyor…</div><div id="hello" hidden><h1 id="h-to"></h1><p id="h-from"></p></div><div id="hint" role="status" hidden></div>
-<div class="bar"><button class="btn pri" id="b-open">Kartı aç</button><button class="btn pri" id="b-act" hidden></button><button class="btn" id="b-note" hidden>Notu oku</button><button class="btn" id="b-reply" hidden>Siz de gönderin</button></div></main>
+<div class="bar"><button class="btn pri" id="b-open">Kartı aç</button><button class="btn pri" id="b-act" hidden></button><button class="btn" id="b-map" hidden>Yol tarifi</button><button class="btn" id="b-note" hidden>Notu oku</button><button class="btn" id="b-reply" hidden>Siz de gönderin</button></div></main>
 <dialog id="note" aria-label="Kartın içindeki not"><p id="n-msg"></p><p id="n-from" style="text-align:right"></p><button class="btn pri" id="n-x">Kapat</button></dialog>
 <noscript><a href="{to}">Kart hazırlayın</a></noscript>
 <script src="../../vendor/three-0.149.0.min.js"></script><script src="../{js}.js?v={VER}"></script><script src="../motor.js?v={VER}"></script>

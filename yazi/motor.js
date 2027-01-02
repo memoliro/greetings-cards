@@ -54,8 +54,9 @@ function layout(lines,opt={}){
   const tt=add(m.map(p=>[p[0],p[1]]),{sp:430,size:100,kind:3,nib:0}),N=tt.length,at=f=>{const u=f*(n-1),i=Math.min(n-2,u|0),k=u-i;return[0,1].map(z=>m[i][3][z]+(m[i+1][3][z]-m[i][3][z])*k).map(v=>v*(m[i][2]+(m[i+1][2]-m[i][2])*k))},c=P.slice(-N);for(let i=1;i<N;i++)SEG.push([tt[i],[c[i-1][1],c[i-1][2]],[c[i][1],c[i][2]],at((i-1)/(N-1)),at(i/(N-1)),null]);
   add([[cx+26,cy-4],[cx+27,cy-3],[cx+28,cy-2]],{sp:300,size:100,kind:3,nib:0});DIA.push([t-.05,t+.1,cx+27,cy-3,15]);t+=.1}
  /* two lengths, one piece of music for each: 28 s, or 33 s with a name */
+ if(opt.txt&&opt.txt.length){t+=.2;for(const e of opt.txt)for(let i=0;i<14;i++){TQ.push([t,[90+i*64.3,e.y-e.z*.3],[90+(i+1)*64.3,e.y-e.z*.3],[0,e.z*.95]]);t+=.045}}
  let E1=named?28.9:END;if(opt.mute)E1=t;E1=Math.min(E1,START+(t-START)*1.45);const k=(E1-START)/(t-START),f=v=>START+(v-START)*k;TQ.forEach(s=>s[0]=f(s[0]));SEG.forEach(s=>s[0]=f(s[0]));DIA.forEach(s=>{s[0]=f(s[0]);s[1]=f(s[1])});P.forEach(s=>s[0]=f(s[0]));
- return{SEG,DIA,path:P,end:E1,dur:opt.mute?E1+4.6:named?32.85:DUR,named,mute:!!opt.mute,OUT,TQ,nameEnd:f(nameEnd),k}}
+ return{SEG,DIA,path:P,end:E1,dur:opt.mute?E1+4.6:named?32.85:DUR,named,mute:!!opt.mute,OUT,TXT:opt.txt||[],TQ,nameEnd:f(nameEnd),k}}
 /* ---------- ink: coverage, relief and the moment each spot is written ---------- */
 const Y0=200,HH=1400;
 function inkMaps(L){const q=1.25,w=W*q|0,h=HH*q|0,c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.fillRect(0,0,w,h);x.setTransform(q,0,0,q,0,-Y0*q);x.fillStyle='#fff';x.beginPath();
@@ -63,7 +64,7 @@ function inkMaps(L){const q=1.25,w=W*q|0,h=HH*q|0,c=cv(w,h),x=c.getContext('2d',
  const dia=(X,Y,s)=>{const u=[.788,-.616],v=[.695,.719];return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[X+(u[0]*a+v[0]*b)*s,Y+(u[1]*a+v[1]*b)*s])};
  for(const[,a,b,n,m,D]of L.SEG){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,u=D||[dx/l,dy/l],e=[u[0]*.5,u[1]*.5];poly([[a[0]-n[0]-e[0],a[1]-n[1]-e[1]],[a[0]+n[0]-e[0],a[1]+n[1]-e[1]],[b[0]+m[0]+e[0],b[1]+m[1]+e[1]],[b[0]-m[0]+e[0],b[1]-m[1]+e[1]]]);
   if(D){const w=1.45,z=[-u[1]*w,u[0]*w],o=[u[0]*.9,u[1]*.9];poly([[a[0]-z[0]-o[0],a[1]-z[1]-o[1]],[a[0]+z[0]-o[0],a[1]+z[1]-o[1]],[b[0]+z[0]+o[0],b[1]+z[1]+o[1]],[b[0]-z[0]+o[0],b[1]-z[1]+o[1]]])}}
- for(const d of L.DIA)poly(dia(d[2],d[3],d[4]));x.fill('nonzero');for(const o of L.OUT){x.save();x.translate(o.x0,o.y0);x.scale(o.k,o.k);x.fill(new Path2D(o.d));x.restore()}
+ for(const d of L.DIA)poly(dia(d[2],d[3],d[4]));x.fill('nonzero');for(const o of L.OUT){x.save();x.translate(o.x0,o.y0);x.scale(o.k,o.k);x.fill(new Path2D(o.d));x.restore()}for(const e of L.TXT){x.textAlign='center';let z=e.z;do x.font=e.f.replace('$',z--);while(x.measureText(e.t).width>850&&z>18);x.fillText(e.t,540,e.y)}
  const px=x.getImageData(0,0,w,h).data,N=w*h,cov=new Float32Array(N);for(let i=0;i<N;i++)cov[i]=px[i*4]/255;
  const blur=(a,s)=>{const r=Math.ceil(s*2.6),k=[];let n=0;for(let i=-r;i<=r;i++){const v=Math.exp(-i*i/2/s/s);k.push(v);n+=v}for(let i in k)k[i]/=n;const b=new Float32Array(N),K=k.length;for(let y=0;y<h;y++)for(let X=r,o=y*w+r;X<w-r;X++,o++){let v=0;for(let j=0;j<K;j++)v+=k[j]*a[o+j-r];b[o]=v}const c2=new Float32Array(N);for(let y=r;y<h-r;y++)for(let X=0,o=y*w;X<w;X++,o++){let v=0;for(let j=0;j<K;j++)v+=k[j]*b[o+(j-r)*w];c2[o]=v}return c2};
  const b1=blur(cov,.56);for(let i=0;i<N;i++)b1[i]=Math.min(1,Math.max(0,(b1[i]-.5)*1.7+.5));
@@ -135,7 +136,7 @@ const NZ=`float hh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 vec3 bump(vec3 N,vec3 P,float h,float k){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(det)*N-k*g);}
 `;
-async function init(canvas,base,ver){BASE=base||'';Q=ver||'';const load=(u,k)=>fetch(BASE+u+Q).then(r=>{if(!r.ok)throw Error(u);return r[k]()});const[f,hats,meta,bin]=await Promise.all([load('harf.json','json'),load('hat.json','json'),load('el.json','json'),load('el.bin','arrayBuffer'),document.fonts.load('600 62px "Nunito Sans"').catch(()=>0)]);F=f;F.hat=hats;
+async function init(canvas,base,ver){BASE=base||'';Q=ver||'';const load=(u,k)=>fetch(BASE+u+Q).then(r=>{if(!r.ok)throw Error(u);return r[k]()});const[f,hats,meta,bin]=await Promise.all([load('harf.json','json'),load('hat.json','json'),load('el.json','json'),load('el.bin','arrayBuffer'),document.fonts.load('600 62px "Nunito Sans"'),document.fonts.load('50px "Yeseva One"','ağşİ'),document.fonts.load('700 48px "Nunito Sans"','ağşİ'),document.fonts.load('36px "Nunito Sans"','ağşİ').catch(()=>0)]);F=f;F.hat=hats;
  R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;if(!R.capabilities.isWebGL2||!R.extensions.has('EXT_color_buffer_float')&&!R.extensions.has('EXT_color_buffer_half_float'))throw Error('webgl');
  sc=new T.Scene();sc.background=new T.Color('#030914');cam=new T.PerspectiveCamera(32,W/H,10,9000);const V3=(...a)=>({value:new T.Vector3(...a)});
  mat=new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{ink:{value:null},tim:{value:null},bor:{value:border()},ft:{value:foot()},area:{value:new T.Vector4(0,Y0,W,HH)},px:{value:new T.Vector2(.5/W,.5/HH)},res:{value:new T.Vector2(W,H)},now:{value:0},wide:{value:0},foot:{value:0},sweep:{value:0},eye:V3(),tip:V3(),dir:V3(),lamp:V3(260,-420,620),penOn:{value:1},pa:V3(),pb:V3(),pf:V3()}});
