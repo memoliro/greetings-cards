@@ -51,7 +51,7 @@ def cards(sl,up):
     o=''
     for y in Y:
         if y['slug'] in sl:
-            s,w,h=img(y,up);o+=f'<a class="yk" href="{up}blog/{y["slug"]}/"><img src="{s}" width="{w}" height="{h}" loading="lazy" alt="{e(y["t"].split(":")[0])} için örnek tebrik"><span><small>{y["kat"]}</small><b>{e(y["t"])}</b></span></a>'
+            s,w,h=img(y,up);o+=f'<a class="yk" href="{up}blog/{y["slug"]}/"><img src="{s}" width="{w}" height="{h}" loading="lazy"{" style=object-position:50%" if y.get("quiet") else ""} alt="{e(y["t"].split(":")[0])}{"" if y.get("quiet") else " için örnek tebrik"}"><span><small>{y["kat"]}</small><b>{e(y["t"])}</b></span></a>'
     return f'<div class="yks">{o}</div>'
 def alt(slug,P,up):
     h,ps,f,rel=ALT[slug];return f'<section class="alt"><div class="ic"><h2>{h}</h2>{"".join(f"<p>{p}</p>" for p in ps)}{faq(f)}<h2>Hazır sözler ve rehberler</h2>{cards(rel,up)}</div></section>\n'+footer(P,up)
@@ -91,18 +91,21 @@ def blog(ROOT,mk):
             c,hd,rows,n=y['table'];b+=f'<h2>{c}</h2><div class="tb"><table><thead><tr>{"".join(f"<th scope=col>{x}</th>" for x in hd)}</tr></thead><tbody>{"".join(f"<tr><td>{a}</td><td>{q}</td></tr>" for a,q in rows)}</tbody></table></div><p>{n}</p>'
         for i,(q,intro,m) in enumerate(y['s']):
             b+=f'<h2 id="b{i+1}">{e(q)}</h2>'+(f'<p>{intro}</p>' if intro else '')+(f'<ul class="ms">{"".join(f"<li><span>{e(x)}</span><button>Kopyala</button></li>" for x in m)}</ul>' if m else '')
-            if i==0:
+            if i==0 and not y.get('quiet'):
                 b+=f'<p class="cta"><a class="dg" href="../../{tl}">{tt}</a><span>İsmi yazın, videosunu WhatsApp’tan gönderin. Ücretsiz.</span></p>'
-        if not (':' in y['img']):
+        if y.get('quiet'):b+='<h2>Sade bir başsağlığı resmi</h2><p>Yazacak söz bulamadığınızda bu sade resmi de gönderebilirsiniz.</p><div class="rs"><a href="../../resim/mesaj/taziye-1.jpg" download="bassagligi.jpg"><img src="../../resim/mesaj/taziye-1.jpg" width="720" height="1280" loading="lazy" alt="Koyu mavi zemin üzerine krem rengi yazıyla: Başınız sağ olsun"><span>Resmi indir</span></a></div>'
+        elif not (':' in y['img']):
             n=y['key'].replace(' mesajları','').replace(' ne zaman 2027','');N={'mirac':'Miraç Kandili','berat':'Berat Kandili','kadir':'Kadir Gecesi','cuma':'Cuma','ramazan':'Ramazan Bayramı','kurban':'Kurban Bayramı','mevlid':'Mevlid Kandili'}[y['img']]
             b+=f'<h2>Resimli {N} mesajları</h2><p>Resme dokunup indirebilir, WhatsApp durumunuza koyabilirsiniz. İsimli ve hareketli olanı için <a href="../../{tl}">aracı açın</a>.</p><div class="rs">'+''.join(f'<a href="../../resim/mesaj/{y["img"]}-{j}.jpg" download="{y["img"]}-mesaji-{j}.jpg"><img src="../../resim/mesaj/{y["img"]}-{j}.jpg" width="720" height="1280" loading="lazy" alt="{N} tebriği, {c} kâğıt üzerine altın yazı"><span>Resmi indir</span></a>' for j,c in((1,'lacivert'),(2,'bordo'),(3,'zümrüt yeşili')))+'</div>'
         b+='<h2>Sık sorulanlar</h2>'+faq(y['f'])
         rel=[x['slug'] for x in Y if x is not y and x['kat']==y['kat']];rel+=[x['slug'] for x in Y if x is not y and x['slug'] not in rel];
         fig='' if not (':' in y['img']) else f'<img class="kp" src="{im}" width="{w}" height="{h}" alt="{e(y["t"].split(":")[0])} için 3B kart örneği">'
-        body=f'<article class="ic"><nav class="iz" aria-label="Sayfa yolu"><a href="../../">Ana sayfa</a> › <a href="../">Blog</a></nav><p class="mt">{y["kat"]}, {GUN}, {okuma(y)} dk okuma</p><h1>{e(y["t"])}</h1><p class="lede">{y["lede"]}</p>{fig}{b}<h2>Bunlar da işinize yarayabilir</h2>{cards(rel[:3],"../../")}</article>'
-        P=f'blog/{y["slug"]}/';ogi=im.replace('../../','') if ':' in y['img'] else 'mirac-video/onizleme.jpg' if y['img']=='mirac' else 'resim/cuma-tebrigi-link.jpg' if y['img']=='cuma' else 'resim/bayram-tebrigi-link.jpg' if y['img'] in('ramazan','kurban') else 'resim/kandil-tebrigi-link.jpg'
+        body=f'<article class="ic"><nav class="iz" aria-label="Sayfa yolu"><a href="../../">Ana sayfa</a> › <a href="../">Blog</a></nav><p class="mt">{y["kat"]}, {GUN}, {okuma(y)} dk okuma</p><h1>{e(y["t"])}</h1><p class="lede">{y["lede"]}</p>{fig}{b}{"" if y.get("quiet") else "<h2>Bunlar da işinize yarayabilir</h2>"+cards(rel[:3],"../../")}</article>'
+        P=f'blog/{y["slug"]}/';ogi='resim/mesaj/taziye-link.jpg' if y.get('quiet') else im.replace('../../','') if ':' in y['img'] else 'mirac-video/onizleme.jpg' if y['img']=='mirac' else 'resim/cuma-tebrigi-link.jpg' if y['img']=='cuma' else 'resim/bayram-tebrigi-link.jpg' if y['img'] in('ramazan','kurban') else 'resim/kandil-tebrigi-link.jpg'
         if not os.path.exists(os.path.join(ROOT,ogi)):raise SystemExit('no picture '+ogi)
         L=ld({'@type':'BlogPosting','headline':y['t'],'description':y['d'],'datePublished':ISO,'dateModified':ISO,'inLanguage':'tr','image':SITE+ogi,'mainEntityOfPage':SITE+P,'author':{'@type':'Organization','name':'Tebrik Davet','url':SITE},'publisher':{'@type':'Organization','name':'Tebrik Davet','url':SITE}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Ana sayfa','item':SITE},{'@type':'ListItem','position':2,'name':'Blog','item':SITE+'blog/'},{'@type':'ListItem','position':3,'name':y['t']}]},faqld(y['f']))
         mk(P,y['t'],y['d'],body,ogi,y['t'].split(':')[0],L,2)
-    mk('blog/','Blog: kandil, bayram ve davetiye sözleri','Kandil, Cuma, bayram ve doğum günü için hazır mesajlar; düğün ve sünnet davetiye sözleri; 2027 dinî günler takvimi.',f'<div class="ic gn"><nav class="iz" aria-label="Sayfa yolu"><a href="../">Ana sayfa</a> › Blog</nav><h1>Hazır sözler ve rehberler</h1><p class="lede">Ne yazacağınızı bulamadığınızda: kopyalamaya hazır mesajlar, davetiye sözleri ve yılın özel günleri.</p>{cards([y["slug"] for y in Y],"../")}</div>','mirac-video/onizleme.jpg','Altın kalemle yazılan Miraç Kandili tebriği','',1)
+        if y.get('quiet'):
+            f=os.path.join(ROOT,P,'index.html');h=open(f).read();h=h.replace('<canvas id="sky" aria-hidden="true"></canvas>\n','');h=re.sub(r'<script src="[^"]*gok\.js[^"]*"></script>','',h);open(f,'w').write(h)  # no gold dust here
+    mk('blog/','Blog: kandil, bayram ve davetiye sözleri','Kandil, Cuma, bayram ve doğum günü için hazır mesajlar; düğün ve sünnet davetiye sözleri; taziye; 2027 dinî günler takvimi.',f'<div class="ic gn"><nav class="iz" aria-label="Sayfa yolu"><a href="../">Ana sayfa</a> › Blog</nav><h1>Hazır sözler ve rehberler</h1><p class="lede">Ne yazacağınızı bulamadığınızda: kopyalamaya hazır mesajlar, davetiye sözleri ve yılın özel günleri.</p>{cards([y["slug"] for y in Y],"../")}</div>','mirac-video/onizleme.jpg','Altın kalemle yazılan Miraç Kandili tebriği','',1)
     return ['blog/']+[f'blog/{y["slug"]}/' for y in Y]

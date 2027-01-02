@@ -110,6 +110,15 @@ Built 2 Jan 2027 with the JSM house rule: build the pool from real evidence, gro
 
 - **hat yazısı**: hat yazısı ile ismini yaz, hat yazısı örnekleri, hat yazısı yazma online
 
+### G15 Taziye (/blog/taziye-mesajlari/), collected later on 2 Jan 2027
+
+- **taziye mesajları**: kısa, dini, örnekleri, nasıl yazılır, cevap, teşekkür mesajı, toplu cevap
+- **başınız sağ olsun**: ne cevap verilir, denildiğinde ne denir, nasıl yazılır, ayrı mı yazılır
+- **başsağlığı mesajları**: toplu cevap, dini, kısa, örnekleri
+- **vefat mesajı**: örneği, kısa, dini (the "inna lillahi" phrase waits for a qualified check, like every ayet)
+
+Keep this page quiet: no greeting button, no confetti cards, never list it beside celebrations.
+
 ## Ledger: first spend (primary phrase of each page)
 
 | Phrase | Page | Placement | Date |
@@ -140,6 +149,7 @@ Built 2 Jan 2027 with the JSM house rule: build the pool from real evidence, gro
 | 23 nisan mesajları | /blog/23-nisan-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
 | geçmiş olsun mesajı | /blog/gecmis-olsun-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
 | yeni doğan bebek tebrik mesajları | /blog/yeni-dogan-bebek-tebrik-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
+| taziye mesajları | /blog/taziye-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
 
 ## Next, in this order
 
