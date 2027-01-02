@@ -19,7 +19,7 @@ window.SAHNE={id:'dogum',home:'../../dogum-gunu/',keys:['dogumgunu','nice'],file
   gece:{table:'#1b3a73',ink:'#0b1c3e',cover:'#0d2148',wall:'#16326a',dot:'#b08d3e',floor:'#f8f0de',cake:'#20407f',pipe:'#efc35c',pipe2:'#fff4d6',word:'#ffd982',fruit:'#f4ead2',foil:'#f0bd4c',bal:['#2b529c','#f0bd4c','#f7ecd2'],bow:'#efc35c',gift:'#20407f',plate:'#f3e6c8',candle:'#efc35c',conf:['#f0bd4c','#fff1c4','#6f93d6','#ffffff'],dusk:'#0e2450'}},
  note:s=>s.sen?'Yeni yaşın sana sağlık, mutluluk ve güzel günler getirsin. İyi ki varsın.':'Yeni yaşınız size sağlık, mutluluk ve güzel günler getirsin. İyi ki varsınız.',
  alt:s=>'Üç boyutlu açılır doğum günü kartı'+(s.to?', '+s.to+' için':'')+(s.from?', gönderen '+s.from:'')+'. Krema süslü kalp pasta, yanan mumlar, '+(s.yas?s.yas+' rakamı şeklinde balonlar':'kalp balonlar')+' ve şapkalı bir kedi. '+big(s).join(' ')+'.',
- floor(x,w,h,k){x.globalAlpha=.7;dots(x,w,h*.68,k.pal.dot,86,13);x.globalAlpha=1},
+ floor(x,w,h,k){x.globalAlpha=.7;dots(x,w,h*(k.world.rec&&!k.st.from?1:.68),k.pal.dot,86,13);x.globalAlpha=1},
  wall(x,w,h,k){const p=k.pal;x.fillStyle=p.wall;x.fillRect(0,0,w,h);x.globalAlpha=p.cover==='#0d2148'?.55:1;dots(x,w,h,p.dot,62,7);x.globalAlpha=1;
   /* scalloped garland along the top */
   for(const[y,r,c]of[[0,58,p.bow],[0,40,p.pipe2]])for(let i=-1;i<w/102+1;i++){x.fillStyle=c;x.beginPath();x.arc(i*102+51,y,r,0,Math.PI);x.fill()}},

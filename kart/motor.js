@@ -49,6 +49,7 @@ function burst(x,y,z,n,o={}){if(still)return;const c=new T.Color();for(let i=0;i
 const kit={T,W,D,TAU,st,world,still,cv,tex,M,shine,mesh,grp,cutout,pop,wob,pillow,halo,cat,burst,fit,lines,rnd,say,get S(){return S},get pal(){return pal},get conf(){return conf},ui:()=>ui()};
 /* ---- paper ---- */
 function paintFloor(x,w,h){x.fillStyle=pal.floor;x.fillRect(0,0,w,h);A.floor(x,w,h,kit);
+ if(world.rec&&!st.from)return;
  const X=90,Y=h*.7,H=h*.27;x.fillStyle='#fff';x.fillRect(50,Y-18,w-100,H+10);x.strokeStyle=pal.cover;x.lineWidth=7;x.strokeRect(50,Y-18,w-100,H+10);x.fillStyle=pal.ink;
  if(world.rec){x.textAlign='center';fit(x,st.from,'$px Merienda',150,w*.7);x.fillText(st.from,w/2,Y+H*.62);return}
  const MW=w-180,fr=st.from;let z=66,ls;do{x.font=z+'px Merienda';ls=lines(x,st.msg,MW);z-=3}while((ls.length+(fr?1.1:0))*(z+3)*1.22>H-20&&z>24);z+=3;
