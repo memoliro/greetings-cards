@@ -2,7 +2,7 @@
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=18
+VER=19
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
@@ -90,7 +90,8 @@ open(os.path.join(ROOT,'index.html'),'w').write(page(None,'kalem','','Tebrik Dav
 # 3D cards: one page per scene; this is also the address a card link opens
 K3=[('dogum','dogum','Doğum günü kartınız var','Bir doğum günü kartınız var. Açın ve mumları üfleyin.','Krema süslü kalp pastası, mumları ve balonları olan üç boyutlu doğum günü kartı','../../dogum-gunu/#dogumgunu-3b'),
 ('ramazan','bayram','Ramazan Bayramınız mübarek olsun','Bir bayram kartınız var. Açın ve şekerliğe dokunun.','Çini şekerliği, uçuşan şekerleri, dönme dolabı ve camisi olan üç boyutlu Ramazan Bayramı kartı','../../bayram-tebrigi/#ramazan-3b'),
-('kurban','bayram','Kurban Bayramınız mübarek olsun','Bir bayram kartınız var. Açın ve koça dokunun.','Kurdeleli bir koçu, dönme dolabı ve camisi olan üç boyutlu Kurban Bayramı kartı','../../bayram-tebrigi/#kurban-3b')]
+('kurban','bayram','Kurban Bayramınız mübarek olsun','Bir bayram kartınız var. Açın ve koça dokunun.','Kurdeleli bir koçu, dönme dolabı ve camisi olan üç boyutlu Kurban Bayramı kartı','../../bayram-tebrigi/#kurban-3b'),
+('dugun','dugun','Mutlu gününüz için bir kart','Size bir kart var. Açın ve yüzüklere dokunun.','Güllü kemeri, iki altın yüzüğü, güvercinleri ve gelin arabası olan üç boyutlu düğün kartı','../../dugun/#omur-3b')]
 for k,js,t,d,alt,to in K3:
     os.makedirs(os.path.join(ROOT,'kart',k),exist_ok=True)
     h=head(t,d,f'kart/{k}/',f'kart/{k}/onizleme.jpg',alt,'../../').replace('yazi/sayfa.css','kart/motor.css')
