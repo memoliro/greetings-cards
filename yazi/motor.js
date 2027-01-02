@@ -119,6 +119,7 @@ float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h1(i)
 float fb(vec2 q){return ns(q)*.5+ns(q*2.1)*.25+ns(q*4.3)*.125+ns(q*8.7)*.0625;}
 // what a polished gold surface would mirror: a dark room with a warm window and a lamp
 vec3 room(vec3 r){float a=r.y*.5+.5;vec3 c=mix(vec3(.10,.045,.008),vec3(.78,.44,.10),smoothstep(.12,.75,a));c+=vec3(1.,.80,.42)*smoothstep(.10,.0,abs(r.x*.8+r.y*.5-.22+sweep))*.75;c+=vec3(1.,.72,.30)*pow(max(0.,dot(normalize(r),normalize(vec3(-.35,.62,.7)))),22.)*1.3;return c;}
+#if SCENE==1
 vec3 far(vec2 u){vec3 c=vec3(0.);for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){float w=(i==0?2.:1.)*(j==0?2.:1.);c+=texture2D(vb,u+vec2(float(i),float(j))*vpx*1.1).rgb*w;}return c/16.;}
 float wet(vec2 q){float m=0.;vec2 u=(q-area.xy)/area.zw;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)m=smoothstep(-.01,.03,now-texture2D(tim,u).r)*smoothstep(.15,.85,texture2D(ink,u).r);
  for(int i=0;i<6;i++){vec4 d=drip[i];float a=now-d.z;if(a<=0.||d.w<=0.)continue;float l=d.w*(1.-exp(-a*.5))*(.9+.1*sin(a*2.3+d.x)),y=q.y-d.y,x=q.x-d.x-5.*sin(y*.031+d.x)-2.*sin(y*.09);float h=clamp(y,0.,l),r=mix(2.6,4.6,h/max(l,1.))+3.*exp(-pow((y-l)/9.,2.));m=max(m,1.-smoothstep(r-1.2,r+1.2,length(vec2(x,y-h))));}
@@ -139,6 +140,8 @@ vec3 window_(){vec2 q=p,o=q+(eye.xy-vec2(540.,-960.))*vec2(.05,-.05),u=(o-vbox.x
  // water pushed to the edge of the finger's path: bright below, dark above
  float ed=clamp(length(vec2(cx,cy)),0.,1.)*st;col+=vec3(.75,.82,.95)*ed*clamp(.25-cy*.55-cx*.3,0.,1.)*.45;col*=1.-.38*ed*clamp(cy+cx*.4,0.,1.);
  return col;}
+#endif
+#if SCENE==2
 /* wet sand or fresh snow with a finger's path pressed into it */
 vec2 mark(vec2 q){vec2 m=vec2(0.),u=(q-area.xy)/area.zw;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.)m=texture2D(ink,u).rg*smoothstep(-.03,.2,now-texture2D(tim,u).r);
  vec2 f=(q-vec2(540.,1690.))/vec2(440.,55.)+.5;if(f.x>0.&&f.x<1.&&f.y>0.&&f.y<1.){float t=texture2D(ft,vec2(f.x,1.-f.y)).r*foot;m+=vec2(t,-.55*t);}return m;}
@@ -165,9 +168,13 @@ vec3 ground_(){vec2 q=p;const float e=1.6;vec2 m=mark(q);float h=land(q,m.y),hx=
   vec2 c=floor(q/7.);float r=h1(c);vec2 o=fract(q/7.)-.5-(vec2(h1(c+3.),h1(c+8.))-.5)*.6;col+=vec3(1.,.97,.92)*step(.965,r)*smoothstep(.22,.0,length(o))*(.25+.75*pow(.5+.5*sin(now*1.7+r*900.),4.))*(.35+nl);
   for(int i=0;i<3;i++){float z=float(i),s=150.+z*90.;vec2 w=q+vec2(38.*sin(now*.5+z*2.+q.y*.004),-now*(70.+z*46.)),ci=floor(w/s),f=fract(w/s)-.5-(vec2(h1(ci+z*7.),h1(ci+z*13.+2.))-.5)*.7;float R=(.018+.02*h1(ci+5.+z));col=mix(col,vec3(1.),step(.45,h1(ci+z*3.+1.))*smoothstep(R,R*.25,length(f))*(.75-.18*z));}}
  return col;}
+#endif
 void main(){
- if(dig>.5){vec3 col=ground_();vec2 vv=(gl_FragCoord.xy/res-.5)*mix(1.,.8,wide);col*=1.-.5*dot(vv,vv);col=col/(1.+col*.22);gl_FragColor=vec4(pow(max(col,0.),vec3(1./2.2))+(h1(gl_FragCoord.xy+now)-.5)/200.,1.);return;}
- if(glass>.5){vec3 col=window_();vec2 vv=(gl_FragCoord.xy/res-.5)*mix(1.,.8,wide);col*=1.-.45*dot(vv,vv);gl_FragColor=vec4(pow(max(col,0.),vec3(1./2.2))+(h1(gl_FragCoord.xy+now)-.5)/200.,1.);return;}
+#if SCENE==2
+ {vec3 col=ground_();vec2 vv=(gl_FragCoord.xy/res-.5)*mix(1.,.8,wide);col*=1.-.5*dot(vv,vv);col=col/(1.+col*.22);gl_FragColor=vec4(pow(max(col,0.),vec3(1./2.2))+(h1(gl_FragCoord.xy+now)-.5)/200.,1.);return;}
+#elif SCENE==1
+ {vec3 col=window_();vec2 vv=(gl_FragCoord.xy/res-.5)*mix(1.,.8,wide);col*=1.-.45*dot(vv,vv);gl_FragColor=vec4(pow(max(col,0.),vec3(1./2.2))+(h1(gl_FragCoord.xy+now)-.5)/200.,1.);return;}
+#else
  vec2 q=p;vec3 V=normalize(eye-vec3(p.x,-p.y,0.));
  float gr=fb(q*.06)*.6+ns(q*vec2(.9,.12))*.2+ns(q*vec2(.14,1.1))*.2,fine=h1(floor(q*1.6));
  vec3 paper=mix(pa,pb,gr)*(.95+.1*fine);
@@ -206,7 +213,9 @@ void main(){
   col=mix(col,c*mix(1.,li*.75,.55)*(1.-sh*.75),on);}
  {vec2 f=(p-vec2(540.,1690.))/vec2(440.,55.)+.5;if(f.x>0.&&f.x<1.&&f.y>0.&&f.y<1.)col=mix(col,vec3(.93,.70,.33),texture2D(ft,vec2(f.x,1.-f.y)).r*foot);}
  vec2 vv=(gl_FragCoord.xy/res-.5)*mix(1.,.8,wide);col*=1.-.55*dot(vv,vv)*1.3;
- col=col/(1.+col*.18);gl_FragColor=vec4(pow(max(col,0.),vec3(1./2.2))+(h1(gl_FragCoord.xy+now)-.5)/200.,1.);}`;
+ col=col/(1.+col*.18);gl_FragColor=vec4(pow(max(col,0.),vec3(1./2.2))+(h1(gl_FragCoord.xy+now)-.5)/200.,1.);
+#endif
+}`;
 const NZ=`float hh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 vec3 bump(vec3 N,vec3 P,float h,float k){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(det)*N-k*g);}
@@ -214,7 +223,7 @@ vec3 bump(vec3 N,vec3 P,float h,float k){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,
 async function init(canvas,base,ver){BASE=base||'';Q=ver||'';const load=(u,k)=>fetch(BASE+u+Q).then(r=>{if(!r.ok)throw Error(u);return r[k]()});const[f,hats,meta,bin]=await Promise.all([load('harf.json','json'),load('hat.json','json'),load('el.json','json'),load('el.bin','arrayBuffer'),document.fonts.load('600 62px "Nunito Sans"'),document.fonts.load('50px "Yeseva One"','ağşİ'),document.fonts.load('700 48px "Nunito Sans"','ağşİ'),document.fonts.load('36px "Nunito Sans"','ağşİ').catch(()=>0)]);F=f;F.hat=hats;
  R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;if(!R.capabilities.isWebGL2||!R.extensions.has('EXT_color_buffer_float')&&!R.extensions.has('EXT_color_buffer_half_float'))throw Error('webgl');
  sc=new T.Scene();sc.background=new T.Color('#030914');cam=new T.PerspectiveCamera(32,W/H,10,9000);const V3=(...a)=>({value:new T.Vector3(...a)});
- mat=new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{ink:{value:null},tim:{value:null},bor:{value:border()},ft:{value:foot()},area:{value:new T.Vector4(0,Y0,W,HH)},px:{value:new T.Vector2(.5/W,.5/HH)},res:{value:new T.Vector2(W,H)},now:{value:0},wide:{value:0},foot:{value:0},sweep:{value:0},eye:V3(),tip:V3(),dir:V3(),lamp:V3(260,-420,620),penOn:{value:1},glass:{value:0},dig:{value:0},pic:{value:0},sade:{value:0},ph:{value:null},va:{value:null},vb:{value:null},vbox:{value:new T.Vector4()},vpx:{value:new T.Vector2()},drip:{value:Array.from({length:6},()=>new T.Vector4())},pa:V3(),pb:V3(),pf:V3()}});
+ mat=new T.ShaderMaterial({defines:{SCENE:0},vertexShader:VS,fragmentShader:FS,uniforms:{ink:{value:null},tim:{value:null},bor:{value:border()},ft:{value:foot()},area:{value:new T.Vector4(0,Y0,W,HH)},px:{value:new T.Vector2(.5/W,.5/HH)},res:{value:new T.Vector2(W,H)},now:{value:0},wide:{value:0},foot:{value:0},sweep:{value:0},eye:V3(),tip:V3(),dir:V3(),lamp:V3(260,-420,620),penOn:{value:1},glass:{value:0},dig:{value:0},pic:{value:0},sade:{value:0},ph:{value:null},va:{value:null},vb:{value:null},vbox:{value:new T.Vector4()},vpx:{value:new T.Vector2()},drip:{value:Array.from({length:6},()=>new T.Vector4())},pa:V3(),pb:V3(),pf:V3()}});
  const g=new T.PlaneGeometry(7600,4200);g.translate(540,-960,0);sc.add(new T.Mesh(g,mat));
  pen=new T.Group();sc.add(pen);const c=cv(256,1024),x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,1024);gr.addColorStop(0,'#1f0d06');gr.addColorStop(.5,'#3a190b');gr.addColorStop(1,'#5a2a12');x.fillStyle=gr;x.fillRect(0,0,256,1024);for(let i=0;i<420;i++){x.fillStyle=Math.random()<.5?'rgba(40,15,4,.16)':'rgba(255,200,130,.10)';x.fillRect(Math.random()*256,Math.random()*1024,1+Math.random()*2,80+Math.random()*400)}
  const tt=new T.CanvasTexture(c);tt.encoding=T.sRGBEncoding;const wood=new T.MeshPhysicalMaterial({map:tt,roughness:.42,clearcoat:.5,clearcoatRoughness:.3}),cut=new T.MeshStandardMaterial({color:'#7d4a20',roughness:.6}),au=new T.MeshStandardMaterial({color:'#ffc24d',roughness:.22,metalness:.6,emissive:'#7a4200',emissiveIntensity:.45});
@@ -254,13 +263,17 @@ function glass(on){const u=mat.uniforms;u.glass.value=on?1:0;if(!on)return;const
  u.drip.value.forEach((d,i)=>o[i]?d.set(o[i][1],o[i][2],o[i][0]+.9+i*.5,70+(i*67)%130):d.set(0,0,0,0))}
 /* pictures are fetched once, before set() */
 const PIC={};async function photo(n){if(PIC[n])return;const m=new Image;m.src=BASE+'../resim/zemin/'+n+'.jpg'+Q;await m.decode();const t=new T.Texture(m);t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;PIC[n]=t}
-function set(lines,paper,opt){const P=PIC[paper];mat.uniforms.pic.value=P?opt.txt?2:1:0;mat.uniforms.sade.value=opt.sade?1:0;if(P)mat.uniforms.ph.value=P;INK=layout(lines,{...opt,mist:/^(bugu|kum|kar)$/.test(paper),buhar:paper==='bugu',dig:paper==='kum'?1:paper==='kar'?2:0});mat.uniforms.dig.value=INK.dig;glass(INK.buhar);useInk(inkMaps(INK));const c=PAPER[paper]||PAPER.lacivert,u=mat.uniforms;u.pa.value.set(...c[0]);u.pb.value.set(...c[1]);u.pf.value.set(...c[2]);sc.background.set(c[3])}
+function set(lines,paper,opt){const P=PIC[paper];mat.uniforms.pic.value=P?opt.txt?2:1:0;mat.uniforms.sade.value=opt.sade?1:0;if(P)mat.uniforms.ph.value=P;INK=layout(lines,{...opt,mist:/^(bugu|kum|kar)$/.test(paper),buhar:paper==='bugu',dig:paper==='kum'?1:paper==='kar'?2:0});mat.uniforms.dig.value=INK.dig;{const k=INK.dig?2:INK.buhar?1:0;if(mat.defines.SCENE!==k){mat.defines.SCENE=k;mat.needsUpdate=true}}glass(INK.buhar);useInk(inkMaps(INK));const c=PAPER[paper]||PAPER.lacivert,u=mat.uniforms;u.pa.value.set(...c[0]);u.pb.value.set(...c[1]);u.pf.value.set(...c[2]);sc.background.set(c[3])}
 /* ---------- film: frame by frame, so a slow phone makes the same film as a fast one ---------- */
 async function music(){const b=new Uint8Array(await(await fetch(BASE+(INK.named?'muzik-isim':'muzik')+'.aac'+Q)).arrayBuffer()),o=[];for(let i=0;i+7<b.length&&b[i]===255;){const n=(b[i+3]&3)<<11|b[i+4]<<3|b[i+5]>>5;o.push(b.subarray(i+((b[i+1]&1)?7:9),i+n));i+=n}return o}
-async function pick(big){const o=[];if(big)o.push([1080,1920,'avc1.640028',55e5],[1080,1920,'avc1.4d0028',55e5]);o.push([720,1280,'avc1.64001f',32e5],[720,1280,'avc1.4d001f',32e5],[720,1280,'avc1.42e01f',32e5]);if(!window.VideoEncoder)return null;for(const[width,height,codec,bitrate]of o){const c={codec,width,height,bitrate,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported)return c}catch{}}return null}
-async function film({big,progress,stop}){const c=await pick(big);if(!c)throw Error('codec');const au=INK.mute?null:await music(),M=window.Mp4Muxer,target=new M.ArrayBufferTarget(),mx=new M.Muxer({target,fastStart:'in-memory',video:{codec:'avc',width:c.width,height:c.height,frameRate:FPS},...(au?{audio:{codec:'aac',numberOfChannels:2,sampleRate:44100}}:{})});let bad=null;const v=new VideoEncoder({output:(k,m)=>mx.addVideoChunk(k,m),error:e=>bad=e});v.configure(c);const LEN=INK.dur,N=Math.round(LEN*FPS),ow=sw,oh=sh;size(c.width,c.height);
- try{for(let i=0;i<N;i++){if(bad)throw bad;if(stop&&stop())throw Error('stop');draw(i/FPS);const f=new VideoFrame(R.domElement,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});v.encode(f,{keyFrame:i%60===0});f.close();while(v.encodeQueueSize>3)await new Promise(r=>setTimeout(r,2));if(i%3===0){progress&&progress(i/N);await new Promise(r=>{const m=new MessageChannel;m.port1.onmessage=()=>r();m.port2.postMessage(0)})}}
-  await v.flush();const d=1024/44100*1e6;if(au)au.forEach((a,i)=>{const t=i*d;if(t<LEN*1e6)mx.addAudioChunkRaw(a,'key',Math.round(t),Math.round(d),i?undefined:{decoderConfig:{codec:'mp4a.40.2',numberOfChannels:2,sampleRate:44100,description:new Uint8Array([0x12,0x10])}})});mx.finalize();progress&&progress(1);return new Blob([target.buffer],{type:'video/mp4'})}finally{if(v.state!=='closed')v.close();size(ow,oh)}}
+async function pick(big,skip=0){const o=[];if(big)o.push([1080,1920,'avc1.640028',55e5],[1080,1920,'avc1.4d0028',55e5]);o.push([720,1280,'avc1.64001f',32e5],[720,1280,'avc1.4d001f',32e5],[720,1280,'avc1.42e01f',32e5],[720,1280,'avc1.42e020',28e5]);if(!window.VideoEncoder)return null;for(const[width,height,codec,bitrate]of o){const c={codec,width,height,bitrate,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported&&!skip--)return c}catch{}}return null}
+async function film(o){let err;for(let k=0;k<3;k++)try{return await film1(o,k)}catch(e){if(e.message==='stop')throw e;if(e.message==='codec')throw err||e;err=e;console.error('film',k,e)}throw err}
+const late=(p,s,n)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Error(n)),s*1000))]);
+async function film1({big,progress,stop},skip){const c=await late(pick(big,skip),8,'codec yok');if(!c)throw Error('codec');const au=INK.mute?null:await music(),M=window.Mp4Muxer,target=new M.ArrayBufferTarget(),mx=new M.Muxer({target,fastStart:'in-memory',video:{codec:'avc',width:c.width,height:c.height,frameRate:FPS},...(au?{audio:{codec:'aac',numberOfChannels:2,sampleRate:44100}}:{})});let bad=null;const v=new VideoEncoder({output:(k,m)=>mx.addVideoChunk(k,m),error:e=>bad=e});v.configure(c);const LEN=INK.dur,N=Math.round(LEN*FPS),ow=sw,oh=sh;size(c.width,c.height);
+ try{for(let i=0;i<N;i++){if(bad)throw bad;if(stop&&stop())throw Error('stop');draw(i/FPS);const f=new VideoFrame(R.domElement,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});v.encode(f,{keyFrame:i%60===0});f.close();{const t0=performance.now();while(v.encodeQueueSize>3){if(bad)throw bad;if(stop&&stop())throw Error('stop');if(performance.now()-t0>7000)throw Error('video '+i);await new Promise(r=>setTimeout(r,2))}}if(i%3===0){progress&&progress(i/N);await new Promise(r=>{const m=new MessageChannel;m.port1.onmessage=()=>r();m.port2.postMessage(0)})}}
+  await late(v.flush(),20,'video son');if(bad)throw bad;const d=1024/44100*1e6;if(au)au.forEach((a,i)=>{const t=i*d;if(t<LEN*1e6)mx.addAudioChunkRaw(a,'key',Math.round(t),Math.round(d),i?undefined:{decoderConfig:{codec:'mp4a.40.2',numberOfChannels:2,sampleRate:44100,description:new Uint8Array([0x12,0x10])}})});mx.finalize();progress&&progress(1);return new Blob([target.buffer],{type:'video/mp4'})}finally{if(v.state!=='closed')v.close();size(ow,oh)}}
 const clean=s=>{s=s.replace(/[’‘`´]/g,"'").replace(/[–—]/g,'-').replace(/[âÂ]/g,'a').replace(/[îÎ]/g,'i').replace(/[ûÛ]/g,'u');return[...s].filter(c=>F.g[c]).join('').replace(/\s+/g,' ').trim().replace(/^[^\p{L}\d]+$/u,'')};
-window.Yazi={photo,clean,init,set,draw,size,film,DUR,END,get ink(){return INK}};
+/* null when the drawing program runs, else why not */
+function check(){const g=R.getContext();if(g.isContextLost())return'gl kayip';for(const p of R.info.programs)if(p.diagnostics&&!p.diagnostics.runnable)return'gl '+String(p.diagnostics.fragmentShader.log||p.diagnostics.programLog).slice(0,120);return null}
+window.Yazi={check,photo,clean,init,set,draw,size,film,DUR,END,get ink(){return INK}};
 })();
