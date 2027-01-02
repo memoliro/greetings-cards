@@ -1,9 +1,14 @@
-/* Google Analytics. Card links carry names after the #, so Google is only ever given the page address without it.
-   Not counted: the card inside the tool (?g) and copies of the site on other addresses. Ads features are off. */
-(()=>{if(!/(^|\.)(tebrikdavet\.com|jsm-tools\.com)$/.test(location.hostname)||/[?&]g\b/.test(location.search))return;
-const ID='G-532Y3XYMSJ',page=()=>location.origin+location.pathname;
-window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-gtag('set',{page_location:page(),page_referrer:document.referrer.split(/[?#]/)[0],allow_google_signals:false,allow_ad_personalization_signals:false});
-gtag('js',new Date());gtag('config',ID,{page_location:page()});
-const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s)})();
+/* Google Analytics, only after the visitor says yes (the JSM family rule; the choice is kept as jsm-consent).
+   Card links carry names after the #, so Google is only ever given the address without it.
+   Never on: the card inside the tool (?g), copies on other addresses. Card pages never ask; they count only if the person already agreed. */
+(()=>{const ID='G-532Y3XYMSJ',K='jsm-consent',live=/(^|\.)(tebrikdavet\.com|jsm-tools\.com)$/.test(location.hostname),base=document.currentScript.src.replace(/olcum\.js.*/,'');if(/[?&]g\b/.test(location.search)||window.top!==window)return;
+const get=()=>{try{return localStorage.getItem(K)}catch{return'x'}},page=()=>location.origin+location.pathname;let on=0;
+function go(){if(on||!live||get()!=='yes')return;on=1;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('set',{page_location:page(),page_referrer:document.referrer.split(/[?#]/)[0],allow_google_signals:false,allow_ad_personalization_signals:false});gtag('js',new Date());gtag('config',ID,{page_location:page()});
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s)}
+function drop(){const h=location.hostname;document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(/^_ga/.test(n))['',h,'.'+h,'.'+h.split('.').slice(-2).join('.')].forEach(d=>document.cookie=n+'=; Max-Age=0; path=/'+(d?'; domain='+d:''))})}
+function ask(){if(document.getElementById('cerez'))return;const d=document.createElement('div');d.id='cerez';d.setAttribute('role','region');d.setAttribute('aria-label','Çerez bildirimi');
+d.innerHTML='<style>#cerez{position:fixed;z-index:9;left:16px;bottom:16px;width:min(390px,calc(100% - 24px));box-sizing:border-box;padding:14px 16px;border-radius:14px;background:#f6efe0;color:#1b2540;font:600 15px/1.4 "Nunito Sans",system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)}#cerez p{margin:0 0 10px}#cerez a{color:#173a86}#cerez div{display:flex;gap:8px}#cerez button{flex:1;min-height:44px;border:2px solid #173a86;border-radius:10px;background:transparent;color:#173a86;font:inherit;font-weight:700;cursor:pointer}@media(max-width:959px){#cerez{left:12px;bottom:auto;top:calc(66px + env(safe-area-inset-top))}}</style><p>Siteyi geliştirmek için ziyaretleri Google Analytics ile sayıyoruz, ama yalnızca siz kabul ederseniz. Yazdığınız isimler gönderilmez. <a href="'+base+'gizlilik/">Gizlilik</a></p><div><button value="yes">Tamam</button><button value="no">Hayır, teşekkürler</button></div>';
+d.onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem(K,b.value)}catch{}d.remove();b.value==='yes'?go():drop()};document.body.append(d)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-cerez]')){e.preventDefault();ask()}});
+go();if(get()===null&&!/^\/(kart|kandil)\//.test(location.pathname))addEventListener('load',()=>setTimeout(ask,2500))})();

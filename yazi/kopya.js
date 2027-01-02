@@ -1,0 +1,2 @@
+/* copy buttons on the message lists */
+document.addEventListener('click',async e=>{const b=e.target.closest('.ms button');if(!b)return;const n=b.previousElementSibling;try{await navigator.clipboard.writeText(n.textContent)}catch{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch{b.textContent='Seçildi';return}}b.textContent='Kopyalandı';setTimeout(()=>b.textContent='Kopyala',1800)});

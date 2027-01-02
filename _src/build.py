@@ -1,28 +1,30 @@
 #!/usr/bin/env python3
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
-import os
-VER=27
+import os,sys
+sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import site_ek as X
+VER=28
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
-P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
-('cuma','cuma-tebrigi','Cuma','Hayırlı Cumalar videosu ve 3B Cuma kartı','Sevdiğinizin adıyla Cuma tebriği: altın kalemle yazılan video ya da mahyası yanan 3B kart.','Cumanız mübarek olsun','Cumanız mübarek olsun'),
-('dini','bayram-tebrigi','Dinî bayram','Ramazan ve Kurban Bayramı tebrik videosu','Ramazan veya Kurban Bayramı tebriğiniz, sevdiğinizin adıyla, elle yazılır gibi altın harflerle videoya dönüşsün.','Ramazan Bayramınız mübarek olsun','Ramazan Bayramınız mübarek olsun'),
-('milli','milli-bayram','Millî bayram','23 Nisan, 19 Mayıs, 30 Ağustos ve 29 Ekim kutlaması','Millî bayramlar için altın kalemle yazılan kutlama videosu. Günü seçin, adı ekleyin, gönderin.','Cumhuriyet Bayramınız kutlu olsun','Cumhuriyet Bayramınız kutlu olsun'),
-('dogum','dogum-gunu','Doğum günü','İsme özel doğum günü videosu','Adını yazın; kalem doğum günü dileğinizi altın harflerle, gözünüzün önünde yazsın.','Doğum Gününüz kutlu olsun','Doğum Günün kutlu olsun'),
-('sunnet','sunnet','Sünnet','Sünnet tebriği: Maşallah yazılı video','Küçük beyin adıyla Maşallah yazılan, WhatsApp’tan gönderilen sünnet tebriği.','Maşallah Sünnetiniz hayırlı olsun','Maşallah, Sünnetin hayırlı olsun'),
-('dugun','dugun','Düğün','Düğün ve nişan tebriği, çiftin adıyla','Gelin ve damadın adını yazın; kalem “Bir ömür boyu mutluluklar” dileğinizi altınla yazsın.','Bir Ömür boyu mutluluklar','Ayşe ve Ali, Bir Ömür boyu mutluluklar'),
-('davet','davetiye','Davetiye','Düğün, nişan ve sünnet davetiyesi: WhatsApp videosu','İsimleri, tarihi ve yeri yazın; altın kalem ya da 3B sahne davetiyenizi videoya dönüştürsün. Üyelik yok.','Düğünümüze davetlisiniz','Ayşe ve Ali, Düğünümüze davetlisiniz'),
-('ozel','kendi-yazin','Kendi yazın','Kendi sözünüzle tebrik: altın kalem veya 3B hediye kutusu','Teşekkür, yeni bebek, mezuniyet, geçmiş olsun: sözünüzü yazın; altın kalem ya da 3B hediye kutusu videoya dönüştürsün.','Teşekkürler güzel dilekleriniz için','Teşekkürler güzel dilekleriniz için'),
-('hat','hat-sanati','Hat sanatı','Hat sanatıyla kandil ve bayram tebriği','Günün adı talik hatla, altında Türkçesi. Kandil, Cuma ve bayramlar için.','Kadir Geceniz mübarek olsun','Hat ile Kadir, altında Kadir Geceniz mübarek olsun')]
+P=[('kandil', 'kandil-tebrigi', 'Kandil', 'Kandil Mesajı Hazırla: Altın Yazılı Video ve 3B Kart', 'Miraç, Berat, Kadir, Mevlid ve Regaip için kandil mesajınızı isimle videoya dönüştürün. Ney sesli video ya da mahyalı 3B kart, ücretsiz.', 'Miraç Kandiliniz mübarek olsun', 'Berat Kandiliniz mübarek olsun'),
+('cuma', 'cuma-tebrigi', 'Cuma', 'Cuma Videosu Yapma: İsme Özel Hayırlı Cumalar', 'Sevdiğinizin adıyla başlayan Cuma tebriği: altın kalemle yazılan video, hat yazısı ya da mahyası yanan 3B kart. WhatsApp’tan gönderin.', 'Cumanız mübarek olsun', 'Cumanız mübarek olsun'),
+('dini', 'bayram-tebrigi', 'Dinî bayram', 'Bayram Tebriği Oluşturma: Ramazan ve Kurban Kartı', 'Ramazan ve Kurban Bayramı için isimli bayram kartı hazırlayın: açılan 3B sahne ya da altın yazılı bayram videosu. Ücretsiz, üyeliksiz.', 'Ramazan Bayramınız mübarek olsun', 'Ramazan Bayramınız mübarek olsun'),
+('milli', 'milli-bayram', 'Millî bayram', '23 Nisan, 19 Mayıs, 30 Ağustos ve 29 Ekim Kutlama Kartı', 'Dalgalanan bayraklı millî bayram kartları: çocuklar, Bandırma Vapuru, gösteri uçakları ve havai fişekler. İsim ekleyip video olarak gönderin.', 'Cumhuriyet Bayramınız kutlu olsun', 'Cumhuriyet Bayramınız kutlu olsun'),
+('dogum', 'dogum-gunu', 'Doğum günü', 'Doğum Günü Kartı Hazırlama Online: 3B Pasta ve Video', 'İsmi ve yaşı yazın; pasta açılsın, balonlar yaşın rakamını alsın, mumlar üflensin. Doğum günü videosu olarak da gönderebilirsiniz, ücretsiz.', 'Doğum Gününüz kutlu olsun', 'Doğum Günün kutlu olsun'),
+('sunnet', 'sunnet', 'Sünnet', 'Sünnet Tebriği: Maşallah Yazılı Video ve 3B Kart', 'Küçük beyin adıyla sünnet tebrik kartı: perdeler açılır, şehzade kıyafeti görünür, davul çalar. Hazır tebrik sözleriyle, ücretsiz.', 'Maşallah Sünnetiniz hayırlı olsun', 'Maşallah, Sünnetin hayırlı olsun'),
+('dugun', 'dugun', 'Düğün', 'Düğün Tebriği ve Nişan Kartı, Çiftin Adıyla', '“Bir ömür boyu mutluluklar” diyen 3B düğün kartı: yüzükler birleşir, güvercinler uçar. Nişan için kurdele kesilir. Video olarak gönderin.', 'Bir Ömür boyu mutluluklar', 'Ayşe ve Ali, Bir Ömür boyu mutluluklar'),
+('davet', 'davetiye', 'Davetiye', 'Dijital Davetiye Hazırlama Ücretsiz: Düğün, Nişan, Sünnet', 'İsimleri, tarihi ve yeri yazın; WhatsApp’tan gönderilecek video davetiyeniz hazır olsun. Yol tarifli hareketli davetiye linki de var.', 'Düğünümüze davetlisiniz', 'Ayşe ve Ali, Düğünümüze davetlisiniz'),
+('ozel', 'kendi-yazin', 'Kendi yazın', 'Teşekkür Kartı Hazırlama: Bebek, Mezuniyet, Geçmiş Olsun', 'Kendi sözünüzle tebrik kartı: teşekkür, yeni bebek, mezuniyet, geçmiş olsun, yeni ev ve yeni iş için hediye kutulu 3B kart ya da video.', 'Teşekkürler güzel dilekleriniz için', 'Teşekkürler güzel dilekleriniz için'),
+('hat', 'hat-sanati', 'Hat sanatı', 'Hat Yazısı ile Kandil ve Cuma Tebriği Videosu', 'Kamış kalem günün adını hat yazısıyla altın mürekkeple yazsın, altına sevdiğinizin adı gelsin. Kandil, Cuma ve bayramlar için ücretsiz.', 'Kadir Geceniz mübarek olsun', 'Hat ile Kadir, altında Kadir Geceniz mübarek olsun')]
 LALE='<svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>'
-def head(t,d,path,img,alt,up):
+def head(t,d,path,img,alt,up,idx=False):
     return f'''<!DOCTYPE html>
 <html lang="tr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="{up}olcum.js?v={VER}"></script>
 <title>{t}</title>
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#081531">
+{"" if idx else '<meta name="robots" content="noindex">'}<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#081531">
 <meta name="description" content="{d}">
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Tebrik Davet">
@@ -41,11 +43,14 @@ def page(k,tab,slug,t,d,h,alt,img):
     palt='Miraç Kandiliniz mübarek olsun' if k in(None,'kandil') else alt
     occ=''.join(f'<a href="{up}{p[1]}/" data-k="{p[0]}" data-t="{p[3]}">{p[2]}</a>' for p in ALL)
     links=''.join(f'<li><a href="{up}{p[1]}/">{p[2]}</a></li>' for p in P)
-    return head(t,d,slug+'/' if slug else '',img,alt,up)+f'''</head><body{f' data-kat="{k}"' if k else ''} data-tab="{tab}">
+    crumb={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Ana sayfa','item':SITE},{'@type':'ListItem','position':2,'name':t}]} if slug else {'@type':'WebApplication','name':'Tebrik Davet','url':SITE,'applicationCategory':'DesignApplication','operatingSystem':'Any','inLanguage':'tr','offers':{'@type':'Offer','price':'0','priceCurrency':'TRY'},'description':d}
+    return head(t,d,slug+'/' if slug else '',img,alt,up,True)+X.ld(crumb,X.faqld(X.ALT[slug][2]))+f'''</head><body{f' data-kat="{k}"' if k else ''} data-tab="{tab}">
 <canvas id="sky" aria-hidden="true"></canvas>
+<div id="app">
 <button id="pk" aria-expanded="false" aria-controls="sheet"><span id="pkt">Tebrik seçin</span><svg width="14" height="9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="#f0c664" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <header><a class="brand" href="{up or './'}">{LALE}Tebrik Davet</a>
   <div id="tabs" role="group" aria-label="Nasıl hazırlansın?"><button value="kalem" aria-pressed="{str(tab=='kalem').lower()}">Kalem</button><button value="3b" aria-pressed="false">3B</button><button value="hat" aria-pressed="{str(tab=='hat').lower()}">Hat</button></div>
+  <a id="blg" href="{up}blog/">Blog</a>
   <button id="mnu" aria-haspopup="dialog"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20M2 9h20M2 16h20" stroke="#f0c664" stroke-width="2.5" stroke-linecap="round"/></svg><span>Nasıl çalışır?</span></button></header>
 <main>
   <nav id="occ" aria-label="Ne için?">{occ}</nav>
@@ -79,18 +84,20 @@ def page(k,tab,slug,t,d,h,alt,img):
   </div>
 </main>
 <div id="sheet" role="region" aria-label="Seçenekler" hidden><div id="pa"></div><div id="pb" hidden></div></div>
+</div>
+{X.alt(slug,P,up)}
 <dialog id="men" aria-labelledby="mt"><h2 id="mt">Nasıl çalışır?</h2>
 <ol><li>Günü seçin, isterseniz bir isim yazın.</li><li>Gönder’e dokunun; video telefonunuzda hazırlanır.</li><li>WhatsApp’ı ve kişiyi seçin.</li></ol>
 <p>Karşı tarafa video gider, linke dokunması gerekmez. Yazdığınız isimler hiçbir yere kaydedilmez. 3B kartı isterseniz link olarak da gönderebilirsiniz; linki alan herkes kartı okuyabilir.</p>
-<p>Siteye kaç kişinin geldiğini görmek için Google Analytics kullanıyoruz. Yazdığınız isimler ve notlar ona gönderilmez.</p>
-<h2>Tüm tebrikler</h2><ul>{links}</ul><button class="x">Kapat</button></dialog>
+<p>Kabul ederseniz ziyaretleri Google Analytics ile sayıyoruz. Yazdığınız isimler ve notlar ona gönderilmez.</p>
+<h2>Tüm tebrikler</h2><ul>{links}<li><a href="{up}blog/">Blog</a></li></ul><button class="x">Kapat</button></dialog>
 <script src="{up}yazi/gunler.js?v={VER}"></script><script src="{up}yazi/sayfa.js?v={VER}"></script><script src="{up}yazi/gok.js?v={VER}"></script>
 </body></html>
 '''
 for k,slug,menu,t,d,h,alt in P:
     os.makedirs(os.path.join(ROOT,slug),exist_ok=True)
     hat=k=='hat';open(os.path.join(ROOT,slug,'index.html'),'w').write(page('kandil' if hat else k,'hat' if hat else 'kalem',slug,t,d,h,alt,f'resim/{slug}-link.jpg').replace('mirac-video/afis.jpg" data-r="1"',f'resim/{slug}.jpg"') if hat else page(k,'kalem',slug,t,d,h,alt,f'resim/{slug}-link.jpg'))
-open(os.path.join(ROOT,'index.html'),'w').write(page(None,'kalem','','Tebrik Davet: altın kalemle yazılan tebrik videoları','Kandil, bayram, doğum günü, sünnet ve düğün için tebriğinizi bir el altın mürekkeple yazsın. Videoyu WhatsApp’tan gönderin.','Tebriğinizi altın kalem yazsın','Lacivert kâğıt üzerine altın mürekkeple yazılmış Miraç yazısı','mirac-video/onizleme.jpg'))
+open(os.path.join(ROOT,'index.html'),'w').write(page(None,'kalem','','Tebrik Kartı Hazırlama: İsimli Video ve 3B Kart, Ücretsiz','Kandil, bayram, doğum günü, sünnet ve düğün için tebriğinizi bir el altın mürekkeple yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Tebriğinizi altın kalem yazsın','Lacivert kâğıt üzerine altın mürekkeple yazılmış Miraç yazısı','mirac-video/onizleme.jpg'))
 # 3D cards: one page per scene; this is also the address a card link opens
 K3=[('dogum','dogum','Doğum günü kartınız var','Bir doğum günü kartınız var. Açın ve mumları üfleyin.','Krema süslü kalp pastası, mumları ve balonları olan üç boyutlu doğum günü kartı','../../dogum-gunu/#dogumgunu-3b'),
 ('ramazan','bayram','Ramazan Bayramınız mübarek olsun','Bir bayram kartınız var. Açın ve şekerliğe dokunun.','Çini şekerliği, uçuşan şekerleri, dönme dolabı ve camisi olan üç boyutlu Ramazan Bayramı kartı','../../bayram-tebrigi/#ramazan-3b'),
@@ -117,4 +124,9 @@ for k,js,t,d,alt,to in K3:
 <script src="../../vendor/three-0.149.0.min.js"></script><script src="../{js}.js?v={VER}"></script><script src="../motor.js?v={VER}"></script>
 </body></html>
 ''')
-print('home +',len(P))
+def mk(path,t,d,body,im,ialt,ldj,deep):
+    os.makedirs(os.path.join(ROOT,path),exist_ok=True);open(os.path.join(ROOT,path,'index.html'),'w').write(X.shell(lambda *a:head(*a,True),P,'../'*deep,t,d,path,im,ialt,body,ldj,VER,LALE))
+ALLP=['']+[p[1]+'/' for p in P]+X.sirket(ROOT,mk)+X.blog(ROOT,mk)
+open(os.path.join(ROOT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{X.ISO}</lastmod></url>\n' for p in ALLP)+'</urlset>\n')
+open(os.path.join(ROOT,'robots.txt'),'w').write('User-agent: *\nDisallow: /_src/\nAllow: /\n\nSitemap: '+SITE+'sitemap.xml\n')
+print('pages',len(ALLP))
