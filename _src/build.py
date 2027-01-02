@@ -4,7 +4,7 @@ Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new
 import os,sys
 sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import site_ek as X
-VER=34
+VER=35
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil', 'kandil-tebrigi', 'Kandil', 'Kandil Mesajı Hazırla: Altın Yazılı Video ve 3B Kart', 'Miraç, Berat, Kadir, Mevlid ve Regaip için kandil mesajınızı isimle videoya dönüştürün. Ney sesli video ya da mahyalı 3B kart, ücretsiz.', 'Miraç Kandiliniz mübarek olsun', 'Berat Kandiliniz mübarek olsun'),
@@ -15,7 +15,8 @@ P=[('kandil', 'kandil-tebrigi', 'Kandil', 'Kandil Mesajı Hazırla: Altın Yazı
 ('sunnet', 'sunnet', 'Sünnet', 'Sünnet Tebriği: Maşallah Yazılı Video ve 3B Kart', 'Küçük beyin adıyla sünnet tebrik kartı: perdeler açılır, şehzade kıyafeti görünür, davul çalar. Hazır tebrik sözleriyle, ücretsiz.', 'Maşallah Sünnetiniz hayırlı olsun', 'Maşallah, Sünnetin hayırlı olsun'),
 ('dugun', 'dugun', 'Düğün', 'Düğün Tebriği ve Nişan Kartı, Çiftin Adıyla', '“Bir ömür boyu mutluluklar” diyen 3D düğün kartı: yüzükler birleşir, güvercinler uçar. Nişan için kurdele kesilir. Video olarak gönderin.', 'Bir Ömür boyu mutluluklar', 'Ayşe ve Ali, Bir Ömür boyu mutluluklar'),
 ('davet', 'davetiye', 'Davetiye', 'Dijital Davetiye Hazırlama Ücretsiz: Düğün, Nişan, Sünnet', 'İsimleri, tarihi ve yeri yazın; WhatsApp’tan gönderilecek video davetiyeniz hazır olsun. Yol tarifli hareketli davetiye linki de var.', 'Düğünümüze davetlisiniz', 'Ayşe ve Ali, Düğünümüze davetlisiniz'),
-('ozel', 'kendi-yazin', 'Kendi yazın', 'Teşekkür Kartı Hazırlama: Bebek, Mezuniyet, Geçmiş Olsun', 'Kendi sözünüzle tebrik kartı: teşekkür, yeni bebek, mezuniyet, geçmiş olsun, yeni ev ve yeni iş için hediye kutulu 3D kart ya da video.', 'Teşekkürler güzel dilekleriniz için', 'Teşekkürler güzel dilekleriniz için'),
+('taziye', 'taziye-mesaji', 'Taziye', 'Taziye Mesajı Hazırlama: İsimli, Resimli Başsağlığı', 'Sade bir başsağlığı resmi hazırlayın: sözü seçin, kendi mesajınızı ve adınızı ekleyin. Müzik ve süs yoktur. Ücretsiz, WhatsApp’tan gönderilir.', 'Başınız sağ olsun', 'Koyu kâğıtta gümüş rengi el yazısıyla Başınız sağ olsun, altında kısa bir taziye mesajı'),
+('ozel', 'kendi-yazin', 'Kişisel mesaj', 'Teşekkür Kartı Hazırlama: Bebek, Mezuniyet, Geçmiş Olsun', 'Kendi sözünüzle tebrik kartı: teşekkür, yeni bebek, mezuniyet, geçmiş olsun, yeni ev ve yeni iş için hediye kutulu 3D kart ya da video.', 'Teşekkürler güzel dilekleriniz için', 'Teşekkürler güzel dilekleriniz için'),
 ('hat', 'hat-sanati', 'Hat sanatı', 'Hat Yazısı ile Kandil ve Cuma Tebriği Videosu', 'Kamış kalem günün adını hat yazısıyla altın mürekkeple yazsın, altına sevdiğinizin adı gelsin. Kandil, Cuma ve bayramlar için ücretsiz.', 'Kadir Geceniz mübarek olsun', 'Hat ile Kadir, altında Kadir Geceniz mübarek olsun')]
 LALE='<svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>'
 def head(t,d,path,img,alt,up,idx=False):
@@ -34,7 +35,7 @@ def head(t,d,path,img,alt,up,idx=False):
 <link rel="manifest" href="{up}manifest.webmanifest"><link rel="icon" href="{up}resim/ikon-192.png"><link rel="apple-touch-icon" href="{up}resim/ikon-180.png">
 <link rel="stylesheet" href="{up}vendor/fonts.css"><link rel="stylesheet" href="{up}yazi/sayfa.css?v={VER}">
 '''
-ALL=P[:9]
+ALL=P[:10]
 def seg(n,o,col=False):
     return '<div class="seg">'+''.join(f'<label><input type="radio" name="{n}" value="{v}"{" checked" if i==0 else ""}><span{f' class="c-{v}"' if col else ""}>{t}</span></label>' for i,(v,t) in enumerate(o))+'</div>'
 def page(k,tab,slug,t,d,h,alt,img):
@@ -76,6 +77,7 @@ def page(k,tab,slug,t,d,h,alt,img):
       <div id="opt"><div class="opts">
         <fieldset id="hitl"><legend>Hitap</legend>{seg('hit',[('siz','Siz'),('sen','Sen')])}</fieldset>
         <fieldset id="muzl"><legend>Müzik</legend>{seg('muz',[('ney','Ney'),('yok','Müziksiz')])}</fieldset>
+        <fieldset id="turl" hidden><legend>Nasıl gönderilsin?</legend>{seg('tur',[('resim','Resim'),('video','Video')])}</fieldset>
         <label id="yasl" hidden><b>Yaş <i>(balonlarda yazar)</i></b><input id="yas" type="number" inputmode="numeric" min="1" max="120" placeholder="30"></label>
         <label id="froml" hidden><b id="kimb">Gönderen</b><input id="kim" maxlength="40" placeholder="Adınız" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
         <label id="notl" hidden><b id="notb">Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>

@@ -123,7 +123,7 @@ Built 2 Jan 2027 with the JSM house rule: build the pool from real evidence, gro
 - **başsağlığı mesajları**: toplu cevap, dini, kısa, örnekleri
 - **vefat mesajı**: örneği, kısa, dini (the "inna lillahi" phrase waits for a qualified check, like every ayet)
 
-Keep this page quiet: no greeting button, no confetti cards, never list it beside celebrations.
+Keep both taziye pages quiet: no music, no confetti cards, no site name on the picture. In menus Taziye stands at the end, just before Kişisel mesaj (owner's choice, 2 Jan 2027). The article answers "taziye mesajları" (words to copy); the tool page /taziye-mesaji/ answers people who want to make a picture.
 
 ## Ledger: first spend (primary phrase of each page)
 
@@ -161,6 +161,7 @@ Keep this page quiet: no greeting button, no confetti cards, never list it besid
 | 3D doğum günü kartı | /dogum-gunu/ | title | 2027-01-02 |
 | 3D (yanında 3B) | tüm araçlar | sekme adı, açıklama paragrafı | 2027-01-02 |
 | 3D kart / 3D düğün kartı / 3D sahne | ana sayfa, /dugun/, /bayram-tebrigi/, /kendi-yazin/ | description | 2027-01-02 |
+| taziye mesajı hazırlama / resimli başsağlığı | /taziye-mesaji/ | title, h2, description | 2027-01-02 |
 
 ## Next, in this order
 
