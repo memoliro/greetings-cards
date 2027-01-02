@@ -2,7 +2,7 @@
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=24
+VER=25
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
@@ -98,6 +98,10 @@ K3.append(('davet','dugun','Düğünümüze davetlisiniz','Size bir düğün dav
 K3.append(('davet-nisan','dugun','Nişanımıza davetlisiniz','Size bir nişan davetiyesi var. Açın ve kurdeleyi kesin.','Güllü kemeri ve kırmızı kurdeleli iki altın yüzüğü olan üç boyutlu nişan davetiyesi','../../davetiye/#dnisan-3b'))
 K3.append(('sunnet','sunnet','Maşallah! Bir kartınız var','Bir sünnet kartınız var. Açın ve perdeye dokunun.','Perdeli tahtı, şehzade kıyafeti, balonları ve davulu olan üç boyutlu sünnet kartı','../../sunnet/#masallah-3b'))
 K3.append(('davet-sunnet','sunnet','Sünnet düğünümüze davetlisiniz','Size bir sünnet düğünü davetiyesi var. Açın ve perdeye dokunun.','Perdeli tahtı, şehzade kıyafeti, balonları ve davulu olan üç boyutlu sünnet düğünü davetiyesi','../../davetiye/#dsunnet-3b'))
+K3.append(('23-nisan','milli','23 Nisan kutlu olsun','Bir 23 Nisan kartınız var. Açın ve izleyin.','Dalgalanan bayrağı, el ele çocukları, uçurtmaları ve balonları olan üç boyutlu 23 Nisan kartı','../../milli-bayram/#23nisan-3b'))
+K3.append(('19-mayis','milli','19 Mayıs kutlu olsun','Bir 19 Mayıs kartınız var. Açın ve izleyin.','Dalgalanan bayrağı ve Bandırma Vapuru olan üç boyutlu 19 Mayıs kartı','../../milli-bayram/#19mayis-3b'))
+K3.append(('30-agustos','milli','30 Ağustos kutlu olsun','Bir 30 Ağustos kartınız var. Açın ve izleyin.','Dalgalanan bayrağı, defne çelengi ve gösteri uçakları olan üç boyutlu 30 Ağustos kartı','../../milli-bayram/#zafer-3b'))
+K3.append(('29-ekim','milli','29 Ekim kutlu olsun','Bir 29 Ekim kartınız var. Açın ve izleyin.','Dalgalanan bayrağı, 1923 yazısı ve havai fişekleri olan üç boyutlu 29 Ekim kartı','../../milli-bayram/#cumhuriyet-3b'))
 for k,js,t,d,alt,to in K3:
     os.makedirs(os.path.join(ROOT,'kart',k),exist_ok=True)
     h=head(t,d,f'kart/{k}/',f'kart/{k}/onizleme.jpg',alt,'../../').replace('yazi/sayfa.css','kart/motor.css')

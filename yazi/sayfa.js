@@ -25,7 +25,7 @@ function ui(){const C=CAT[kat],d3=tab==='3b';document.body.dataset.tab=tab;
 /* each 3D scene brings its own colours */
 const PAL0=[['cini','Çini','Turkuaz çini renkleri'],['lale','Lale','Lale kırmızısı'],['gul','Gül','Gül moru']];
 const look=(n,[k,t,d],on)=>{const l=document.createElement('label'),r=document.createElement('input'),x=document.createElement('span'),m=document.createElement('img');r.type='radio';r.name=n;r.value=k;r.checked=on;m.src=R+'resim/gor-'+(n==='pap'?k:(item().gor||CAT[kat].gor||'kandil')+'-'+k)+'.jpg?v='+VER;m.alt=d;m.width=m.height=160;m.draggable=false;x.append(m,t);l.append(r,x);return l};
-function pals(p=PAL0){const s=document.querySelector('#pall .seg'),id=p.map(a=>a[0]).join();if(s.dataset.p===id)return;s.dataset.p=id;s.replaceChildren(...p.map((a,i)=>look('pal',a,!i)))}
+function pals(p=PAL0){const s=document.querySelector('#pall .seg'),id=(item().gor||'')+p.map(a=>a[0]).join();if(s.dataset.p===id)return;s.dataset.p=id;s.replaceChildren(...p.map((a,i)=>look('pal',a,!i)))}
 document.querySelector('#papl .seg').replaceChildren(...[['lacivert','Lacivert','Lacivert kâğıtta altın yazı'],['bordo','Bordo','Bordo kâğıtta altın yazı'],['zumrut','Zümrüt','Zümrüt yeşili kâğıtta altın yazı']].map((a,i)=>look('pap',a,!i)));
 /* ready words to tap: endings for the pen, whole notes for the 3D cards */
 let son='';const sens=()=>val('hit')==='sen'&&item().sen?2:1;
