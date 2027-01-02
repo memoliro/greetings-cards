@@ -162,6 +162,7 @@ Keep both taziye pages quiet: no music, no confetti cards, no site name on the p
 | 3D (yanında 3B) | tüm araçlar | sekme adı, açıklama paragrafı | 2027-01-02 |
 | 3D kart / 3D düğün kartı / 3D sahne | ana sayfa, /dugun/, /bayram-tebrigi/, /kendi-yazin/ | description | 2027-01-02 |
 | taziye mesajı hazırlama / resimli başsağlığı | /taziye-mesaji/ | title, h2, description | 2027-01-02 |
+| kuma / kara / buğulu cama isim yazma (candidate for its own article, check Search Console first) | ana sayfa | paragraph | 2027-01-02 |
 
 ## Next, in this order
 

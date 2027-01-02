@@ -4,7 +4,7 @@ Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new
 import os,sys
 sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import site_ek as X
-VER=36
+VER=37
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil', 'kandil-tebrigi', 'Kandil', 'Kandil Mesajı Hazırla: Altın Yazılı Video ve 3B Kart', 'Miraç, Berat, Kadir, Mevlid ve Regaip için kandil mesajınızı isimle videoya dönüştürün. Ney sesli video ya da mahyalı 3B kart, ücretsiz.', 'Miraç Kandiliniz mübarek olsun', 'Berat Kandiliniz mübarek olsun'),
