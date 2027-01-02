@@ -4,7 +4,7 @@ Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new
 import os,sys
 sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import site_ek as X
-VER=28
+VER=29
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil', 'kandil-tebrigi', 'Kandil', 'Kandil Mesajı Hazırla: Altın Yazılı Video ve 3B Kart', 'Miraç, Berat, Kadir, Mevlid ve Regaip için kandil mesajınızı isimle videoya dönüştürün. Ney sesli video ya da mahyalı 3B kart, ücretsiz.', 'Miraç Kandiliniz mübarek olsun', 'Berat Kandiliniz mübarek olsun'),
@@ -68,7 +68,7 @@ def page(k,tab,slug,t,d,h,alt,img):
       <label id="gunl"><b id="gunb">Hangi gün?</b><select id="gun"></select></label>
       <div id="ozl" hidden><label><b>Büyük yazı</b><input id="o1" maxlength="14" value="Teşekkürler" autocomplete="off"></label><label><b>İkinci satır</b><input id="o2" maxlength="20" value="güzel" autocomplete="off"></label><label><b>Son satır</b><input id="o3" maxlength="20" value="dilekleriniz için" autocomplete="off"></label></div>
       <label id="adl"><b id="adb">Kime <i>(isteğe bağlı)</i></b><input id="ad" maxlength="18" placeholder="Ayşe Teyze" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
-      <div id="davl" hidden><label><b>Tarih</b><input id="tar" type="date"></label><label><b>Saat</b><input id="saat" type="time" step="300"></label><label><b>Yer</b><input id="yer" maxlength="40" placeholder="Düğün salonu" autocomplete="off" enterkeyhint="done"></label><label><b>Adres <i>(isteğe bağlı)</i></b><input id="adr" maxlength="60" placeholder="İlçe, şehir" autocomplete="off" enterkeyhint="done"></label></div>
+      <div id="davl" hidden><label><b>Tarih</b><input id="tar" type="date"></label><label><b>Saat</b><input id="saat" type="time" step="300"></label><p id="tarh" role="status"></p><label><b>Yer</b><input id="yer" maxlength="40" placeholder="Düğün salonu" autocomplete="off" enterkeyhint="done"></label><label><b>Adres <i>(isteğe bağlı)</i></b><input id="adr" maxlength="60" placeholder="İlçe, şehir" autocomplete="off" enterkeyhint="done"></label></div>
       <fieldset id="papl"><legend>Kâğıt</legend><div class="seg look"></div></fieldset>
       <fieldset id="pall" hidden><legend>Renk</legend><div class="seg look"></div></fieldset>
       <fieldset id="sozl" hidden><legend>Hazır sözler</legend><div id="soz"></div></fieldset>
@@ -80,14 +80,14 @@ def page(k,tab,slug,t,d,h,alt,img):
         <label id="notl" hidden><b id="notb">Not</b><textarea id="not" maxlength="260" placeholder="Boş bırakırsanız hazır not yazılır"></textarea></label>
       </div></div>
     </div>
-    <div class="act" id="act"><div id="dots" aria-hidden="true"></div><p id="st" role="status"></p><div class="row"><button id="so" aria-expanded="false" aria-controls="sheet">Düzenle</button><button id="go"><span id="bar"></span><span id="lab">WhatsApp’tan gönder</span></button></div><div class="more" id="more"><a id="save" hidden>Videoyu indir</a><button id="lnk" hidden>Linki kopyala</button></div></div>
+    <div class="act" id="act"><div id="dots" aria-hidden="true"></div><p id="st" role="status"></p><div class="row"><button id="so" aria-expanded="false" aria-controls="sheet">Düzenle</button><button id="go"><span id="bar"></span><span id="lab">WhatsApp’tan gönder</span></button></div><div class="more" id="more"><a id="save" hidden>Videoyu indir</a><a id="waw" href="https://web.whatsapp.com/" target="_blank" rel="noopener" hidden>WhatsApp Web’i aç</a><button id="lnk" hidden>Linki kopyala</button></div></div>
   </div>
 </main>
 <div id="sheet" role="region" aria-label="Seçenekler" hidden><div id="pa"></div><div id="pb" hidden></div></div>
 </div>
 {X.alt(slug,P,up)}
 <dialog id="men" aria-labelledby="mt"><h2 id="mt">Nasıl çalışır?</h2>
-<ol><li>Günü seçin, isterseniz bir isim yazın.</li><li>Gönder’e dokunun; video telefonunuzda hazırlanır.</li><li>WhatsApp’ı ve kişiyi seçin.</li></ol>
+<ol><li>Günü seçin, isterseniz bir isim yazın.</li><li><span class="te">Gönder’e dokunun; video telefonunuzda hazırlanır.</span><span class="bi">Videoyu hazırla’ya tıklayın; video bilgisayarınızda hazırlanır.</span></li><li><span class="te">WhatsApp’ı ve kişiyi seçin.</span><span class="bi">Videoyu indirin, WhatsApp Web’de sohbete ekleyip gönderin.</span></li></ol>
 <p>Karşı tarafa video gider, linke dokunması gerekmez. Yazdığınız isimler hiçbir yere kaydedilmez. 3B kartı isterseniz link olarak da gönderebilirsiniz; linki alan herkes kartı okuyabilir.</p>
 <p>Kabul ederseniz ziyaretleri Google Analytics ile sayıyoruz. Yazdığınız isimler ve notlar ona gönderilmez.</p>
 <h2>Tüm tebrikler</h2><ul>{links}<li><a href="{up}blog/">Blog</a></li></ul><button class="x">Kapat</button></dialog>
