@@ -158,6 +158,9 @@ Keep this page quiet: no greeting button, no confetti cards, never list it besid
 | taziye mesajları | /blog/taziye-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
 | whatsapp durumuna video, instagram hikaye | /blog/whatsapp-durumu-instagram-hikayesi-video/ | title, h1/h2, description | 2 Jan 2027 |
 | instagram, tiktok, facebook + occasion | 8 occasion articles | one h2 and its text | 2 Jan 2027 |
+| 3D doğum günü kartı | /dogum-gunu/ | title | 2027-01-02 |
+| 3D (yanında 3B) | tüm araçlar | sekme adı, açıklama paragrafı | 2027-01-02 |
+| 3D kart / 3D düğün kartı / 3D sahne | ana sayfa, /dugun/, /bayram-tebrigi/, /kendi-yazin/ | description | 2027-01-02 |
 
 ## Next, in this order
 
@@ -165,6 +168,3 @@ Keep this page quiet: no greeting button, no confetti cards, never list it besid
 2. Mezuniyet messages (by May).
 3. Kına davetiyesi sözleri, and "düğün davetiyesine ne cevap verilir" as its own page if Search Console shows it.
 4. After 4 weeks of Search Console data: move descriptions towards the phrases that already get impressions.
-| 3D doğum günü kartı | /dogum-gunu/ | title | 2027-01-02 |
-| 3D (yanında 3B) | tüm araçlar | sekme adı, açıklama paragrafı | 2027-01-02 |
-| 3D kart / 3D düğün kartı / 3D sahne | ana sayfa, /dugun/, /bayram-tebrigi/, /kendi-yazin/ | description | 2027-01-02 |
