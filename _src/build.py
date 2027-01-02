@@ -2,7 +2,7 @@
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=15
+VER=16
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
