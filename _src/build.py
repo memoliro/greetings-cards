@@ -2,7 +2,7 @@
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=22
+VER=23
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
@@ -12,7 +12,7 @@ P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video v
 ('dogum','dogum-gunu','Doğum günü','İsme özel doğum günü videosu','Adını yazın; kalem doğum günü dileğinizi altın harflerle, gözünüzün önünde yazsın.','Doğum Gününüz kutlu olsun','Doğum Günün kutlu olsun'),
 ('sunnet','sunnet','Sünnet','Sünnet tebriği: Maşallah yazılı video','Küçük beyin adıyla Maşallah yazılan, WhatsApp’tan gönderilen sünnet tebriği.','Maşallah Sünnetiniz hayırlı olsun','Maşallah, Sünnetin hayırlı olsun'),
 ('dugun','dugun','Düğün','Düğün ve nişan tebriği, çiftin adıyla','Gelin ve damadın adını yazın; kalem “Bir ömür boyu mutluluklar” dileğinizi altınla yazsın.','Bir Ömür boyu mutluluklar','Ayşe ve Ali, Bir Ömür boyu mutluluklar'),
-('davet','davetiye','Davetiye','Düğün ve nişan davetiyesi: WhatsApp için video','İsimleri, tarihi ve yeri yazın; altın kalem ya da 3B sahne davetiyenizi videoya dönüştürsün. Üyelik yok.','Düğünümüze davetlisiniz','Ayşe ve Ali, Düğünümüze davetlisiniz'),
+('davet','davetiye','Davetiye','Düğün, nişan ve sünnet davetiyesi: WhatsApp videosu','İsimleri, tarihi ve yeri yazın; altın kalem ya da 3B sahne davetiyenizi videoya dönüştürsün. Üyelik yok.','Düğünümüze davetlisiniz','Ayşe ve Ali, Düğünümüze davetlisiniz'),
 ('ozel','kendi-yazin','Kendi yazın','Kendi sözünüzü altın kalemle yazdırın','Üç satırlık kısa sözünüzü yazın; kamış kalem onu altın mürekkeple videoya yazsın.','Teşekkürler güzel dilekleriniz için','Teşekkürler güzel dilekleriniz için'),
 ('hat','hat-sanati','Hat sanatı','Hat sanatıyla kandil ve bayram tebriği','Günün adı talik hatla, altında Türkçesi. Kandil, Cuma ve bayramlar için.','Kadir Geceniz mübarek olsun','Hat ile Kadir, altında Kadir Geceniz mübarek olsun')]
 LALE='<svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>'
@@ -96,6 +96,8 @@ K3=[('dogum','dogum','Doğum günü kartınız var','Bir doğum günü kartını
 ('dugun','dugun','Mutlu gününüz için bir kart','Size bir kart var. Açın ve yüzüklere dokunun.','Güllü kemeri, iki altın yüzüğü, güvercinleri ve gelin arabası olan üç boyutlu düğün kartı','../../dugun/#omur-3b')]
 K3.append(('davet','dugun','Düğünümüze davetlisiniz','Size bir düğün davetiyesi var. Açın ve yüzüklere dokunun.','Güllü kemeri, iki altın yüzüğü ve gelin arabası olan üç boyutlu davetiye','../../davetiye/#ddugun-3b'))
 K3.append(('davet-nisan','dugun','Nişanımıza davetlisiniz','Size bir nişan davetiyesi var. Açın ve kurdeleyi kesin.','Güllü kemeri ve kırmızı kurdeleli iki altın yüzüğü olan üç boyutlu nişan davetiyesi','../../davetiye/#dnisan-3b'))
+K3.append(('sunnet','sunnet','Maşallah! Bir kartınız var','Bir sünnet kartınız var. Açın ve perdeye dokunun.','Perdeli tahtı, şehzade kıyafeti, balonları ve davulu olan üç boyutlu sünnet kartı','../../sunnet/#masallah-3b'))
+K3.append(('davet-sunnet','sunnet','Sünnet düğünümüze davetlisiniz','Size bir sünnet düğünü davetiyesi var. Açın ve perdeye dokunun.','Perdeli tahtı, şehzade kıyafeti, balonları ve davulu olan üç boyutlu sünnet düğünü davetiyesi','../../davetiye/#dsunnet-3b'))
 for k,js,t,d,alt,to in K3:
     os.makedirs(os.path.join(ROOT,'kart',k),exist_ok=True)
     h=head(t,d,f'kart/{k}/',f'kart/{k}/onizleme.jpg',alt,'../../').replace('yazi/sayfa.css','kart/motor.css')
