@@ -26,7 +26,7 @@ function lines(x,s,w){const o=[];for(const p of s.split('\n')){let l='';for(cons
 function fit(x,s,f,z,w){do{x.font=f.replace('$',z);z-=3}while(x.measureText(s).width>w&&z>16);return z+3}
 const rnd=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
 let R,scene,cam,root,S,sun,hemi,conf,env;
-const world={open:1,goal:1,yaw:0,yawT:0,mood:0,t:0,since:9};
+const world={q:1,open:1,goal:1,yaw:0,yawT:0,mood:0,t:0,since:9};
 function tex(c,srgb=true){const t=new T.CanvasTexture(c);if(srgb)t.encoding=T.sRGBEncoding;t.anisotropy=8;return t}
 const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.86,metalness:0,...o});
 /* foil, satin and glaze reflect a small painted studio */
@@ -70,10 +70,12 @@ function pose(pts,el,top,bot){const c=cam.clone(),tg=new T.Vector3(0,.6,0),dir=n
   dist=hi;c.position.copy(tg).addScaledVector(dir,dist);c.lookAt(tg);c.updateMatrixWorld();let a=9,b=-9;for(const p of pts){v.copy(p).project(c);a=Math.min(a,v.y);b=Math.max(b,v.y)}
   tg.addScaledVector(new T.Vector3(0,1,0).applyQuaternion(c.quaternion),((a+b)/2-(bot-top)/2)*Math.tan(c.fov*Math.PI/360)*dist)}
  return{el,dist,tg}}
-function size(){const r=world.rec||$('stage').getBoundingClientRect();if(!world.rec&&(!r.width||!r.height))return;R.setPixelRatio(world.rec?1:Math.min(devicePixelRatio||1,2));const w=r.width,h=r.height;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const ph=phone&&!world.rec,top=ph?2*(h<420?44:66)/h:.1,bar=world.rec?.08:ph?2*(h<420?10:96)/h:Math.min(.56,2*(w<560?122:82)/h),up=ph&&w/h<.7?.16:0;
+function size(){const r=world.rec||$('stage').getBoundingClientRect();if(!world.rec&&(!r.width||!r.height))return;R.setPixelRatio(world.rec?1:Math.max(.8,Math.min(devicePixelRatio||1,2)*world.q));const w=r.width,h=r.height;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const ph=phone&&!world.rec,top=ph?2*(h<420?44:66)/h:.1,bar=world.rec?.08:ph?2*(h<420?10:96)/h:Math.min(.56,2*(w<560?122:82)/h),up=ph&&w/h<.7?.16:0;
  poses=[pose([V(-1.7,0,0),V(1.7,0,0),V(-1.7,0,D),V(1.7,0,D)],1.02,Math.min(.55,250/h),bar),pose([V(-1.7,0,D),V(1.7,0,D),V(-1.7,2.68,-.3),V(1.7,2.68,-.3),V(-1.7,2.3,.3),V(1.7,2.3,.3)],(A.el||.46)+up,top,bar)]}
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;let last=0;
-function tick(now){requestAnimationFrame(tick);if(!world.pause)step(Math.min(.05,(now-last)/1000||0));last=now}
+function tick(now){requestAnimationFrame(tick);if(!world.pause)const d=now-last;step(Math.min(.05,d/1000||0));last=now;pace(d)}
+/* slower devices: first fewer pixels, then shadows drawn every third frame */
+let pn=0,ps=0,pw=0;function pace(d){if(world.rec||document.hidden||!(d>0)||d>400)return;if(R.shadowMap.autoUpdate===false)R.shadowMap.needsUpdate=++pw%3===0;ps+=d;if(++pn<45)return;const a=ps/pn;pn=ps=0;if(a<21)return;if(world.q>.6){world.q*=.8;size()}else if(R.shadowMap.autoUpdate){R.shadowMap.autoUpdate=false}}
 const ob=T?new T.Object3D():0,tg=T?new T.Vector3():0;
 function step(dt){const w=world,t=w.t+=dt,d=w.goal-w.open;w.open=still?w.goal:Math.abs(d)<dt/2.4?w.goal:w.open+Math.sign(d)*dt/2.4;w.since=w.open>.97?w.since+dt:0;
  S.panel.rotation.x=Math.PI/2-(Math.PI/2+.12)*ease(w.open);S.in.visible=w.open>.25;
@@ -111,7 +113,7 @@ let stopRec=null;
 function film(pr){return new Promise((ok,no)=>{if(!S)return no(Error('3d'));const X=720,Y=1280,G=840,LEN=A.filmLen,c=cv(X,Y),x=c.getContext('2d'),chunks=[],type=['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));let q=0,done=false,rec=null;c.id='flm';$('stage').append(c);
  let z=42,ls;do{x.font=z+'px Merienda';ls=lines(x,st.msg,X-110);z-=2}while(ls.length*z*1.4>250&&z>20);z+=2;
  world.yawT=world.yaw=0;world.open=world.goal=world.since=0;world.mood=0;sweep();S.pops.forEach(p=>{p.v=.001;p.s=0});A.reset(kit);const name=A.file;
- const end=(good,err)=>{if(done)return;done=true;stopRec=null;world.rec=null;S.repaint.forEach(f=>f());size();world.goal=world.open=1;A.ready(kit);ui();c.remove();if(!good)no(err||Error('stop'));if(rec&&rec.state!=='inactive'){rec.onstop=()=>good&&ok(new File([new Blob(chunks,{type:'video/mp4'})],name+'.mp4',{type:'video/mp4'}));rec.stop()}else if(good)c.toBlob(b=>ok(new File([b],name+'.jpg',{type:'image/jpeg'})),'image/jpeg',.9)};stopRec=()=>end(false);
+ const end=(good,err)=>{if(done)return;done=true;stopRec=null;world.rec=null;R.shadowMap.autoUpdate=film.au;S.repaint.forEach(f=>f());size();world.goal=world.open=1;A.ready(kit);ui();c.remove();if(!good)no(err||Error('stop'));if(rec&&rec.state!=='inactive'){rec.onstop=()=>good&&ok(new File([new Blob(chunks,{type:'video/mp4'})],name+'.mp4',{type:'video/mp4'}));rec.stop()}else if(good)c.toBlob(b=>ok(new File([b],name+'.jpg',{type:'image/jpeg'})),'image/jpeg',.9)};stopRec=()=>end(false);R.shadowMap.needsUpdate=true;const au=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=true;film.au=au;
  world.rec={width:X,height:G,draw(dt){if(done)return;q+=dt;pr(Math.min(1,q/LEN));x.fillStyle=scene.background.getStyle();x.fillRect(0,0,X,Y);x.drawImage($('gl'),0,70-195*(1-ease(Math.min(1,Math.max(0,(q-1.6)/1.8)))),X,G);x.textAlign='center';
   const o=Math.max(0,1-Math.max(0,q-1.4)*3);if(o){const t='Açmak için dokun'+(st.sen?'':'un');x.globalAlpha=o;x.font='700 40px "Nunito Sans"';const w=x.measureText(t).width+80;x.fillStyle='#fff';x.beginPath();x.roundRect((X-w)/2,790,w,96,26);x.fill();x.fillStyle=pal.ink;x.fillText(t,X/2,852);x.globalAlpha=1}
   const a=Math.min(1,Math.max(0,q-4));if(a){x.globalAlpha=a;x.fillStyle=pal.text||'#fff';x.font=z+'px Merienda';ls.forEach((l,i)=>x.fillText(l,X/2,950+i*z*1.4));if(st.from)x.fillText('— '+st.from,X/2,950+(ls.length+.35)*z*1.4);x.globalAlpha=1}
