@@ -110,6 +110,12 @@ Built 2 Jan 2027 with the JSM house rule: build the pool from real evidence, gro
 
 - **hat yazısı**: hat yazısı ile ismini yaz, hat yazısı örnekleri, hat yazısı yazma online
 
+### G16 Sosyal medyada paylaşmak (/blog/whatsapp-durumu-instagram-hikayesi-video/), 2 Jan 2027
+
+- **whatsapp durumuna video**: nasıl koyulur, kaç saniyelik, kaliteli, müzikli; **whatsapp durum video**: süresi, kalitesi düşüyor
+- **instagram hikaye**: boyutu, boyutu kaça kaç, video süresi, müzik ekleme; **tiktok video boyutu**
+- **instagram / tiktok / facebook / twitter + kandil, bayram mesajları** (e.g. tiktok miraç kandili mesajları, instagram bayram story): spent as one section inside each occasion article, never in titles
+
 ### G15 Taziye (/blog/taziye-mesajlari/), collected later on 2 Jan 2027
 
 - **taziye mesajları**: kısa, dini, örnekleri, nasıl yazılır, cevap, teşekkür mesajı, toplu cevap
@@ -150,6 +156,8 @@ Keep this page quiet: no greeting button, no confetti cards, never list it besid
 | geçmiş olsun mesajı | /blog/gecmis-olsun-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
 | yeni doğan bebek tebrik mesajları | /blog/yeni-dogan-bebek-tebrik-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
 | taziye mesajları | /blog/taziye-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
+| whatsapp durumuna video, instagram hikaye | /blog/whatsapp-durumu-instagram-hikayesi-video/ | title, h1/h2, description | 2 Jan 2027 |
+| instagram, tiktok, facebook + occasion | 8 occasion articles | one h2 and its text | 2 Jan 2027 |
 
 ## Next, in this order
 

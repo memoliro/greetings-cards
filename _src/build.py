@@ -4,7 +4,7 @@ Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new
 import os,sys
 sys.dont_write_bytecode=True;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import site_ek as X
-VER=29
+VER=30
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil', 'kandil-tebrigi', 'Kandil', 'Kandil Mesajı Hazırla: Altın Yazılı Video ve 3B Kart', 'Miraç, Berat, Kadir, Mevlid ve Regaip için kandil mesajınızı isimle videoya dönüştürün. Ney sesli video ya da mahyalı 3B kart, ücretsiz.', 'Miraç Kandiliniz mübarek olsun', 'Berat Kandiliniz mübarek olsun'),
@@ -87,7 +87,7 @@ def page(k,tab,slug,t,d,h,alt,img):
 </div>
 {X.alt(slug,P,up)}
 <dialog id="men" aria-labelledby="mt"><h2 id="mt">Nasıl çalışır?</h2>
-<ol><li>Günü seçin, isterseniz bir isim yazın.</li><li><span class="te">Gönder’e dokunun; video telefonunuzda hazırlanır.</span><span class="bi">Videoyu hazırla’ya tıklayın; video bilgisayarınızda hazırlanır.</span></li><li><span class="te">WhatsApp’ı ve kişiyi seçin.</span><span class="bi">Videoyu indirin, WhatsApp Web’de sohbete ekleyip gönderin.</span></li></ol>
+<ol><li>Günü seçin, isterseniz bir isim yazın.</li><li><span class="te">Gönder’e dokunun; video telefonunuzda hazırlanır.</span><span class="bi">Videoyu hazırla’ya tıklayın; video bilgisayarınızda hazırlanır.</span></li><li><span class="te">WhatsApp’ı ve kişiyi seçin; Instagram, TikTok ya da Facebook’ta da paylaşabilirsiniz.</span><span class="bi">Videoyu indirin, WhatsApp Web’de sohbete ekleyip gönderin.</span></li></ol>
 <p>Karşı tarafa video gider, linke dokunması gerekmez. Yazdığınız isimler hiçbir yere kaydedilmez. 3B kartı isterseniz link olarak da gönderebilirsiniz; linki alan herkes kartı okuyabilir.</p>
 <p>Kabul ederseniz ziyaretleri Google Analytics ile sayıyoruz. Yazdığınız isimler ve notlar ona gönderilmez.</p>
 <h2>Tüm tebrikler</h2><ul>{links}<li><a href="{up}blog/">Blog</a></li></ul><button class="x">Kapat</button></dialog>

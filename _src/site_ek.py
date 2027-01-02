@@ -10,8 +10,8 @@ def img(y,up):
     return (f"{up}kart/{i[2:]}/onizleme.jpg",1200,630) if i.startswith('3:') else (f"{up}resim/mesaj/{i}-1.jpg",720,1280)
 # ---- text under each tool page: heading, paragraphs, questions, articles ----
 ALT={
-'':('Tebrik kartı hazırlamanın kolay yolu',['Tebrik Davet, sevdiğiniz kişinin adıyla kısa bir video ya da üç boyutlu bir kart hazırlar. <b>Kalem</b>’de bir el, altın mürekkeple adı ve tebriği yazar. <b>3B</b>’de kart açılır: mahya yanar, mumlar üflenir, yüzükler birleşir, bayrak dalgalanır.','Telefonda video doğrudan WhatsApp’a geçer; bilgisayarda indirip WhatsApp Web’de sohbete eklersiniz. İki durumda da karşı tarafın bir linke dokunması gerekmez. Kandil, Cuma, bayram, doğum günü, sünnet, düğün ve davetiye için hazır sözler de var.'],
-  [('Tebrik kartı hazırlamak ücretli mi?','Hayır, ücretsizdir ve üyelik istemez.'),('Uygulama indirmem gerekir mi?','Gerekmez, telefonunuzun tarayıcısında çalışır.'),('Yazdığım isimler nereye gidiyor?','Hiçbir yere. Video kendi cihazınızda hazırlanır.')],['mirac-kandili-mesajlari','dogum-gunu-mesajlari','dijital-davetiye-nasil-yapilir']),
+'':('Tebrik kartı hazırlamanın kolay yolu',['Tebrik Davet, sevdiğiniz kişinin adıyla kısa bir video ya da üç boyutlu bir kart hazırlar. <b>Kalem</b>’de bir el, altın mürekkeple adı ve tebriği yazar. <b>3B</b>’de kart açılır: mahya yanar, mumlar üflenir, yüzükler birleşir, bayrak dalgalanır.','Telefonda video doğrudan WhatsApp’a geçer; bilgisayarda indirip WhatsApp Web’de sohbete eklersiniz. İki durumda da karşı tarafın bir linke dokunması gerekmez. Video dikey olduğu için Instagram hikâyesine, TikTok’a, Facebook’a ve X’e de uygundur. Kandil, Cuma, bayram, doğum günü, sünnet, düğün ve davetiye için hazır sözler de var.'],
+  [('Tebrik kartı hazırlamak ücretli mi?','Hayır, ücretsizdir ve üyelik istemez.'),('Uygulama indirmem gerekir mi?','Gerekmez, telefonunuzun tarayıcısında çalışır.'),('Yazdığım isimler nereye gidiyor?','Hiçbir yere. Video kendi cihazınızda hazırlanır.')],['mirac-kandili-mesajlari','dogum-gunu-mesajlari','dijital-davetiye-nasil-yapilir','whatsapp-durumu-instagram-hikayesi-video']),
 'kandil-tebrigi':('Kandil mesajınızı videoya dönüştürün',['Her kandilde aynı resimli mesaj dolaşıyor. Burada Miraç, Berat, Kadir, Mevlid veya Regaip’i seçip bir isim yazıyorsunuz; kamış kalem o ismi altınla yazıyor, arkada ney çalıyor.','Dilerseniz 3B kartı seçin: caminin minareleri arasında mahya yanar, kandillere dokundukça ışıklar çoğalır.'],
   [('Kandil mesajı ne zaman gönderilir?','Kandil günü öğleden sonra ve akşam en uygunudur. Aracımız yaklaşan kandili kendiliğinden açar.'),('Kandil videosunu WhatsApp durumuna koyabilir miyim?','Evet, video telefon ekranına göre diktir.')],['mirac-kandili-mesajlari','berat-kandili-mesajlari','kadir-gecesi-mesajlari','kandil-ne-zaman-2027']),
 'cuma-tebrigi':('İsme özel Hayırlı Cumalar videosu',['Cuma videosu yapmak için bir isim yazmanız yeterli. Kalem “Cumanız mübarek olsun” sözünü o isimle başlatır; isterseniz hat yazısını ya da mahyası yanan 3B kartı seçebilirsiniz.'],
@@ -88,7 +88,7 @@ def blog(ROOT,mk):
     for y in Y:
         tl,tt=y['tool'];im,w,h=img(y,'../../');b='';ms=[]
         if 'table' in y:
-            c,hd,rows,n=y['table'];b+=f'<h2>{c}</h2><div class="tb"><table><thead><tr>{"".join(f"<th scope=col>{x}</th>" for x in hd)}</tr></thead><tbody>{"".join(f"<tr><td>{a}</td><td>{q}</td></tr>" for a,q in rows)}</tbody></table></div><p>{n}</p>'
+            c,hd,rows,n=y['table'];b+=f'<h2>{c}</h2><div class="tb"><table><thead><tr>{"".join(f"<th scope=col>{x}</th>" for x in hd)}</tr></thead><tbody>{"".join("<tr>"+"".join(f"<td>{x}</td>" for x in r)+"</tr>" for r in rows)}</tbody></table></div><p>{n}</p>'
         for i,(q,intro,m) in enumerate(y['s']):
             b+=f'<h2 id="b{i+1}">{e(q)}</h2>'+(f'<p>{intro}</p>' if intro else '')+(f'<ul class="ms">{"".join(f"<li><span>{e(x)}</span><button>Kopyala</button></li>" for x in m)}</ul>' if m else '')
             if i==0 and not y.get('quiet'):
@@ -97,6 +97,9 @@ def blog(ROOT,mk):
         elif not (':' in y['img']):
             n=y['key'].replace(' mesajları','').replace(' ne zaman 2027','');N={'mirac':'Miraç Kandili','berat':'Berat Kandili','kadir':'Kadir Gecesi','cuma':'Cuma','ramazan':'Ramazan Bayramı','kurban':'Kurban Bayramı','mevlid':'Mevlid Kandili'}[y['img']]
             b+=f'<h2>Resimli {N} mesajları</h2><p>Resme dokunup indirebilir, WhatsApp durumunuza koyabilirsiniz. İsimli ve hareketli olanı için <a href="../../{tl}">aracı açın</a>.</p><div class="rs">'+''.join(f'<a href="../../resim/mesaj/{y["img"]}-{j}.jpg" download="{y["img"]}-mesaji-{j}.jpg"><img src="../../resim/mesaj/{y["img"]}-{j}.jpg" width="720" height="1280" loading="lazy" alt="{N} tebriği, {c} kâğıt üzerine altın yazı"><span>Resmi indir</span></a>' for j,c in((1,'lacivert'),(2,'bordo'),(3,'zümrüt yeşili')))+'</div>'
+        if 'sos' in y:
+            n={'dogum-gunu-mesajlari':'doğum günü','23-nisan-mesajlari':'23 Nisan','cuma-mesajlari':'Cuma'}.get(y['slug'],y['t'].split(' Mesajları')[0])
+            b+=f'<h2>Instagram, TikTok ve Facebook için {n} sözleri</h2><p>Hikâyenize, Reels ya da TikTok videonuzun açıklamasına, Facebook ve X gönderinize kopyalayabilirsiniz. Videoyu nasıl ekleyeceğinizi <a href="../whatsapp-durumu-instagram-hikayesi-video/">adım adım anlattık</a>.</p><ul class="ms">'+''.join(f'<li><span>{e(x)}</span><button>Kopyala</button></li>' for x in y['sos'])+'</ul>'
         b+='<h2>Sık sorulanlar</h2>'+faq(y['f'])
         rel=[x['slug'] for x in Y if x is not y and x['kat']==y['kat']];rel+=[x['slug'] for x in Y if x is not y and x['slug'] not in rel];
         fig='' if not (':' in y['img']) else f'<img class="kp" src="{im}" width="{w}" height="{h}" alt="{e(y["t"].split(":")[0])} için 3B kart örneği">'
