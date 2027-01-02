@@ -137,10 +137,13 @@ Built 2 Jan 2027 with the JSM house rule: build the pool from real evidence, gro
 | davetiye sözleri | /blog/davetiye-sozleri/ | title, h1/h2, description | 2 Jan 2027 |
 | sünnet davetiye sözleri | /blog/sunnet-davetiye-sozleri/ | title, h1/h2, description | 2 Jan 2027 |
 | dijital davetiye nasıl yapılır | /blog/dijital-davetiye-nasil-yapilir/ | title, h1/h2, description | 2 Jan 2027 |
+| 23 nisan mesajları | /blog/23-nisan-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
+| geçmiş olsun mesajı | /blog/gecmis-olsun-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
+| yeni doğan bebek tebrik mesajları | /blog/yeni-dogan-bebek-tebrik-mesajlari/ | title, h1/h2, description | 2 Jan 2027 |
 
 ## Next, in this order
 
-1. Regaip and Mevlid messages (before 13 Aug and 2 Dec), 23 Nisan messages (by mid March), 19 Mayıs, 30 Ağustos, 29 Ekim.
-2. Geçmiş olsun, yeni bebek and mezuniyet messages (mezuniyet by May).
+1. Regaip and Mevlid messages (before 13 Aug and 2 Dec), 19 Mayıs, 30 Ağustos, 29 Ekim.
+2. Mezuniyet messages (by May).
 3. Kına davetiyesi sözleri, and "düğün davetiyesine ne cevap verilir" as its own page if Search Console shows it.
 4. After 4 weeks of Search Console data: move descriptions towards the phrases that already get impressions.
