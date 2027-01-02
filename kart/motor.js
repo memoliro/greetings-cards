@@ -6,15 +6,15 @@ const A=window.SAHNE,EMB=location.search==='?g',T=window.THREE,$=i=>document.get
 if(EMB)document.body.classList.add('emb');
 const W=3.4,D=2.6,TAU=Math.PI*2,PK=Object.keys(A.pals);
 /* ---- the card travels inside the link, after the #, which browsers never send to a server ---- */
-const st={g:A.keys[0],sen:0,pal:PK[0],to:'',from:'',msg:'',yas:0,inv:null};
+const st={g:A.keys[0],sen:0,pal:PK[0],to:'',from:'',msg:'',yas:0,inv:null,soz:null};
 const TRK='çğıöşüÇĞİÖŞÜ',ASC='cgiosuCGIOSU',b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 function plain(n){const p=[];let o='';const a=[...n];for(let i=0;i<a.length;i++){const k=TRK.indexOf(a[i]);if(k>=0){p.push(i);o+=ASC[k]}else if(/[A-Za-z0-9 ]/.test(a[i]))o+=a[i]===' '?'_':a[i];else return null}return o+(p.length?'.'+p.join('-'):'')}
 function unplain(t){const[a,b]=t.split('.'),o=[...a.replace(/_/g,' ')];if(b)b.split('-').forEach(i=>{const k=ASC.indexOf(o[+i]);if(k>=0)o[+i]=TRK[k]});return o.join('')}
 /* #Ayse/Mehmet/30/sen/gece when the ready note is used, otherwise packed */
-function hash(){const a=plain(st.to),b=plain(st.from);if(!st.inv&&a!==null&&b!==null&&st.msg===A.note(st))return[a,b,st.yas||'',...(st.sen?['sen']:[]),...(st.pal===PK[0]?[]:[st.pal]),...(st.g===A.keys[0]?[]:[st.g])].join('/').replace(/\/$/,'/');return b64(JSON.stringify([2,st.g,st.sen,st.pal,st.to,st.from,st.yas,st.msg,...(st.inv?[st.inv]:[])]))}
+function hash(){const a=plain(st.to),b=plain(st.from);if(!st.inv&&!st.soz&&a!==null&&b!==null&&st.msg===A.note(st))return[a,b,st.yas||'',...(st.sen?['sen']:[]),...(st.pal===PK[0]?[]:[st.pal]),...(st.g===A.keys[0]?[]:[st.g])].join('/').replace(/\/$/,'/');return b64(JSON.stringify([2,st.g,st.sen,st.pal,st.to,st.from,st.yas,st.msg,...(st.soz?[st.inv||0,st.soz]:st.inv?[st.inv]:[])]))}
 const age=v=>{v=parseInt(v,10);return v>0&&v<121?v:0};
 function open(h){try{if(h.includes('/')){const[a,b='',y='',...o]=h.split('/');Object.assign(st,{to:unplain(a).slice(0,20),from:unplain(b).slice(0,24),yas:age(y),sen:+o.includes('sen'),pal:PK.find(k=>o.includes(k))||PK[0],g:A.keys.find(k=>o.includes(k))||A.keys[0]});st.msg=A.note(st);return 1}
- const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==2||!A.keys.includes(d[1])||!PK.includes(d[3]))return 0;Object.assign(st,{g:d[1],sen:d[2]?1:0,pal:d[3],to:t(d[4],20),from:t(d[5],30),inv:Array.isArray(d[8])?[0,1,2,3].map(i=>t(d[8][i],[40,8,40,60][i])):null,yas:age(d[6]),msg:t(d[7],260)||A.note(st)});return 1}catch{return 0}}
+ const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';if(!Array.isArray(d)||d[0]!==2||!A.keys.includes(d[1])||!PK.includes(d[3]))return 0;Object.assign(st,{g:d[1],sen:d[2]?1:0,pal:d[3],to:t(d[4],20),from:t(d[5],30),inv:Array.isArray(d[8])?[0,1,2,3].map(i=>t(d[8][i],[40,8,40,60][i])):null,soz:Array.isArray(d[9])?[0,1,2].map(i=>t(d[9][i],[14,20,20][i])):null,yas:age(d[6]),msg:t(d[7],260)||A.note(st)});return 1}catch{return 0}}
 const H0=location.hash.slice(1);if(!EMB&&!(H0&&open(H0))){if(H0)try{sessionStorage.setItem('bad','1')}catch{}location.replace(A.home+'#'+(A.first||A.keys[0])+'-3b')}
 if(EMB)st.msg=A.note(st);
 addEventListener('hashchange',()=>location.reload());
@@ -125,7 +125,7 @@ function film(pr){return new Promise((ok,no)=>{if(!S)return no(Error('3d'));cons
   else if(a){x.globalAlpha=a;x.fillStyle=pal.text||'#fff';x.font=z+'px Merienda';ls.forEach((l,i)=>x.fillText(l,X/2,950+i*z*1.4));if(st.from)x.fillText('— '+st.from,X/2,950+(ls.length+.35)*z*1.4);x.globalAlpha=1}
   if(q>1.7&&!world.goal)world.goal=1;A.film(q,kit);if(q>LEN)end(true);if(rec&&rec.state==='inactive'&&!done)rec.start(500)}};S.repaint.forEach(f=>f());size();
  if(type){rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:3.5e6});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.onerror=()=>end(false,Error('rec'))}})}
-if(EMB)window.Kart={set(o){const old=JSON.stringify([st.g,st.pal,st.yas]);Object.assign(st,{g:A.keys.includes(o.day)?o.day:A.keys[0],sen:o.sen?1:0,pal:PK.includes(o.pal)?o.pal:PK[0],to:o.to,from:o.from,yas:age(o.yas),inv:o.inv||null});st.msg=o.msg||A.note(st);pal=A.pals[st.pal];if(!S)return;if(old!==JSON.stringify([st.g,st.pal,st.yas])){build();A.ready(kit)}else{S.repaint.forEach(f=>f());label()}ui()},
+if(EMB)window.Kart={set(o){const old=JSON.stringify([st.g,st.pal,st.yas]);Object.assign(st,{g:A.keys.includes(o.day)?o.day:A.keys[0],sen:o.sen?1:0,pal:PK.includes(o.pal)?o.pal:PK[0],to:o.to,from:o.from,yas:age(o.yas),inv:o.inv||null,soz:o.soz||null});st.msg=o.msg||A.note(st);pal=A.pals[st.pal];if(!S)return;if(old!==JSON.stringify([st.g,st.pal,st.yas])){build();A.ready(kit)}else{S.repaint.forEach(f=>f());label()}ui()},
  film,stop(){if(stopRec)stopRec()},pause(v){world.pause=v},phone(v){phone=v;document.body.classList.toggle('tel',v);if(R&&poses)size();if(v&&!told){told=true;setTimeout(()=>say('Boş yere dokununca kart kapanır',4500),8000)}},link:()=>new URL('./#'+hash(),location.href.split(/[?#]/)[0]).href,works:()=>!!T&&!!R};
 if(!T)fail();else try{boot()}catch(e){console.error(e);fail()}
 }

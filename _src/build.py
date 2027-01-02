@@ -2,7 +2,7 @@
 """Writes the home page and the occasion pages; all of them are the same tool. Run: python3 _src/build.py
 Raise VER whenever a file in yazi/ changes, so nobody gets an old pen with a new page."""
 import os
-VER=25
+VER=27
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');SITE='https://tebrikdavet.com/'
 # kat, folder, menu name, title, description, first heading, picture text
 P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video veya 3B kart','Miraç, Berat, Kadir, Mevlid veya Regaip tebriği seçin; kalem altınla yazsın ya da 3B kart açılsın. WhatsApp’tan gönderin.','Miraç Kandiliniz mübarek olsun','Berat Kandiliniz mübarek olsun'),
@@ -13,13 +13,14 @@ P=[('kandil','kandil-tebrigi','Kandil','Kandil tebriği: altın yazılı video v
 ('sunnet','sunnet','Sünnet','Sünnet tebriği: Maşallah yazılı video','Küçük beyin adıyla Maşallah yazılan, WhatsApp’tan gönderilen sünnet tebriği.','Maşallah Sünnetiniz hayırlı olsun','Maşallah, Sünnetin hayırlı olsun'),
 ('dugun','dugun','Düğün','Düğün ve nişan tebriği, çiftin adıyla','Gelin ve damadın adını yazın; kalem “Bir ömür boyu mutluluklar” dileğinizi altınla yazsın.','Bir Ömür boyu mutluluklar','Ayşe ve Ali, Bir Ömür boyu mutluluklar'),
 ('davet','davetiye','Davetiye','Düğün, nişan ve sünnet davetiyesi: WhatsApp videosu','İsimleri, tarihi ve yeri yazın; altın kalem ya da 3B sahne davetiyenizi videoya dönüştürsün. Üyelik yok.','Düğünümüze davetlisiniz','Ayşe ve Ali, Düğünümüze davetlisiniz'),
-('ozel','kendi-yazin','Kendi yazın','Kendi sözünüzü altın kalemle yazdırın','Üç satırlık kısa sözünüzü yazın; kamış kalem onu altın mürekkeple videoya yazsın.','Teşekkürler güzel dilekleriniz için','Teşekkürler güzel dilekleriniz için'),
+('ozel','kendi-yazin','Kendi yazın','Kendi sözünüzle tebrik: altın kalem veya 3B hediye kutusu','Teşekkür, yeni bebek, mezuniyet, geçmiş olsun: sözünüzü yazın; altın kalem ya da 3B hediye kutusu videoya dönüştürsün.','Teşekkürler güzel dilekleriniz için','Teşekkürler güzel dilekleriniz için'),
 ('hat','hat-sanati','Hat sanatı','Hat sanatıyla kandil ve bayram tebriği','Günün adı talik hatla, altında Türkçesi. Kandil, Cuma ve bayramlar için.','Kadir Geceniz mübarek olsun','Hat ile Kadir, altında Kadir Geceniz mübarek olsun')]
 LALE='<svg viewBox="-36 -84 92 186" aria-hidden="true"><g fill="none" stroke="#f0c664" stroke-width="8" stroke-linecap="round"><path d="M0 36C-44 32-46-14-28-48M0 36C44 32 46-14 28-48M0-58C-24-28-18 6 0 20M0-58C24-28 18 6 0 20M0 36C0 58 5 74-4 96M0 82C18 76 36 62 42 38"/></g><path d="M0-84l8 8-8 8-8-8z" fill="#f0c664"/></svg>'
 def head(t,d,path,img,alt,up):
     return f'''<!DOCTYPE html>
 <html lang="tr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="{up}olcum.js?v={VER}"></script>
 <title>{t}</title>
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#081531">
 <meta name="description" content="{d}">
@@ -81,6 +82,7 @@ def page(k,tab,slug,t,d,h,alt,img):
 <dialog id="men" aria-labelledby="mt"><h2 id="mt">Nasıl çalışır?</h2>
 <ol><li>Günü seçin, isterseniz bir isim yazın.</li><li>Gönder’e dokunun; video telefonunuzda hazırlanır.</li><li>WhatsApp’ı ve kişiyi seçin.</li></ol>
 <p>Karşı tarafa video gider, linke dokunması gerekmez. Yazdığınız isimler hiçbir yere kaydedilmez. 3B kartı isterseniz link olarak da gönderebilirsiniz; linki alan herkes kartı okuyabilir.</p>
+<p>Siteye kaç kişinin geldiğini görmek için Google Analytics kullanıyoruz. Yazdığınız isimler ve notlar ona gönderilmez.</p>
 <h2>Tüm tebrikler</h2><ul>{links}</ul><button class="x">Kapat</button></dialog>
 <script src="{up}yazi/gunler.js?v={VER}"></script><script src="{up}yazi/sayfa.js?v={VER}"></script><script src="{up}yazi/gok.js?v={VER}"></script>
 </body></html>
@@ -102,6 +104,7 @@ K3.append(('23-nisan','milli','23 Nisan kutlu olsun','Bir 23 Nisan kartınız va
 K3.append(('19-mayis','milli','19 Mayıs kutlu olsun','Bir 19 Mayıs kartınız var. Açın ve izleyin.','Dalgalanan bayrağı ve Bandırma Vapuru olan üç boyutlu 19 Mayıs kartı','../../milli-bayram/#19mayis-3b'))
 K3.append(('30-agustos','milli','30 Ağustos kutlu olsun','Bir 30 Ağustos kartınız var. Açın ve izleyin.','Dalgalanan bayrağı, defne çelengi ve gösteri uçakları olan üç boyutlu 30 Ağustos kartı','../../milli-bayram/#zafer-3b'))
 K3.append(('29-ekim','milli','29 Ekim kutlu olsun','Bir 29 Ekim kartınız var. Açın ve izleyin.','Dalgalanan bayrağı, 1923 yazısı ve havai fişekleri olan üç boyutlu 29 Ekim kartı','../../milli-bayram/#cumhuriyet-3b'))
+K3.append(('hediye','hediye','Size bir sürpriz var','Bir hediye kutusu sizi bekliyor. Açmak için dokunun.','İçinden çiçekler, balonlar ve kelebekler çıkan üç boyutlu hediye kutusu kartı','../../kendi-yazin/#ozel-3b'))
 for k,js,t,d,alt,to in K3:
     os.makedirs(os.path.join(ROOT,'kart',k),exist_ok=True)
     h=head(t,d,f'kart/{k}/',f'kart/{k}/onizleme.jpg',alt,'../../').replace('yazi/sayfa.css','kart/motor.css')
